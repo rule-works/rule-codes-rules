@@ -362,6 +362,20 @@
         }
 
         @Test
+        func `the standard library's replacing keeps its maxReplacements`() {
+            func inside(_ type: Swift::String, _ member: Swift::String) -> Swift::Int {
+                Self.count("extension \(type) { public \(member) {} }")
+            }
+            let replacing = "func replacing(_ pattern: P, with replacement: P, maxReplacements: Int = .max)"
+            #expect(inside("Swift.RangeReplaceableCollection where Element: Equatable", replacing) == 0)
+            #expect(inside("Path", replacing) == 1)
+            #expect(Self.count("public \(replacing) {}") == 1)
+            #expect(inside("Swift.String", "func replacing(_ pattern: Int, with replacement: P, maxReplacements: Int = .max)") == 1)
+            #expect(inside("Swift.String", "func replacing(_ pattern: P, maxReplacements: Int)") == 1)
+            #expect(inside("Swift.String", "func splitting(_ pattern: P, with replacement: P, maxReplacements: Int)") == 1)
+        }
+
+        @Test
         func `the package that owns the vocabulary speaks in integers`() {
             let source = "public func f(a: Int) {}"
             let owned = Lint.Source.parsed(from: source, types: ["Cardinal"])

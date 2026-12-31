@@ -29,8 +29,9 @@
                 applies: .always,
                 check: .detector(
                     sees: "bare `Int` parameters and returns of public functions, initializers and subscripts; literal and raw value "
-                        + "witnesses, `#line` and `#column` defaults, result builder methods and a package that owns the integer "
-                        + "vocabulary are passed over",
+                        + "witnesses, `#line` and `#column` defaults, result builder methods, the `maxReplacements` of a "
+                        + "`replacing(_:with:maxReplacements:)` in an extension of a `Swift.` type, which restates the standard library's "
+                        + "signature, and a package that owns the integer vocabulary are passed over",
                     repair: .cheap
                 ),
                 examples: [
