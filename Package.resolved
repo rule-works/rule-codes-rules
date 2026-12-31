@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "9a47e4728ba9f10c55be7eb58bc847d761df5dfe"
+        "revision" : "6ed7848130d216988e6b40bf2da7e7f279489be8"
       }
     },
     {
@@ -1060,7 +1060,7 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "4ac5e16429cf7882c99c34e56f53ebf79f7f7b96"
+        "revision" : "ccab2b7796cd8f2fc9fc01c7a58d6b86988d0401"
       }
     },
     {
