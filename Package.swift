@@ -70,6 +70,10 @@ let package = Package(
         .testTarget(
             name: "Rule Policy Tests",
             dependencies: [
+                .product(name: "Byte", package: "byte", condition: .when(traits: ["Command"])),
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Command"])),
+                .product(name: "Git", package: "git", condition: .when(traits: ["Command"])),
+                .product(name: "Git Client", package: "git", condition: .when(traits: ["Command"])),
                 .product(name: "Fleet", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Fleet Policy", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Fleet Command", package: "fleet", condition: .when(traits: ["Command"])),

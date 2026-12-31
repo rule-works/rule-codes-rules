@@ -1,7 +1,11 @@
 #if Command
+    import Byte
+    import File_System
     import Fleet
     import Fleet_Command
     import Fleet_Policy
+    import Git
+    import Git_Client
     import Guidance
     import Lint
     import Rule_Policy
@@ -45,7 +49,19 @@
         #if !os(Windows)
             @Test(.timeLimit(.minutes(5)))
             func `rule codes context states the rules whose check is wanted in its first group`() async throws {
+                let anchor = try File.Path.Temporary.deterministic(prefix: "rule-context-tests", key: "", suffix: "")
+                let root = File.Directory(try File.Path.Temporary.sibling(of: anchor, prefix: "rule-context-tests-"))
+                defer { try? root.delete.recursive() }
+                let git = Git.Client()
+                try git.initialize(at: root.path, worktree: .created)
+                try git.remote("origin", url: "https://github.com/rule-codes/kit.git", at: root.path)
+                let manifest = "let package = Package(name: \"kit\", targets: [.target(name: \"Kit\")])\n"
+                try File(File.Path("\(root.path)/Package.swift")).write.atomic(
+                    contentsOf: Swift.Array(manifest.utf8).map(Byte.init(bitPattern:))
+                )
                 let ended = await #expect(processExitsWith: .exitCode(1), observing: [\.standardOutputContent]) {
+                    [checkout = "\(root.path)" as Swift.String] in
+                    precondition(unsafe chdir(checkout) == 0, "cannot enter \(checkout)")
                     unsafe setenv("RULE_GUIDANCE", "http://127.0.0.1:1/guidance.json", 1)
                     await Fleet.Application.run(
                         under: .rule(identity: .init()),
