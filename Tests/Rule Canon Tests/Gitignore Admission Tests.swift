@@ -21,7 +21,7 @@
             ".github/workflows/ci.yml", ".github/dependabot.yml",
         ]
 
-        @Test(.timeLimit(.minutes(1)), arguments: ["package", "generator"])
+        @Test(.timeLimit(.minutes(1)), arguments: ["package", "generator", "interface"])
         func `a canon tracks what FILE-KIND-001 admits and no other kind`(_ kind: String) throws {
             let rendered = try Gitignore.text(kind)
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -54,6 +54,29 @@
                 #expect(try Self.git(["check-ignore", "-q", "--no-index", path], in: directory) == 1, "\(path)")
             }
             for path in [".build/a", ".swiftpm/a", "Package.resolved", ".DS_Store"] {
+                #expect(try Self.git(["check-ignore", "-q", "--no-index", path], in: directory) == 0, "\(path)")
+            }
+        }
+
+        @Test(.timeLimit(.minutes(1)), arguments: ["fork", "interface"])
+        func `the canon of a fork and of an interface tracks a root NOTICE_md`(_ kind: String) throws {
+            let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: directory) }
+            try Gitignore.text(kind).write(to: directory.appendingPathComponent(".gitignore"), atomically: true, encoding: .utf8)
+            try Self.git(["init", "-q"], in: directory)
+            #expect(try Self.git(["check-ignore", "-q", "--no-index", "NOTICE.md"], in: directory) == 1)
+        }
+
+        @Test(.timeLimit(.minutes(1)))
+        func `the interface canon tracks a vendor's NOTICE_md beside its generated files and no other one below the root`() throws {
+            let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: directory) }
+            try Gitignore.text("interface").write(to: directory.appendingPathComponent(".gitignore"), atomically: true, encoding: .utf8)
+            try Self.git(["init", "-q"], in: directory)
+            #expect(try Self.git(["check-ignore", "-q", "--no-index", "Sources/A/Generated/NOTICE.md"], in: directory) == 1)
+            for path in ["Sources/A/NOTICE.md", "docs/NOTICE.md", "Tests/A Tests/NOTICE.md"] {
                 #expect(try Self.git(["check-ignore", "-q", "--no-index", path], in: directory) == 0, "\(path)")
             }
         }
