@@ -414,5 +414,23 @@
             #expect(inside("Swift.String", "func split(separator: Bool, maxSplits: Int, omittingEmptySubsequences: Bool)") == 1)
             #expect(inside("Swift.String", "func split(separator: S, omittingEmptySubsequences: Bool)") == 1)
         }
+
+        @Test
+        func `the Embedded stand-in for the standard library's split is NOT flagged`() {
+            let source = """
+                #if hasFeature(Embedded)
+                    extension Swift.Collection where Element: Equatable {
+                        @inlinable
+                        @_disfavoredOverload
+                        public func split(
+                            separator: some Swift.Collection<Element>,
+                            maxSplits: Int = .max,
+                            omittingEmptySubsequences: Bool = true
+                        ) -> [SubSequence] { [] }
+                    }
+                #endif
+                """
+            #expect(Self.count(source) == 0)
+        }
     }
 #endif
