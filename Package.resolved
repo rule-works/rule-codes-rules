@@ -1,5 +1,5 @@
 {
-  "originHash" : "aec48361c125332e6fc419623c9a5223945c4120ea9113f88e338d3fb7f82d02",
+  "originHash" : "14331c87f661cf9c1a6e065f4ee28df836f48b54f4b4ec3c359df570f52d8c91",
   "pins" : [
     {
       "identity" : "addition",
@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "dc650ed09c690c61ea06b696409c7bfaa7c27bb9"
+        "revision" : "f9ea2ef2f9c0a166f3d6bb2b3a7249ddd624360d"
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "8948084043516674fc75d6e2427e57fb6ce81837"
+        "revision" : "3420029bb5b850ff3c7356a962b53be3c80b2703"
       }
     },
     {
@@ -1141,7 +1141,7 @@
       "location" : "https://github.com/rule-codes/linux-kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "22bc7a5e7ff2c4e0270604e612acf65ffbea7ac3"
+        "revision" : "4791b8520fca41e32a0df9bb3441149b402e365d"
       }
     },
     {
