@@ -45,7 +45,47 @@
                     ),
                 ]
             }
+            if !fork {
+                examples += [
+                    .breach(
+                        "generated comment after the vendor notice",
+                        at: "Sources/Vendor/Generated/Vendor.Value.swift",
+                        "// Copyright (c) Meta Platforms, Inc. and affiliates.\n\n// Note\n\nstruct Value {}"
+                    ),
+                    .breach(
+                        "licence header outside a generated folder",
+                        at: "Sources/Vendor/VendorGenerated/Vendor.Value.swift",
+                        "// Copyright (c) Meta Platforms, Inc. and affiliates.\n\nstruct Value {}"
+                    ),
+                ]
+            }
             examples += [
+                .passes(
+                    "generated vendor notice",
+                    at: "Sources/Vendor/Generated/Vendor.Value.swift",
+                    "// Copyright (c) Meta Platforms, Inc. and affiliates.\n"
+                        + "// Licensed under the licence in LICENSE.md beside this file.\n\nstruct Value {}"
+                ),
+                .passes(
+                    "generated licence identifier below a generated folder",
+                    at: "Sources/Vendor/Generated/Types/Vendor.Value.swift",
+                    "// SPDX-License-Identifier: MIT\n\nstruct Value {}"
+                ),
+                .breach(
+                    "generated header attached to the code",
+                    at: "Sources/Vendor/Generated/Vendor.Value.swift",
+                    "// Copyright (c) Meta Platforms, Inc. and affiliates.\nstruct Value {}"
+                ),
+                .breach(
+                    "generated header naming neither",
+                    at: "Sources/Vendor/Generated/Vendor.Value.swift",
+                    "// Generated from the description.\n\nstruct Value {}"
+                ),
+                .breach(
+                    "generated notice below the code",
+                    at: "Sources/Vendor/Generated/Vendor.Value.swift",
+                    "struct Value {}\n\n// Copyright (c) Meta Platforms, Inc. and affiliates.\n\nstruct Other {}"
+                ),
                 .breach(
                     "line",
                     at: "Sources/Structure Core/Value.swift",
@@ -183,15 +223,17 @@
                     + "expected-note` and `// expected-remark` lines the compiler's -verify mode reads, and in a counted call "
                     + "under Tests/Allocations the `// CEILING:` line that says why its count is what it is (`--fix` writes a "
                     + "`///` comment of a counted test as one). This checks that a comment is one of these, not that what it "
-                    + "says is true. In a fork, the comments at the top of a file before its first blank line are admitted when "
-                    + "one of them names a copyright or a licence: the header a file from the upstream keeps, and the notice "
-                    + "that a changed file of an Apache 2.0 upstream carries.",
+                    + "says is true. In a file below a folder named `Generated`, the comments at the top of the file before its "
+                    + "first blank line are admitted when one of them names a copyright or a licence: the notice a vendor's "
+                    + "licence asks for in every copy. In a fork, such comments at the top of any file are admitted up to the "
+                    + "last blank line before the code: the header a file from the upstream keeps, and the notice that a "
+                    + "changed file of an Apache 2.0 upstream carries.",
                 basis: .judgement("SOURCE-NO-COMMENTS"),
                 fix: nil,
                 applies: .always,
                 check: .detector(
                     sees: "every comment in a file under Sources/ or Tests/; the admitted disclosure and directive lines, and in a fork "
-                        + "a licence header, are passed over",
+                        + "or below a `Generated` folder a licence header, are passed over",
                     repair: .cheap
                 ),
                 examples: examples

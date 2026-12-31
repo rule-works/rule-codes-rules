@@ -486,6 +486,18 @@
         }
 
         @Test
+        func `the vendor notice of a generated file is kept and a later comment is removed`() {
+            let file = "Sources/X/Generated/A.swift"
+            let source = "// Copyright 2026 A\n// See LICENSE\n\n// note\n\nlet a = 1"
+            #expect(Self.findings(source, file: file) == 1)
+            #expect(Self.repaired(source, file: file) == "// Copyright 2026 A\n// See LICENSE\n\n\nlet a = 1")
+            #expect(Self.findings(source, file: file, fork: true) == 0)
+            let windows = "// Copyright 2026 A\r\n\r\nlet a = 1"
+            #expect(Self.findings(windows, file: file) == 0)
+            #expect(Self.repaired(windows, file: file) == windows)
+        }
+
+        @Test
         func `the block above an unchecked declaration is admitted when it says why`() {
             for declaration in ["var a = 1", "func a() {}", "class A {}", "struct A {}"] {
                 let source = "// WHY: one thread writes it.\n// It is read after the join.\nnonisolated(unsafe) \(declaration)"

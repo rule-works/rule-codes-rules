@@ -6,14 +6,15 @@
             Self(
                 "markdown file",
                 statement: "A repository's prose is one README.md per package, the root's and each nested package's; besides it only "
-                    + "LICENSE.md, LICENSE-COMMERCIAL.md and NOTICE.md beside each README.md, DocC catalogs and test fixtures.",
+                    + "LICENSE.md, LICENSE-COMMERCIAL.md and NOTICE.md beside each README.md, a vendor's LICENSE.md and NOTICE.md "
+                    + "below a folder named `Generated`, DocC catalogs and test fixtures.",
                 reason: "Fold what is still true into a README.md, a type, a test or an issue, and delete the file.",
                 basis: .judgement(nil),
                 fix: nil,
                 applies: .rootManifest,
                 check: .detector(
-                    sees: "the Markdown documents of the repository; the admitted names in each package, DocC catalogs and test fixtures "
-                        + "are passed over",
+                    sees: "the Markdown documents of the repository; the admitted names in each package, a vendor's licence and notice "
+                        + "below a `Generated` folder, DocC catalogs and test fixtures are passed over",
                     repair: .cheap
                 ),
                 examples: [
@@ -51,6 +52,32 @@
                                 packages: ["example-app"]
                             )
                         ),
+                        "let package = Package(name: \"Fixture\")"
+                    ),
+                    .passes(
+                        "vendor licence of generated code",
+                        at: Lint.Place(
+                            "Package.swift",
+                            beside: Lint.Place.Surroundings(
+                                documents: [
+                                    "README.md", "Sources/Vendor/Generated/LICENSE.md", "Sources/Vendor/Generated/Types/NOTICE.md",
+                                ]
+                            )
+                        ),
+                        "let package = Package(name: \"Fixture\")"
+                    ),
+                    .breach(
+                        "other prose of generated code",
+                        at: Lint.Place(
+                            "Package.swift",
+                            beside: Lint.Place.Surroundings(
+                                documents: [
+                                    "README.md", "Sources/Vendor/Generated/README.md", "Sources/Vendor/Generated/NOTES.md",
+                                    "Sources/Vendor/Generated/LICENSE-COMMERCIAL.md",
+                                ]
+                            )
+                        ),
+                        count: 3,
                         "let package = Package(name: \"Fixture\")"
                     ),
                     .breach(

@@ -22,7 +22,8 @@
                     let contents = StructureCommentInSourceRewriter(
                         ceiling: structureCommentInSourceIsCounted(source.address),
                         verify: structureCommentInSourceIsTest(source.address),
-                        header: fork
+                        header: fork || structureCommentInSourceIsGenerated(source.address),
+                        upstream: fork
                     )
                     .rewrite(Syntax(source.tree)).description
                     return contents == original
@@ -34,7 +35,8 @@
                 let visitor = StructureCommentInSourceVisitor(
                     ceiling: structureCommentInSourceIsCounted(source.address),
                     verify: structureCommentInSourceIsTest(source.address),
-                    header: fork
+                    header: fork || structureCommentInSourceIsGenerated(source.address),
+                    upstream: fork
                 )
                 return visitor.matches(in: source.tree)
             }
@@ -50,11 +52,13 @@
         let ceiling: Swift::Bool
         let verify: Swift::Bool
         let header: Swift::Bool
+        let upstream: Swift::Bool
 
-        init(ceiling: Swift::Bool, verify: Swift::Bool, header: Swift::Bool = false) {
+        init(ceiling: Swift::Bool, verify: Swift::Bool, header: Swift::Bool = false, upstream: Swift::Bool = false) {
             self.ceiling = ceiling
             self.verify = verify
             self.header = header
+            self.upstream = upstream
         }
     }
 
@@ -82,6 +86,11 @@
             guard let next = body.dropFirst(kind.count).first else { return false }
             return next == " " || next == "@" || next == "{" || next.isNumber
         }
+    }
+
+    internal func structureCommentInSourceIsGenerated(_ file: Path::Path) -> Swift::Bool {
+        let path = file.portable
+        return path.hasPrefix("Generated/") || path.contains("/Generated/")
     }
 
     internal func structureCommentInSourceIsTest(_ file: Path::Path) -> Swift::Bool {
@@ -227,14 +236,19 @@
 
     internal let structureCommentInSourceLicenceWords: [Swift::String] = ["copyright", "licence", "license", "spdx-license-identifier"]
 
-    internal func structureCommentInSourceLicenceHeader(_ trivia: Trivia) -> Swift::Set<Swift::Int> {
-        let pieces = Array(trivia)
-        let blank = pieces.lastIndex { piece in
-            switch piece {
-            case .newlines(let count), .carriageReturnLineFeeds(let count): count > 1
-            default: false
-            }
+    private func structureCommentInSourceIsBlankLine(_ piece: TriviaPiece) -> Swift::Bool {
+        switch piece {
+        case .newlines(let count), .carriageReturnLineFeeds(let count): count > 1
+        default: false
         }
+    }
+
+    internal func structureCommentInSourceLicenceHeader(_ trivia: Trivia, upstream: Swift::Bool) -> Swift::Set<Swift::Int> {
+        let pieces = Array(trivia)
+        let blank =
+            upstream
+            ? pieces.lastIndex(where: structureCommentInSourceIsBlankLine)
+            : pieces.firstIndex(where: structureCommentInSourceIsBlankLine)
         guard let blank else { return [] }
         var block: Swift::Set<Swift::Int> = []
         var licensed = false
@@ -279,7 +293,7 @@
             var matches: [Lint.Rule.Site] = []
             var position = start
             let admitted = structureCommentInSourceAdmittedIndices(trivia, invariant: invariant, ceiling: ceiling)
-                .union(header ? structureCommentInSourceLicenceHeader(trivia) : [])
+                .union(header ? structureCommentInSourceLicenceHeader(trivia, upstream: upstream) : [])
                 .union(first ? structureCommentInSourceToolsVersion(trivia) : [])
             for (index, piece) in trivia.enumerated() {
                 defer { position = position.advanced(by: piece.sourceLength.utf8Length) }

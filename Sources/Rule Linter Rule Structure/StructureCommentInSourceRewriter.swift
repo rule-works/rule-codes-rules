@@ -6,11 +6,13 @@
         let ceiling: Swift::Bool
         let verify: Swift::Bool
         let header: Swift::Bool
+        let upstream: Swift::Bool
 
-        init(ceiling: Swift::Bool, verify: Swift::Bool, header: Swift::Bool = false) {
+        init(ceiling: Swift::Bool, verify: Swift::Bool, header: Swift::Bool = false, upstream: Swift::Bool = false) {
             self.ceiling = ceiling
             self.verify = verify
             self.header = header
+            self.upstream = upstream
             super.init(viewMode: .sourceAccurate)
         }
 
@@ -48,7 +50,7 @@
             var pieces: [TriviaPiece] = []
             var skipNewline = false
             let admitted = structureCommentInSourceAdmittedIndices(trivia, invariant: invariant, ceiling: ceiling)
-                .union(header ? structureCommentInSourceLicenceHeader(trivia) : [])
+                .union(header ? structureCommentInSourceLicenceHeader(trivia, upstream: upstream) : [])
                 .union(first ? structureCommentInSourceToolsVersion(trivia) : [])
             for (index, piece) in trivia.enumerated() {
                 if skipNewline {
