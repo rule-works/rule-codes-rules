@@ -259,7 +259,7 @@
       "location" : "https://github.com/rule-codes/coder",
       "state" : {
         "branch" : "main",
-        "revision" : "363897b39a810fa86fc1e9e97da9a4d222c57fa0"
+        "revision" : "a0c63461f56b48f4da313ac1bafc7154b2be1c94"
       }
     },
     {
@@ -304,7 +304,7 @@
       "location" : "https://github.com/rule-codes/compiler-symbol-graph",
       "state" : {
         "branch" : "main",
-        "revision" : "2e3ff60958d7ee85c0e2a2a5d86bbbca669242ef"
+        "revision" : "fae3cb14fe67b877eb3197165e8febefae82630a"
       }
     },
     {
@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "d23145db73f2a4fa2e21b8f25610a3fff664d35e"
+        "revision" : "d32e8f2535ba050247722c8a038ff9bdfafd4574"
       }
     },
     {
@@ -1330,7 +1330,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "c0bd3e085cfd592ea3b5cb3d23fb64db7ffcafac"
+        "revision" : "95caca9b8c2b2dcc5dba019ce86d4eb357d97603"
       }
     },
     {
