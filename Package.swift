@@ -42,7 +42,8 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/package", branch: "main"),
         .package(url: "https://github.com/rule-codes/package-graph", branch: "main", traits: ["SwiftSyntax"]),
         .package(url: "https://github.com/rule-codes/path", branch: "main"),
-        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro", "Syntax"]),
+        .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/guidance", branch: "main"),
     ],
     targets: [
@@ -173,6 +174,8 @@ let package = Package(
             name: "Rule Linter Rule Idiom",
             dependencies: [
                 .target(name: "Rule Definitions"),
+                .product(name: "Algebra Shape Syntax", package: "algebra", condition: .when(traits: ["Command"])),
+                .product(name: "Product Syntax", package: "product", condition: .when(traits: ["Command"])),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Rule Scope", package: "lint", condition: .when(traits: ["Command"])),

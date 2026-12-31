@@ -1,7 +1,9 @@
 #if Command
+    internal import Algebra_Shape_Syntax
     internal import Lint
     internal import Lint_Place
     internal import Lint_Rule_Scope
+    internal import Product_Syntax
     internal import SwiftSyntax
 
     extension Idiom.Copy {
@@ -40,7 +42,7 @@
                 guard label == property.name, name == property.name else { return false }
                 guard !property.defaults || parameter.defaultValue != nil else { return false }
                 if let type = property.type, parameter.ellipsis != nil || Self.spelling(type) != Self.spelling(parameter.type) { return false }
-                if let type = property.type, !Self.isFunction(type), !Self.escaping(in: parameter.type).isEmpty { return false }
+                if let type = property.type, Algebra.Shape.Syntax.Requirements.escaping(type).isEmpty, !Self.escaping(in: parameter.type).isEmpty { return false }
                 if access == .public, let value = parameter.defaultValue?.value, Self.names(value) { return false }
             }
             return access == written(properties)
@@ -99,14 +101,6 @@
 
         private static func escaping(in type: TypeSyntax) -> [AttributeSyntax] {
             Lint.Syntax.collect(AttributeSyntax.self, in: type, where: { $0.attributeName.trimmedDescription == "escaping" })
-        }
-
-        private static func isFunction(_ type: TypeSyntax) -> Swift::Bool {
-            if let attributed = type.as(AttributedTypeSyntax.self) { return isFunction(attributed.baseType) }
-            if let tuple = type.as(TupleTypeSyntax.self), tuple.elements.count == 1, let only = tuple.elements.first, only.firstName == nil {
-                return isFunction(only.type)
-            }
-            return type.is(FunctionTypeSyntax.self)
         }
 
         private static func spelling(_ type: TypeSyntax) -> Swift::String {
