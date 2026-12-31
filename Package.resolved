@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "6ed7848130d216988e6b40bf2da7e7f279489be8"
+        "revision" : "dc650ed09c690c61ea06b696409c7bfaa7c27bb9"
       }
     },
     {
@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/git",
       "state" : {
         "branch" : "main",
-        "revision" : "fdaa7dd3569f78a3e8003e79f8a3c851214d6333"
+        "revision" : "fb67191f8e71d7edcd06704850885bcb63f7df91"
       }
     },
     {
@@ -1060,7 +1060,7 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "ccab2b7796cd8f2fc9fc01c7a58d6b86988d0401"
+        "revision" : "fccc68929c47cfe8e4a3fba2a7673d3b5eef626a"
       }
     },
     {
@@ -1411,7 +1411,7 @@
       "location" : "https://github.com/rule-codes/package-manager",
       "state" : {
         "branch" : "main",
-        "revision" : "efcb64a8a2ce92ed4148915ad2cad0bcabf31189"
+        "revision" : "18b367d11a8ee290e9cc83e767823afb9b554b4b"
       }
     },
     {
@@ -1789,7 +1789,7 @@
       "location" : "https://github.com/rule-codes/standard-library-extensions",
       "state" : {
         "branch" : "main",
-        "revision" : "75f55a066a210431afe2ea15b3e313ee5d0093b9"
+        "revision" : "29c2914ade3704d039e0bd3c20d5bb2d6ef18c14"
       }
     },
     {
@@ -1843,7 +1843,7 @@
       "location" : "https://github.com/rule-codes/sweep",
       "state" : {
         "branch" : "main",
-        "revision" : "9c65e5a7fa572ee6b9289f89d2218bd934172f7c"
+        "revision" : "399e5a23548d03f566828154fda8dda56eda4e1e"
       }
     },
     {
