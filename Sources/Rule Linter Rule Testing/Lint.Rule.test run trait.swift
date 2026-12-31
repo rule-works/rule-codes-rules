@@ -1,8 +1,10 @@
 #if Command
     public import Lint
     public import Lint_Place
+    internal import Lint_Rule_Scope
     internal import Rule_Definitions
     internal import Rule_Linter_Rule_Manifest
+    internal import SwiftParser
     internal import SwiftSyntax
 
     extension Lint.Rule {
@@ -11,17 +13,55 @@
             default: .note,
             repair: { source in
                 guard let test = Manifest.Test(source), !test.live else { return .unchanged }
-                let importing = TestingHangImport(in: source.tree)
-                let taken = test.takes(product: TestingHangImport.product, in: source)
-                guard importing.isWritten || taken else { return .unchanged }
-                let rewriter = TestingTimeLimitRewriter()
-                let rewritten = rewriter.visit(source.tree)
-                guard rewriter.changed, let contents = importing.added(to: rewritten) else { return .unchanged }
-                return .edits([.rewrite(path: source.path, contents: contents)])
+                let limits = TestingTimeLimits(in: source.tree)
+                guard !limits.changes.isEmpty else { return .unchanged }
+                var contents = limits.rewritten(source.tree)
+                var edits: [Lint.Rule.Repair.Edit<Path::Path, Swift::String>] = []
+                if limits.writesHang {
+                    let importing = TestingHangImport(in: source.tree)
+                    if !importing.isWritten {
+                        switch testingHangManifest(of: test, in: source) {
+                        case nil:
+                            return .refused(.unsupportedSourceShape("the manifest of this test target could not be read"))
+
+                        case .refused(let reason):
+                            return .refused(.unsupportedSourceShape(reason))
+
+                        case .written(let manifest):
+                            edits.append(.rewrite(path: "Package.swift", contents: manifest))
+
+                        case .taken:
+                            break
+                        }
+                        guard let imported = importing.added(to: Parser.parse(source: contents)) else {
+                            return .refused(.unsupportedSourceShape("the file does not import Testing"))
+                        }
+                        contents = imported
+                    }
+                }
+                return .edits([.rewrite(path: source.path, contents: contents)] + edits)
             }
         ) { source in
             guard let test = Manifest.Test(source), !test.live else { return [] }
-            return `Testing Run Trait`.found(in: source.tree)
+            let limits = TestingTimeLimits(in: source.tree)
+            var kept = Swift::Dictionary(limits.kept.map { ($0.argument.position, $0.reason) }, uniquingKeysWith: { first, _ in first })
+            if limits.writesHang, !TestingHangImport(in: source.tree).isWritten {
+                let blocked: Swift::String? =
+                    if case .refused(let reason) = testingHangManifest(of: test, in: source) { reason } else { nil }
+                if let blocked {
+                    for argument in limits.replaced { kept[argument.position] = blocked }
+                }
+            }
+            return `Testing Run Trait`.found(in: source.tree).map { site in
+                kept[site.position].map { Lint.Rule.Site(at: site.position, case: "time limit kept", ["reason": $0]) } ?? site
+            }
         }
+    }
+
+    private func testingHangManifest(of test: Manifest.Test, in source: borrowing Lint.Source.Parsed) -> TestingHangManifest? {
+        guard let root = Lint.Rule.Scope.File.root(of: source),
+            let text = Lint.Rule.Scope.File.text(at: root + "/Package.swift")
+        else { return nil }
+        return TestingHangManifest(text, target: test.target)
     }
 #endif

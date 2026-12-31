@@ -86,7 +86,7 @@
             Lint.Scope.Declaration.nominal(node).map { ($0.attributes, $0.name) }
         }
 
-        private static func context(of node: Syntax, including: Swift::Bool = false) -> [Swift::String] {
+        static func context(of node: Syntax, including: Swift::Bool = false) -> [Swift::String] {
             var enclosing: [Syntax] = []
             var current = including ? node : node.parent
             while let candidate = current {

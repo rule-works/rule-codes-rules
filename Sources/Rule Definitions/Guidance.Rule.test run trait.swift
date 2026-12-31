@@ -21,6 +21,12 @@
                             + "in its place: one limit for every test, there only to end a test that hangs. It is in the product "
                             + "`Standard Library Extensions Test Support` of rule-codes/standard-library-extensions."
                     ),
+                    .init(
+                        "time limit kept",
+                        "`.timeLimit` gives this test a limit of its own, which `rule codes lint --fix` leaves: ‹reason›. Write "
+                            + "`.hang` in its place, from the product `Standard Library Extensions Test Support` of "
+                            + "rule-codes/standard-library-extensions, or make the test short enough for it."
+                    ),
                     .init("serialized", "`.serialized` hides state that tests share. Give each test its own value, and remove it."),
                     .init(
                         "environment",
@@ -40,6 +46,11 @@
                         at: "Tests/Fixture Tests/Stack Tests.swift",
                         count: 2,
                         "@Suite(.serialized) struct `Stack Tests` { @Test(.timeLimit(.minutes(1))) func `a`() {} }"
+                    ),
+                    .breach(
+                        "a limit longer than the one against a hang",
+                        at: "Tests/Fixture Tests/Stack Tests.swift",
+                        "@Test(.timeLimit(.minutes(30))) func `a`() {}"
                     ),
                     .passes(
                         "the limit against a hang",

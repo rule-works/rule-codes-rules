@@ -23,6 +23,131 @@
             #expect(Lint.Rule.`test run trait`.repair(parsed) == .edits([.rewrite(path: path, contents: imports + new)]))
         }
 
+        @Test(arguments: [
+            (
+                "@Suite(.hang) struct A { @Test(.timeLimit(.minutes(1))) func a() {} }",
+                "@Suite(.hang) struct A { @Test func a() {} }"
+            ),
+            (
+                "@Suite(.timeLimit(.minutes(1))) struct A { @Test(.timeLimit(.minutes(30)), arguments: [1]) func a(b: Int) {} }",
+                "@Suite(.hang) struct A { @Test(arguments: [1]) func a(b: Int) {} }"
+            ),
+            (
+                "@Suite(.hang) struct A { @Suite(.timeLimit(.minutes(1))) struct B {} }",
+                "@Suite(.hang) struct A { @Suite struct B {} }"
+            ),
+            (
+                "@Suite(.hang) struct A {}\nextension A { @Test(.tags(.x), .timeLimit(.minutes(1))) func a() {} }",
+                "@Suite(.hang) struct A {}\nextension A { @Test(.tags(.x)) func a() {} }"
+            ),
+            (
+                "@Suite(.hang) struct A {}\nstruct B { @Test(.timeLimit(.minutes(1))) func a() {} }",
+                "@Suite(.hang) struct A {}\nstruct B { @Test(.hang) func a() {} }"
+            ),
+        ])
+        func `the repair removes a time limit that the suite already has`(old: Swift::String, new: Swift::String) {
+            let path: Path::Path = "Tests/Fixture Tests/Stack Tests.swift"
+            let imports = "import Standard_Library_Extensions_Test_Support\nimport Testing\n"
+            let parsed = Lint.Source.parsed(from: imports + old, file: "Tests/Fixture Tests/Stack Tests.swift", path: path)
+            #expect(Lint.Rule.`test run trait`.repair(parsed) == .edits([.rewrite(path: path, contents: imports + new)]))
+        }
+
+        @Test(arguments: [
+            ("@Test(.timeLimit(.minutes(30))) func a() {}", "longer than the 10 minutes"),
+            ("@Test(.timeLimit(.minutes(limit))) func a() {}", "not written there as a number"),
+        ])
+        func `a limit that hang does not stand for is kept with its reason`(source: Swift::String, reason: Swift::String) {
+            let path: Path::Path = "Tests/Fixture Tests/Stack Tests.swift"
+            let imports = "import Standard_Library_Extensions_Test_Support\nimport Testing\n"
+            let parsed = Lint.Source.parsed(from: imports + source, file: "Tests/Fixture Tests/Stack Tests.swift", path: path)
+            #expect(Lint.Rule.`test run trait`.repair(parsed) == .unchanged)
+            #expect(Lint.Rule.`test run trait`.observe(parsed, .note).findings.map { $0.message.contains(reason) } == [true])
+        }
+
+        @Test func `the repair adds the product of hang to the test target that lacks it`() throws {
+            let folder = try Lint.Source.Fixture.temporary(prefix: "test-run-trait-")
+            defer { Lint.Source.Fixture.remove(folder) }
+            let manifest = """
+                let package = Package(
+                    name: "kit",
+                    dependencies: [
+                        .package(url: "https://github.com/rule-codes/byte", branch: "main"),
+                    ],
+                    targets: [
+                        .testTarget(
+                            name: "Kit Tests",
+                            dependencies: [
+                                .product(name: "Byte", package: "byte"),
+                            ]
+                        )
+                    ]
+                )
+                """
+            let source = "import Testing\n@Suite(.timeLimit(.minutes(1))) struct A {}"
+            let relative = "Tests/Kit Tests/A.swift"
+            try Lint.Source.Fixture.write(manifest, to: folder + "/Package.swift")
+            try Lint.Source.Fixture.write(source, to: folder + "/" + relative)
+            let parsed = Lint.Source.parsed(
+                from: source,
+                file: Lint.Source.Name(folder + "/" + relative),
+                path: Path::Path(stringLiteral: relative)
+            )
+            let written =
+                manifest
+                .replacing(
+                    "branch: \"main\"),",
+                    with: "branch: \"main\"),\n        .package(url: \"https://github.com/rule-codes/standard-library-extensions\", branch: \"main\"),"
+                )
+                .replacing(
+                    "package: \"byte\"),",
+                    with: "package: \"byte\"),\n                .product(name: \"Standard Library Extensions Test Support\", "
+                        + "package: \"standard-library-extensions\"),"
+                )
+            #expect(
+                Lint.Rule.`test run trait`.repair(parsed)
+                    == .edits([
+                        .rewrite(
+                            path: Path::Path(stringLiteral: relative),
+                            contents: "import Standard_Library_Extensions_Test_Support\nimport Testing\n@Suite(.hang) struct A {}"
+                        ),
+                        .rewrite(path: "Package.swift", contents: written),
+                    ])
+            )
+        }
+
+        private static let written: [(manifest: Swift::String, part: Swift::String)] = [
+            (
+                #"let p = Package(name: "k", products: [.library(name: "Standard Library Extensions Test Support", targets: [])], targets: [.testTarget(name: "Kit Tests", dependencies: [])])"#,
+                #"dependencies: [.target(name: "Standard Library Extensions Test Support")]"#
+            ),
+            (
+                #"let p = Package(name: "k", dependencies: [], targets: [.testTarget(name: "Kit Tests")])"#,
+                #"dependencies: [.package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main")], targets: [.testTarget(name: "Kit Tests", dependencies: [.product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions")])])"#
+            ),
+            (
+                #"let p = Package(name: "k", dependencies: [.package(path: "../standard-library-extensions")], targets: [.testTarget(name: "Kit Tests", dependencies: [.product(name: "A", package: "a", condition: .when(traits: ["T"]))])])"#,
+                #"package: "standard-library-extensions", condition: .when(traits: ["T"]))])])"#
+            ),
+        ]
+
+        @Test(arguments: Self.written)
+        func `the product of hang is written as the manifest needs it`(manifest: Swift::String, part: Swift::String) {
+            guard case .written(let written) = TestingHangManifest(manifest, target: "Kit Tests") else {
+                Issue.record("the manifest was not written")
+                return
+            }
+            #expect(written.contains(part), "\(written)")
+        }
+
+        @Test func `a manifest that does not write the dependencies out is left with its reason`() {
+            let manifest = "let p = Package(name: \"k\", targets: [.testTarget(name: \"Kit Tests\", dependencies: shared)])"
+            guard case .refused(let reason) = TestingHangManifest(manifest, target: "Kit Tests") else {
+                Issue.record("the manifest was not refused")
+                return
+            }
+            #expect(reason.contains("not written as a list"))
+        }
+
         @Test func `the import of hang goes before the import of Testing, with its indentation`() {
             let tree = Parser.parse(source: "#if canImport(Testing)\n    import Core\n    import Testing\n#endif\n")
             #expect(
@@ -35,7 +160,10 @@
             let path: Path::Path = "Tests/Fixture Tests/Stack Tests.swift"
             let source = "import Testing\n@Suite(.timeLimit(.minutes(1))) struct A {}"
             let parsed = Lint.Source.parsed(from: source, file: "Tests/Fixture Tests/Stack Tests.swift", path: path)
-            #expect(Lint.Rule.`test run trait`.repair(parsed) == .unchanged)
+            #expect(
+                Lint.Rule.`test run trait`.repair(parsed)
+                    == .refused(.unsupportedSourceShape("the manifest of this test target could not be read"))
+            )
         }
 
         @Test func `hang is no finding, and a time limit names it`() {
