@@ -27,7 +27,8 @@
                 check: .detector(
                     sees: "five or more fields in a row stored from parameters in a struct's initializer that `@Memberwise` writes as "
                         + "it stands, or, in a file with `@Table` or `@Selection`, copied by name from one value; shorter runs, converted "
-                        + "values, a row of the file with a column that the value lacks, with its way back, and an initializer with "
+                        + "values, a row of the file with a column that the value lacks or one read from the value through an optional chain, "
+                        + "with its way back, and an initializer with "
                         + "another label, parameter, parameter type, attribute, default or access level are passed over, as is a public "
                         + "one with a default that names a member in a call (`.init(font: .times)`), an initializer with an escaping closure whose "
                         + "type is a name, which the macro cannot write, and a fork",
@@ -113,6 +114,11 @@
                         "of the way back of a row with a column the value lacks",
                         at: "Sources/Idiom Core/Back.swift",
                         "@Table struct R { let id: Int; let a: Int; let b: Int; let c: Int; let d: Int; let e: Int }; extension V { init(_ r: R) { self.init(a: r.a, b: r.b, c: r.c, d: r.d, e: r.e) } }; extension R { init(_ v: V) { self.init(id: v.id, a: v.a, b: v.b, c: v.c, d: v.d, e: v.e) } }"
+                    ),
+                    .passes(
+                        "of a row with a column read through an optional chain",
+                        at: "Sources/Idiom Core/Chain.swift",
+                        "@Table struct R { let a: Int; let b: Int; let c: Int; let d: Int; let e: Int; let f: Int? }; extension R { init(_ v: V) { self.init(a: v.a, b: v.b, c: v.c, d: v.d, e: v.e, f: v.f?.count) } }"
                     ),
                     .passes(
                         "between two values",

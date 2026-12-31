@@ -31,10 +31,10 @@
                     : rows(arguments.map { Self(argument: $0) }.map { $0?.origin == .parameter ? nil : $0 })
                         .map { (row: $0, conversion: conversion(arguments, row: $0, tables: tables)) }
             }
-            let lacking = copied.compactMap(\.conversion).filter(\.lacks)
+            let unwritable = copied.compactMap(\.conversion).filter { $0.lacks || $0.chains }
             let passed = copied.filter { copy in
                 guard let conversion = copy.conversion else { return true }
-                return !conversion.lacks && !lacking.contains(where: conversion.isAnswered)
+                return !conversion.lacks && !conversion.chains && !unwritable.contains(where: conversion.isAnswered)
             }.map(\.row)
             return (assigned + passed).sorted { $0.first < $1.first }
         }

@@ -40,11 +40,22 @@
                 return Conversion(
                     table: made,
                     value: read,
-                    lacks: !columns.isSubset(of: labels(arguments.filter { reads(base, in: $0.expression) }))
+                    lacks: !columns.isSubset(of: labels(arguments.filter { reads(base, in: $0.expression) })),
+                    chains: arguments.contains { reads(base, in: $0.expression) && isChained($0.expression) }
                 )
             }
             guard let read, let columns = tables[read] else { return nil }
-            return Conversion(table: read, value: made, lacks: !columns.isSubset(of: labels(Swift::Array(arguments))))
+            return Conversion(
+                table: read,
+                value: made,
+                lacks: !columns.isSubset(of: labels(Swift::Array(arguments))),
+                chains: false
+            )
+        }
+
+        private static func isChained(_ expression: ExprSyntax) -> Swift::Bool {
+            expression.is(OptionalChainingExprSyntax.self)
+                || !Lint.Syntax.collect(OptionalChainingExprSyntax.self, in: expression).isEmpty
         }
 
         private static func reads(_ base: Swift::String, in expression: ExprSyntax) -> Swift::Bool {

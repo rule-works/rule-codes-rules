@@ -4,6 +4,7 @@
             let table: Swift::String
             let value: Swift::String?
             let lacks: Swift::Bool
+            let chains: Swift::Bool
         }
     }
 
