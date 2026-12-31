@@ -1456,7 +1456,7 @@
       "location" : "https://github.com/rule-codes/plist",
       "state" : {
         "branch" : "main",
-        "revision" : "9c1dbad5528b23003c3841035e3fcfccf5161100"
+        "revision" : "e1ecd3f08935eac70fb39b5d1583b4fb0955b258"
       }
     },
     {
@@ -1789,7 +1789,7 @@
       "location" : "https://github.com/rule-codes/standard-library-extensions",
       "state" : {
         "branch" : "main",
-        "revision" : "29c2914ade3704d039e0bd3c20d5bb2d6ef18c14"
+        "revision" : "344afe93f5bb3ab6752bed94e7b8fd1bda882c82"
       }
     },
     {
@@ -2023,7 +2023,7 @@
       "location" : "https://github.com/rule-codes/w3c-xml",
       "state" : {
         "branch" : "main",
-        "revision" : "03a79f90eff934cacd19ba0565591eef97579bc8"
+        "revision" : "7467751fac355c35d0988682a5567b78ead90f0a"
       }
     },
     {
