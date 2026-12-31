@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "f9ea2ef2f9c0a166f3d6bb2b3a7249ddd624360d"
+        "revision" : "4642b17c48408965c2f2b51251d2916b8ba085d7"
       }
     },
     {
@@ -1888,7 +1888,7 @@
       "location" : "https://github.com/rule-codes/test",
       "state" : {
         "branch" : "main",
-        "revision" : "df09a1199cb1b1081f9b6e52d9b6eb7e08212afc"
+        "revision" : "7ad4c1ebbcc2f6a964dc7c230b29d1fc0716fd59"
       }
     },
     {
@@ -2014,7 +2014,7 @@
       "location" : "https://github.com/rule-codes/w3c-wgsl",
       "state" : {
         "branch" : "main",
-        "revision" : "da6886d92e718d967e131db1f17ecbb8d630382d"
+        "revision" : "c078a6739c8c399fed26123d66b1929f37ba4cd3"
       }
     },
     {
@@ -2023,7 +2023,7 @@
       "location" : "https://github.com/rule-codes/w3c-xml",
       "state" : {
         "branch" : "main",
-        "revision" : "7467751fac355c35d0988682a5567b78ead90f0a"
+        "revision" : "1f801642096b60ea58d884b504274ddcd92793b5"
       }
     },
     {
