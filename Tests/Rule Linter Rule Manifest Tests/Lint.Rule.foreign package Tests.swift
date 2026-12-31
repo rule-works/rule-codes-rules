@@ -115,7 +115,7 @@
 
         @Test(arguments: [
             "apple/swift-nio", "apple/swift-http-types", "hummingbird-project/hummingbird",
-            "swift-server/async-http-client",
+            "swift-server/async-http-client", "apple/swift-log",
         ])
         func `a package the fleet's own HTTP stack replaced is a finding`(dependency: Swift.String) {
             let observation = Lint.Rule.`foreign package`.observe(

@@ -10,7 +10,6 @@
 
         package static let exceptions: [Manifest.Foreign.Exception] = [
             .init(dependency: "apple/swift-crypto", issue: "rule-codes/Issues#207"),
-            .init(dependency: "apple/swift-log", issue: "rule-codes/Issues#208"),
             .init(dependency: "vapor/postgres-nio", issue: "rule-codes/Issues#209"),
             .init(dependency: "apple/swift-argument-parser", issue: "rule-codes/Issues#210"),
         ]
