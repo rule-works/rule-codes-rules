@@ -18,6 +18,7 @@
                 "let a = Self(home: { _ in\n _ = \(report)\n })",
                 "let a = Directory { _ in \(report) }",
                 "let a = Directory(a: { _ in \(report) }, b: { _ in \(report) })",
+                "let a = Directory { _ in .sample } other: { _ in \(report) }",
             ]
 
             static let other = [

@@ -54,7 +54,7 @@
             }
             guard let test = Manifest.Test(source), !test.live else { return [] }
             let limits = TestingTimeLimits(in: source.tree)
-            var kept = Swift::Dictionary(limits.kept.map { ($0.argument.position, $0.reason) }, uniquingKeysWith: { first, _ in first })
+            var kept = limits.kept.reduce(into: [AbsolutePosition: Swift::String]()) { $0[$1.argument.position] = $1.reason }
             if limits.writesHang, !TestingHangImport(in: source.tree).isWritten {
                 let blocked: Swift::String? =
                     if case .refused(let reason) = testingHangManifest(of: test, in: source) { reason } else { nil }
