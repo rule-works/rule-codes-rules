@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "4642b17c48408965c2f2b51251d2916b8ba085d7"
+        "revision" : "8e7f586a3fa7d7ac1749c480951d9b5db75919bb"
       }
     },
     {
@@ -1051,7 +1051,7 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "428e2d7ab6848117c81dd691a6046deabe9b9545"
+        "revision" : "f872fbf7aaca7d3c9942e6374cce7fca6775c0ae"
       }
     },
     {
@@ -1906,7 +1906,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "99fd227ffff95580038b341d32bc6fbfaf8fc140"
+        "revision" : "69ee6786122a3c1046d9ddc267d24eea8f66314b"
       }
     },
     {
