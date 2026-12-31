@@ -7,7 +7,7 @@
     internal import Lint_Rule_Scope
     internal import Package
     internal import Package_Graph_Syntax
-    internal import Fleet
+    package import Fleet
     internal import Rule_Definitions
     internal import Fleet_Repository_Policy
     internal import SwiftParser
@@ -1075,6 +1075,39 @@
         public static let `repository name of a standards package` = repositoryNameRule(standards: true)
 
         public static let `repository name of a product` = repositoryNameRule(product: true)
+
+        public static let `repository name of a fork` = `repository name of a fork`(original: nil)
+
+        package static func `repository name of a fork`(original: Fleet.Repository.Slug?) -> Lint.Rule {
+            let definition = Guidance.Rule<Lint.Place>.`repository name of a fork`
+            return Lint.Rule(
+                definition,
+                observe: { source, severity in
+                    let held = source.place.repository?.name
+                    let license: Swift::String? = if case .text(let text) = source.index.license { text } else { nil }
+                    return Lint.Rule.observation(manifest: source, severity: severity, definition: definition) { graph in
+                        guard Manifest.isRoot(path: source.path), let position = graph.position, let name = held,
+                            let owner = carriedOwner(of: name, original: original, license: license)
+                        else { return nil }
+                        let plain = Swift::String(name.dropFirst(owner.count + 1))
+                        return [Lint.Rule.Site(at: position, case: "owner", ["name": name, "owner": owner, "plain": plain])]
+                    }
+                }
+            )
+        }
+    }
+
+    private func carriedOwner(of name: Swift::String, original: Fleet.Repository.Slug?, license: Swift::String?) -> Swift::String? {
+        let owner: Swift::String
+        if let original {
+            let spdx = license.map(Fleet.Repository.Slug.isBSD3) == true ? "BSD-3-Clause" : nil
+            guard original.fork(licensed: spdx).name == original.name else { return nil }
+            owner = original.owner
+        } else {
+            owner = "apple"
+        }
+        let prefix = "\(owner)-".lowercased()
+        return name.lowercased().hasPrefix(prefix) && name.count > prefix.count ? Swift::String(name.prefix(owner.count)) : nil
     }
 
     private func repositoryNameRule(standards: Swift::Bool = false, product: Swift::Bool = false) -> Lint.Rule {
@@ -1082,7 +1115,8 @@
         return Lint.Rule(
             definition,
             observe: { source, severity in
-                Lint.Rule.observation(manifest: source, severity: severity, definition: definition) { graph in
+                let held = source.place.repository?.name
+                return Lint.Rule.observation(manifest: source, severity: severity, definition: definition) { graph in
                     guard Manifest.isRoot(path: source.path), let name = graph.name,
                         let position = graph.position, !name.contains(".")
                     else { return nil }
@@ -1093,6 +1127,9 @@
                         || standards && (words.count == 1 || standardNameHasPrimary(graph, named: name))
                     if !own, let last = Fleet.Repository.Name.plural(name) {
                         sites.append(Lint.Rule.Site(at: position, case: "plural", ["name": name, "word": last]))
+                    }
+                    if let alone = [held, name].compactMap(\.self).first(where: Fleet.Publisher.isAlone) {
+                        sites.append(Lint.Rule.Site(at: position, case: "publisher", ["name": alone]))
                     }
                     if let language = Fleet.Repository.Name.language(name) {
                         sites.append(Lint.Rule.Site(at: position, case: "language", ["name": name, "language": language]))

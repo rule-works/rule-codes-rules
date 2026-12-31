@@ -200,18 +200,36 @@
 
         @Test func `a repository named for its standards body alone is no plural`() {
             let source = "let package = Package(name: \"incits\")"
-            #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source) == 0)
-            #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source, in: Lint.Rule.Bundle.Test.`standard Tests`.composition) == 1)
+            #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source) == 1)
+            #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source, in: Lint.Rule.Bundle.Test.`standard Tests`.composition) == 2)
             let document = "let package = Package(name: \"incits-tables\")"
             #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, document) == 1)
+        }
+
+        @Test func `a fork of Apple or of BSD-3 code is named without its owner`() {
+            let bsd = "Redistributions of source code must retain this notice. Neither the name of the holder may be used."
+            func findings(_ name: Swift::String, of original: Fleet.Repository.Slug?, license: Lint.Place.License = .unread) -> Swift::Int {
+                let file = Lint.Source.parsed(from: "let package = Package(name: \"x\")", file: "Package.swift", index: .init(license: license))
+                return Lint.Rule.`repository name of a fork`(original: original)
+                    .located(in: .init(name, kind: "fork")).observe(file, .warning).findings.count
+            }
+            let apple = Fleet.Repository.Slug(owner: "apple", name: "swift-log")
+            let google = Fleet.Repository.Slug(owner: "google", name: "promises")
+            #expect(findings("apple-swift-log", of: apple) == 1)
+            #expect(findings("apple-swift-log", of: nil) == 1)
+            #expect(findings("swift-log", of: apple) == 0)
+            #expect(findings("google-promises", of: google, license: .text(bsd)) == 1)
+            #expect(findings("promises", of: google, license: .text(bsd)) == 0)
+            #expect(findings("google-promises", of: google, license: .text("Apache License")) == 0)
         }
 
         @Test func `a namespace is named for its body, with or without publications, and its target for the body alone`() {
             for (name, target, count) in [("iso", "ISO", 0), ("iso-publications", "ISO", 0), ("iso-publications", "ISO Publications", 1)] {
                 let source = "let package = Package(name: \"\(name)\", targets: [.target(name: \"\(target)\")])"
                 #expect(Self.manifestFindings(Lint.Rule.`standard name`.id, source) == count, "\(name) \(target)")
-                #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source) == 0)
-                #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source, in: Lint.Rule.Bundle.Test.`standard Tests`.composition) == 0)
+                let alone = name == "iso" ? 1 : 0
+                #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source) == alone)
+                #expect(Self.manifestFindings(Lint.Rule.`repository name`.id, source, in: Lint.Rule.Bundle.Test.`standard Tests`.composition) == alone)
             }
         }
 

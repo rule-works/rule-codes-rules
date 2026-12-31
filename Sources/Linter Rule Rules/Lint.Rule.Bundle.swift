@@ -290,7 +290,6 @@
             Lint.Rule.`product name`.id,
             Lint.Rule.`property named flags`.id,
             Lint.Rule.`redundant prefix`.id,
-            Lint.Rule.`repository name`.id,
             Lint.Rule.`single type namespace`.id,
             Lint.Rule.`tag suffix`.id,
             Lint.Rule.`test target naming`.id,

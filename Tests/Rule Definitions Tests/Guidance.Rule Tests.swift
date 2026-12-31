@@ -49,6 +49,8 @@
             let names: [Rule] = [.`repository name`, .`repository name of a standards package`, .`repository name of a product`]
             #expect(names.map { Self.shown($0, "plural") } == [.breach(1), .passes, .passes])
             #expect(names.map { Self.shown($0, "plural and a language") } == [.breach(2), .breach(2), .breach(1)])
+            #expect(names.map { Self.shown($0, "a company's name alone") } == [.breach(1), .breach(1), .breach(1)])
+            #expect(names.map { Self.shown($0, "a publisher's namespace") } == [.passes, .passes, .passes])
             #expect(Self.shown(.`repository name of a standards package`, "a standards body") == .passes)
             #expect(Self.shown(.`repository name of a product`, "a standards body") == nil)
         }

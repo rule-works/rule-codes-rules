@@ -38,6 +38,7 @@
                 located[Lint.Rule.`path name grammar`.id] = .`path name grammar`(words: [], title: standing.title, publication: publication)
             }
             if standing.fork {
+                located[Lint.Rule.`repository name`.id] = .`repository name of a fork`(original: standing.original)
                 located[Lint.Rule.`comment in source`.id] = .`comment in source in fork`
                 located[Lint.Rule.`package policy revision 1`.id] = .`package policy revision 1 in fork`
                 located[Lint.Rule.`xctest import`.id] = .`xctest import in fork`
