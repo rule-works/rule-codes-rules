@@ -17,6 +17,7 @@
                 .`capability before noun`,
                 .`top level type owner`,
                 .`claimed path owner`,
+                .`fork standard library member`,
             ]
         }
     }

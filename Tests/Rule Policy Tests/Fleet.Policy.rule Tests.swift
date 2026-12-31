@@ -1,10 +1,17 @@
 #if Command
     import Fleet
+    import Fleet_Command
     import Fleet_Policy
     import Guidance
     import Lint
     import Rule_Policy
     import Testing
+
+    #if canImport(Glibc)
+        import Glibc
+    #elseif canImport(Darwin)
+        import Darwin
+    #endif
 
     @Suite struct `Fleet.Policy.rule Tests` {
         static let policy = Fleet.Policy.rule(identity: .init())
@@ -34,5 +41,33 @@
             #expect(!Self.policy.asked.isEmpty)
             #expect(!Self.policy.words.isEmpty)
         }
+
+        #if !os(Windows)
+            @Test(.timeLimit(.minutes(5)))
+            func `rule codes context states the rules whose check is wanted in its first group`() async throws {
+                let ended = await #expect(processExitsWith: .exitCode(1), observing: [\.standardOutputContent]) {
+                    unsafe setenv("RULE_GUIDANCE", "http://127.0.0.1:1/guidance.json", 1)
+                    await Fleet.Application.run(
+                        under: .rule(identity: .init()),
+                        arguments: ["rule", "codes", "context", "--kind", "source", "--part", "texts"]
+                    )
+                }
+                let text = Swift.String(decoding: try #require(ended).standardOutputContent, as: Swift.UTF8.self)
+                let lines = text.split(separator: "\n").map(Swift.String.init)
+                let group = try #require(lines.firstIndex(of: "# Rules no tool checks: hold them in mind"))
+                let first = lines[group...]
+                #expect(first.contains("## Rules whose check is wanted"))
+                #expect(first.contains("- general body: A body in a product, an instance or a host names a type its own repository declares."))
+                #expect(first.contains("  Fix: Move the code to the lowest package that owns the concept."))
+                #expect(first.contains("  Check wanted: rule-codes/Issues#243"))
+                #expect(
+                    first.contains(
+                        "- fork standard library member: No module reached from a fork's imports declares a public member on a standard "
+                            + "library type or protocol whose signature names no type of the fleet, unless the original's imports also bring it in."
+                    )
+                )
+                #expect(first.contains("  Check wanted: rule-codes/Issues#304"))
+            }
+        #endif
     }
 #endif
