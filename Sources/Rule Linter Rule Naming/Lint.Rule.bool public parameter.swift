@@ -23,7 +23,10 @@
             if Naming.Build.methods.contains(node.name.text), Naming.isInsideExtensionPattern(Syntax(node)) {
                 return []
             }
-            return node.signature.parameterClause.parameters.filter { namingBoolParameterIsBoolType($0.type) }
+            let restated = Naming.Restated.labels(of: node)
+            return node.signature.parameterClause.parameters.filter {
+                namingBoolParameterIsBoolType($0.type) && !restated.contains($0.firstName.text)
+            }
         }
         guard let node = declaration.as(InitializerDeclSyntax.self),
             Lint.Visibility.isDeclared(minimum: .public, in: node.modifiers, orExtensionAround: Syntax(node))

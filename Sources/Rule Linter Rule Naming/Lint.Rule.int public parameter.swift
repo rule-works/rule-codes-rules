@@ -22,20 +22,6 @@
         ["sign", "exponent", "significand"]
     ]
 
-    private func namingIntParameterStandardLibraryLabel(of function: FunctionDeclSyntax) -> Swift::String? {
-        guard function.name.text == "replacing",
-            function.signature.parameterClause.parameters.map(\.firstName.text) == ["_", "with", "maxReplacements"]
-        else { return nil }
-        var parent = function.parent
-        while let node = parent {
-            if let declaration = node.as(ExtensionDeclSyntax.self) {
-                return declaration.extendedType.trimmedDescription.hasPrefix("Swift.") ? "maxReplacements" : nil
-            }
-            parent = node.parent
-        }
-        return nil
-    }
-
     private func namingIntParameterIsBareInt(_ type: TypeSyntax) -> Bool {
         namingIsBare(type, "Int")
     }
@@ -43,9 +29,9 @@
     private func namingIntParameterSites(in tree: SourceFileSyntax) -> [Lint.Rule.Site] {
         var sites: [Lint.Rule.Site] = []
 
-        func checkParameters(_ parameters: FunctionParameterListSyntax, passing label: Swift::String? = nil) {
+        func checkParameters(_ parameters: FunctionParameterListSyntax, passing labels: Swift::Set<Swift::String> = []) {
             for parameter in parameters {
-                guard namingIntParameterIsBareInt(parameter.type), parameter.firstName.text != label else { continue }
+                guard namingIntParameterIsBareInt(parameter.type), !labels.contains(parameter.firstName.text) else { continue }
                 if let macro = parameter.defaultValue?.value.as(MacroExpansionExprSyntax.self),
                     ["line", "column"].contains(macro.macroName.text)
                 {
@@ -65,7 +51,7 @@
                 }
                 checkParameters(
                     function.signature.parameterClause.parameters,
-                    passing: namingIntParameterStandardLibraryLabel(of: function)
+                    passing: Naming.Restated.labels(of: function)
                 )
                 if let returnClause = function.signature.returnClause, namingIntParameterIsBareInt(returnClause.type) {
                     sites.append(Lint.Rule.Site(returnClause.type, case: "return"))

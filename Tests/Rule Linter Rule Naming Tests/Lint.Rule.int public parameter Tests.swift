@@ -376,6 +376,19 @@
         }
 
         @Test
+        func `the standard library's split keeps its maxSplits`() {
+            func inside(_ type: Swift::String, _ member: Swift::String) -> Swift::Int {
+                Self.count("extension \(type) { public \(member) {} }")
+            }
+            let split = "func split(separator: S, maxSplits: Int = .max, omittingEmptySubsequences: Bool = true)"
+            #expect(inside("Swift.Collection where Element: Equatable", split) == 0)
+            #expect(inside("Path", split) == 1)
+            #expect(inside("Swift.String", "func split(separator: Int, maxSplits: Int, omittingEmptySubsequences: Bool)") == 1)
+            #expect(inside("Swift.String", "func split(separator: S, maxSplits: Int)") == 1)
+            #expect(inside("Swift.String", "func splitting(separator: S, maxSplits: Int, omittingEmptySubsequences: Bool)") == 1)
+        }
+
+        @Test
         func `the package that owns the vocabulary speaks in integers`() {
             let source = "public func f(a: Int) {}"
             let owned = Lint.Source.parsed(from: source, types: ["Cardinal"])

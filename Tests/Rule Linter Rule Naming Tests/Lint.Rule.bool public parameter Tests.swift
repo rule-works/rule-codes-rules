@@ -402,5 +402,17 @@
             #expect(literal("") == 1)
             #expect(Self.count("public init(booleanLiteral value: Bool) { use(value) }") == 1)
         }
+
+        @Test
+        func `the standard library's split keeps its omittingEmptySubsequences`() {
+            func inside(_ type: Swift::String, _ member: Swift::String) -> Swift::Int {
+                Self.count("extension \(type) { public \(member) {} }")
+            }
+            let split = "func split(separator: S, maxSplits: Int = .max, omittingEmptySubsequences: Bool = true)"
+            #expect(inside("Swift.Collection where Element: Equatable", split) == 0)
+            #expect(inside("Path", split) == 1)
+            #expect(inside("Swift.String", "func split(separator: Bool, maxSplits: Int, omittingEmptySubsequences: Bool)") == 1)
+            #expect(inside("Swift.String", "func split(separator: S, omittingEmptySubsequences: Bool)") == 1)
+        }
     }
 #endif

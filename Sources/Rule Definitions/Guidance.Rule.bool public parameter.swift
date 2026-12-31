@@ -16,8 +16,9 @@
                 applies: .not(.path(containing: "/Generated/")),
                 check: .detector(
                     sees: "the `Bool` parameters of public functions and initializers; a result builder method in an extension, an "
-                        + "unlabeled or `booleanLiteral` literal witness, and an initializer parameter assigned to the property of the "
-                        + "same name are passed over; so is a file under a folder named Generated",
+                        + "unlabeled or `booleanLiteral` literal witness, an initializer parameter assigned to the property of the "
+                        + "same name, and the `omittingEmptySubsequences` of a `split(separator:maxSplits:omittingEmptySubsequences:)` in an "
+                        + "extension of a `Swift.` type, which restates the standard library's signature, are passed over; so is a file under a folder named Generated",
                     repair: .cheap
                 ),
                 examples: [
