@@ -32,7 +32,7 @@
                     ),
                     .breach(
                         "apache with own holder",
-                        at: root(.text("Apache License\nVersion 2.0, January 2004\n\nCopyright 2025 Coen ten Thije Boonkkamp")),
+                        at: root(.text("Apache License\nVersion 2.0, January 2004\n\nCopyright 2025 rule B.V. i.o. (Coen ten Thije Boonkkamp)")),
                         source
                     ),
                     .passes(

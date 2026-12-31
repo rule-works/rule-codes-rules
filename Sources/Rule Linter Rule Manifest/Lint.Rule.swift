@@ -421,6 +421,7 @@
     }
 
     package let manifestLicenseOwnHolders: [Swift::String] = [
+        "rule b.v.",
         "coen ten thije boonkkamp",
         "swift institute",
         "the swift institute",

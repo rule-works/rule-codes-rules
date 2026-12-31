@@ -63,7 +63,7 @@
 
         @Test
         func `the Apache License with our own copyright line is flagged`() {
-            let apache = "Apache License\nVersion 2.0, January 2004\n\nCopyright 2025 Coen ten Thije Boonkkamp"
+            let apache = "Apache License\nVersion 2.0, January 2004\n\nCopyright 2025 rule B.V. i.o. (Coen ten Thije Boonkkamp)"
             #expect(`Lint.Rule Tests`.`agpl license Tests`.observe(license: .text(apache)).findings.count == 1)
         }
 
@@ -110,7 +110,7 @@
 
         @Test
         func `a licence naming our own holders is not exempt`() {
-            for holder in ["Coen ten Thije Boonkkamp", "Swift Institute"] {
+            for holder in ["rule B.V. i.o. (Coen ten Thije Boonkkamp)", "Coen ten Thije Boonkkamp", "Swift Institute"] {
                 let mit = "MIT License\n\nCopyright (c) 2025-2026 \(holder)\n\nPermission is hereby granted"
                 #expect(`Lint.Rule Tests`.`agpl license Tests`.observe(license: .text(mit)).findings.count == 1)
             }
