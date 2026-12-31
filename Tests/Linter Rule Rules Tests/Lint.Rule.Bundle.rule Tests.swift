@@ -172,6 +172,7 @@
         "test file source",
         "testable import",
         "unfailing test",
+        "unimplemented by hand",
         "ambient input",
         "test run trait",
         "real clock",

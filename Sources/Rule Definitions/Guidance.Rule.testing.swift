@@ -14,6 +14,7 @@
                 .`test file source`,
                 .`testable import`,
                 .`unfailing test`,
+                .`unimplemented by hand`,
                 .`test run trait`,
                 .`real clock`,
                 .`recorded reference`,

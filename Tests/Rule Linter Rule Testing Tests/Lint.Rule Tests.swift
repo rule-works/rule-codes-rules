@@ -9,7 +9,7 @@
     @Suite struct `Lint.Rule Tests` {
         @Test(
             arguments: [
-                Lint.Rule.`suite per file`, .`test file source`, .`testable import`, .`unfailing test`, .`unchecked test`,
+                Lint.Rule.`suite per file`, .`test file source`, .`testable import`, .`unfailing test`, .`unimplemented by hand`, .`unchecked test`,
                 .`untimed test`, .`test run trait`, .`real clock`, .`recorded reference`, .`partial rendering`,
             ].flatMap { rule in rule.controls.map { (rule, $0) } }
         )

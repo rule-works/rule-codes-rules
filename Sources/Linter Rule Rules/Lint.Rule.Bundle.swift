@@ -171,6 +171,7 @@
                 .enable(.`test file source`),
                 .enable(.`testable import`),
                 .enable(.`unfailing test`),
+                .enable(.`unimplemented by hand`),
                 .enable(.`ambient input in tests`),
                 .enable(.`test run trait`),
                 .enable(.`real clock`),
