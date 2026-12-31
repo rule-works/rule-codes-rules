@@ -304,7 +304,7 @@
       "location" : "https://github.com/rule-codes/compiler-symbol-graph",
       "state" : {
         "branch" : "main",
-        "revision" : "fae3cb14fe67b877eb3197165e8febefae82630a"
+        "revision" : "84ef31eb63055a835b1a15f85ffd0ab17a73994a"
       }
     },
     {
@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "a0ef10c4ab6031826b8658b62cf7abf8980b6443"
+        "revision" : "adc0754886ad203de469e631eb13372a550f89e1"
       }
     },
     {
@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/git",
       "state" : {
         "branch" : "main",
-        "revision" : "fb67191f8e71d7edcd06704850885bcb63f7df91"
+        "revision" : "7772d4c0dc502c87af60b0b48677874c5b31a2db"
       }
     },
     {
@@ -1051,7 +1051,7 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "f872fbf7aaca7d3c9942e6374cce7fca6775c0ae"
+        "revision" : "24be867b9b19bca05a966cc0fb1dda1b8bf8fc79"
       }
     },
     {
@@ -1231,7 +1231,7 @@
       "location" : "https://github.com/rule-codes/manifest-resolver",
       "state" : {
         "branch" : "main",
-        "revision" : "694c78f39b3b9b889bf2d0e99c23d547e06c55f4"
+        "revision" : "9830f82a302365856a8e6c768ecdb714417513f5"
       }
     },
     {
@@ -1348,7 +1348,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "7e1a51a6f4e463c99d6f8ff9848487633e4c8575"
+        "revision" : "fea5e1af916e8c59f202c5d4a4349423029154f3"
       }
     },
     {
@@ -1771,7 +1771,7 @@
       "location" : "https://github.com/rule-codes/source",
       "state" : {
         "branch" : "main",
-        "revision" : "602b868e5e8129ca5b9f613ec020374164158722"
+        "revision" : "ec4e7f86cfe9712e5c3f9bf5819b0556fc3a7d86"
       }
     },
     {
