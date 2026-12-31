@@ -974,21 +974,12 @@
       }
     },
     {
-      "identity" : "iso",
-      "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rule-codes/iso",
-      "state" : {
-        "branch" : "main",
-        "revision" : "6079841abe23fea0f0349bbbb4e00e056dccbba4"
-      }
-    },
-    {
       "identity" : "iso-15924",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rule-codes/iso-15924",
       "state" : {
         "branch" : "main",
-        "revision" : "1a53173fa383f0361f44a2135be4a802d0d529f6"
+        "revision" : "68a2f97b2fa650275cae0a4cabd8a233f7c40de8"
       }
     },
     {
@@ -997,7 +988,7 @@
       "location" : "https://github.com/rule-codes/iso-3166",
       "state" : {
         "branch" : "main",
-        "revision" : "cea790d8b378a73addc6b051d89b6b5e21403643"
+        "revision" : "5789ba70ffcbe75b6d1436ca2b718da91c05af79"
       }
     },
     {
@@ -1015,7 +1006,7 @@
       "location" : "https://github.com/rule-codes/iso-4217",
       "state" : {
         "branch" : "main",
-        "revision" : "952e9efd475a98bd7fa1e1ffb5b6aba77d5dfde1"
+        "revision" : "dcc5601c9d11abcc4b6281ab13a1670305c08451"
       }
     },
     {
@@ -1024,7 +1015,7 @@
       "location" : "https://github.com/rule-codes/iso-639",
       "state" : {
         "branch" : "main",
-        "revision" : "c537f21f0ba6925e5aabcdbf30433d48d95614db"
+        "revision" : "db2355d28dff6f562037fab04d6471d1daa738c0"
       }
     },
     {
@@ -1033,7 +1024,7 @@
       "location" : "https://github.com/rule-codes/iso-8601",
       "state" : {
         "branch" : "main",
-        "revision" : "5ec51f82baadd4f3ddb1e3f45f148ed582254f8e"
+        "revision" : "27276391542174c2329549d9783312669a8cd746"
       }
     },
     {
@@ -1051,7 +1042,7 @@
       "location" : "https://github.com/rule-codes/iso-9899",
       "state" : {
         "branch" : "main",
-        "revision" : "185b49d97b7be36221cc6ce5da447dc869e50226"
+        "revision" : "7a2b64e0e2403cfe4ca8baf93aa067f592345726"
       }
     },
     {
@@ -1060,7 +1051,16 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "fccc68929c47cfe8e4a3fba2a7673d3b5eef626a"
+        "revision" : "428e2d7ab6848117c81dd691a6046deabe9b9545"
+      }
+    },
+    {
+      "identity" : "iso-publications",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/iso-publications",
+      "state" : {
+        "branch" : "main",
+        "revision" : "5be4ec4922b345aa939dee0a62a6b6d586c73f11"
       }
     },
     {
@@ -1249,7 +1249,7 @@
       "location" : "https://github.com/rule-codes/memory",
       "state" : {
         "branch" : "main",
-        "revision" : "739ce262e08085204d6f35fcb173a3c568c1cda0"
+        "revision" : "6977511cbf58da70cec0b8d55e0705ed27163ccd"
       }
     },
     {
@@ -1258,7 +1258,7 @@
       "location" : "https://github.com/rule-codes/messagepack",
       "state" : {
         "branch" : "main",
-        "revision" : "a252534ad9d0239206a23ed1cc2119d988a49534"
+        "revision" : "841212789dfcacf169ecc6eb3e7db8d5b89b8fbb"
       }
     },
     {
@@ -1528,7 +1528,7 @@
       "location" : "https://github.com/rule-codes/product",
       "state" : {
         "branch" : "main",
-        "revision" : "77ffb5b37b19095e0c8c80f312cc4780cb67237b"
+        "revision" : "96b628ae91aec564f0c15f1bb2b2213d11be7d01"
       }
     },
     {
@@ -1991,12 +1991,12 @@
       }
     },
     {
-      "identity" : "w3c",
+      "identity" : "w3c-publications",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rule-codes/w3c",
+      "location" : "https://github.com/rule-codes/w3c-publications",
       "state" : {
         "branch" : "main",
-        "revision" : "e7d561f390650f3407b07c0361674d8c7c2b2e8a"
+        "revision" : "6f409738125f42f804a043bec82552a246d74544"
       }
     },
     {
@@ -2005,7 +2005,7 @@
       "location" : "https://github.com/rule-codes/w3c-webassembly",
       "state" : {
         "branch" : "main",
-        "revision" : "bae1ff8a4d5c1e65a044439098acedeb0bb70dad"
+        "revision" : "18e94e392a1ccacdd7b6891de1743e23bf4ca3b0"
       }
     },
     {
@@ -2014,7 +2014,7 @@
       "location" : "https://github.com/rule-codes/w3c-wgsl",
       "state" : {
         "branch" : "main",
-        "revision" : "0015c563dbe3761745d5bc12d1c74e1cc3b12f12"
+        "revision" : "da6886d92e718d967e131db1f17ecbb8d630382d"
       }
     },
     {
@@ -2023,7 +2023,7 @@
       "location" : "https://github.com/rule-codes/w3c-xml",
       "state" : {
         "branch" : "main",
-        "revision" : "f3a96262eaf2b3ff11482dbbe10d08393220641a"
+        "revision" : "03a79f90eff934cacd19ba0565591eef97579bc8"
       }
     },
     {
