@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "c277036159c4c28f8f0bc9157f337f29b1d8188f"
+        "revision" : "a0ef10c4ab6031826b8658b62cf7abf8980b6443"
       }
     },
     {
@@ -1321,7 +1321,7 @@
       "location" : "https://github.com/rule-codes/nist-fips-180",
       "state" : {
         "branch" : "main",
-        "revision" : "1567d3c0571f2ec2e48de1261b924357c1cf9837"
+        "revision" : "02338c935a510f8db0dcca14317de275d1a51c92"
       }
     },
     {
@@ -1348,7 +1348,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "585ca3860ada0a815eeffc4ab200643fe2fff231"
+        "revision" : "7e1a51a6f4e463c99d6f8ff9848487633e4c8575"
       }
     },
     {
