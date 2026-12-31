@@ -1,0 +1,103 @@
+# The release command of this repository. It pins what `rule` is built from and builds that commit for every platform.
+#
+# `rule` holds the code of two repositories: the rules here and the engine in rule-codes/fleet. So a binary's identity is
+# one commit of this repository that names both: a commit with a Package.resolved, which only this workflow writes. A push
+# here starts it. A push to fleet cannot start a workflow of another organization, so the schedule compares fleet's main
+# with the pin. The commit is pushed with the workflow's own token, which starts no further run.
+#
+# The assets of the release `build`, for each platform:
+#   https://github.com/rule-works/rule-codes-rules/releases/download/build/rule-linux-x86_64
+
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  pin:
+    name: Pin fleet
+    if: ${{ !github.event.repository.private }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    concurrency:
+      group: release-pin
+      cancel-in-progress: false
+    outputs:
+      commit: ${{ steps.pin.outputs.commit }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      # The schedule releases only when fleet's main is no longer the pinned commit. A push, and a run started by hand
+      # for a build that failed, always release.
+      - name: Pin what rule is built from
+        id: pin
+        run: |
+          pinned() { jq -r '.pins[] | select(.identity == "fleet") | .state.revision' Package.resolved; }
+          head="$(git rev-parse HEAD)"
+          fleet="$(git ls-remote https://github.com/rule-codes/fleet refs/heads/main | cut -f 1)"
+          test -n "$fleet"
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && [ -f Package.resolved ] && [ "$(pinned)" = "$fleet" ]; then
+            echo "$head pins fleet at $fleet, its main"
+            exit 0
+          fi
+          docker run --rm -v "$PWD:/w" -w /w mirror.gcr.io/library/swift:6.4-noble \
+            swift package update --enable-all-traits --scratch-path /tmp/build
+          git add --force Package.resolved
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit --quiet -m "Pin fleet at $(pinned | cut -c 1-8)"
+            # Where someone pushed first, that push has a run of its own, which pins.
+            if ! git push --quiet origin HEAD:main; then
+              git fetch --quiet origin main
+              if [ "$(git rev-parse origin/main)" = "$head" ]; then exit 1; fi
+              echo "main moved while this ran: the run of that push releases"
+              exit 0
+            fi
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  # Every platform uploads to this release, and any of them may end first, so it is made before they start.
+  page:
+    name: The release exists
+    needs: pin
+    if: ${{ needs.pin.outputs.commit != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        # The tag build was made once, by hand, and the organization lets no workflow make one (decision 1997): without
+        # the tag this fails, and nothing is built.
+        run: |
+          gh release view build > /dev/null 2>&1 ||
+            gh release create build --verify-tag --title "rule, built from main" --notes "The newest build of rule for each platform."
+
+  linux:
+    needs: [pin, page]
+    uses: ./.github/workflows/release-linux.yml
+    with:
+      commit: ${{ needs.pin.outputs.commit }}
+
+  macos:
+    needs: [pin, page]
+    uses: ./.github/workflows/release-macos.yml
+    with:
+      commit: ${{ needs.pin.outputs.commit }}
+
+  windows:
+    needs: [pin, page]
+    uses: ./.github/workflows/release-windows.yml
+    with:
+      commit: ${{ needs.pin.outputs.commit }}

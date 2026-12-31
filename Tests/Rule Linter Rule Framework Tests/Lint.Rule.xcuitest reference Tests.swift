@@ -1,0 +1,129 @@
+#if Command
+    import Lint
+    import Lint_Place
+    import Lint_Rule_Test_Support
+    import Testing
+
+    @testable import Rule_Linter_Rule_Framework
+
+    extension `Lint.Rule Tests` {
+        @Suite
+        struct `xcuitest reference Tests` {
+            @Suite struct Unit {}
+            @Suite struct `Edge Case` {}
+            @Suite struct Integration {}
+        }
+    }
+
+    extension `Lint.Rule Tests`.`xcuitest reference Tests` {
+        static func findings(in source: String, file: String) -> [Diagnostic.Record] {
+            let parsed = Lint.Source.parsed(from: source, file: Lint.Source.Name(file))
+            return Lint.Rule.`xcuitest reference`.observe(parsed, .warning).findings
+        }
+    }
+
+    extension `Lint.Rule Tests`.`xcuitest reference Tests`.Unit {
+        @Test
+        func `XCUITest references in a UI test target are warnings`() {
+            let source = """
+                let application = XCUIApplication()
+                let element: XCUIElement
+                let query: XCUIElementQuery
+                """
+            let findings = `Lint.Rule Tests`.`xcuitest reference Tests`.findings(
+                in: source,
+                file: "Tests/Example UI Tests/Launch Tests.swift"
+            )
+            #expect(findings.count == 3)
+            #expect(findings.allSatisfy { $0.identifier == "xcuitest reference" })
+            #expect(findings.allSatisfy { $0.severity == .warning })
+            let message =
+                "[xcuitest reference] [TEST-XCUITEST]: in a test target whose directory name ends in ` UI Tests`, do not "
+                + "import `XCTest` or use an identifier exactly equal to `XCUIApplication`, `XCUIElement`, or "
+                + "`XCUIElementQuery`; UI tests use only Swift Testing's `@Test` and `@Suite`."
+            #expect(findings.allSatisfy { $0.message == message })
+        }
+
+        @Test
+        func `XCTest import in a UI test target is a warning`() {
+            let findings = `Lint.Rule Tests`.`xcuitest reference Tests`.findings(
+                in: "import XCTest",
+                file: "Tests/Example UI Tests/Launch Tests.swift"
+            )
+            #expect(findings.count == 1)
+        }
+    }
+
+    extension `Lint.Rule Tests`.`xcuitest reference Tests`.`Edge Case` {
+        @Test
+        func `lawful Swift Testing suite is clean`() {
+            let source = """
+                import Testing
+
+                @Suite struct Launch {
+                    @Test func starts() {}
+                }
+                """
+            let findings = `Lint.Rule Tests`.`xcuitest reference Tests`.findings(
+                in: source,
+                file: "Tests/Example UI Tests/Launch Tests.swift"
+            )
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `XCUITest use inside a Swift Testing test still fires`() {
+            let source = """
+                import Testing
+
+                @Test func starts() {
+                    _ = XCUIApplication()
+                }
+                """
+            let findings = `Lint.Rule Tests`.`xcuitest reference Tests`.findings(
+                in: source,
+                file: "Tests/Example UI Tests/Launch Tests.swift"
+            )
+            #expect(findings.count == 1)
+        }
+
+        @Test
+        func `same identifiers outside a UI test target are clean`() {
+            let findings = `Lint.Rule Tests`.`xcuitest reference Tests`.findings(
+                in: "let application = XCUIApplication()",
+                file: "Tests/Example Tests/Launch Tests.swift"
+            )
+            #expect(findings.isEmpty)
+        }
+    }
+
+    extension `Lint.Rule Tests`.`xcuitest reference Tests` {
+        @Test
+        func `only the target that follows the last folder of tests counts`() {
+            let source = """
+                import XCTest
+                let a = XCUIApplication()
+                """
+            let observation = Lint.Rule.`xcuitest reference`.observe(Lint.Source.parsed(from: source, file: "Tests/Kit UI Tests/A.swift"), .warning)
+            #expect(observation.findings.map(\.location.line) == [1, 2])
+        }
+
+        @Test
+        func `a file directly in the tests is in no target`() {
+            let source = """
+                let a = XCUIApplication()
+                """
+            let observation = Lint.Rule.`xcuitest reference`.observe(Lint.Source.parsed(from: source, file: "Kit UI Tests/Tests"), .warning)
+            #expect(observation.findings.map(\.location.line) == [])
+        }
+
+        @Test
+        func `a file outside the tests is in no target of tests`() {
+            let source = """
+                let a = XCUIApplication()
+                """
+            let observation = Lint.Rule.`xcuitest reference`.observe(Lint.Source.parsed(from: source, file: "Sources/Kit UI Tests/A.swift"), .warning)
+            #expect(observation.findings.map(\.location.line) == [])
+        }
+    }
+#endif

@@ -1,0 +1,254 @@
+#if Command
+    import Lint
+    import Lint_Place
+    import Lint_Rule_Test_Support
+    import SwiftParser
+    import SwiftSyntax
+    import Testing
+
+    @testable import Rule_Linter_Rule_Cardinal
+
+    enum `Lint.Rule Tests` {}
+
+    extension `Lint.Rule Tests` {
+        @Suite
+        struct `zero or one literal Tests` {
+            @Suite struct Unit {}
+            @Suite struct `Edge Case` {}
+            @Suite struct Integration {}
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests` {
+        static func findings(
+            in source: Swift::String,
+            file: Swift::String = "test.swift"
+        ) -> [Diagnostic
+            .Record]
+        {
+            let parsed = Lint.Source.parsed(from: source, file: Lint.Source.Name(file))
+            return Lint.Rule.`zero or one literal`.observe(parsed, .warning).findings
+        }
+
+        static func findings(
+            in source: Swift::String,
+            types: Swift::Set<Swift::String>
+        ) -> [Diagnostic.Record] {
+            let parsed = Lint.Source.parsed(from: source, types: types)
+            return Lint.Rule.`zero or one literal`.observe(parsed, .warning).findings
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests`.`Edge Case` {
+        @Test
+        func `Cardinal brand-owner run self-suppresses (§A)`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal(0)",
+                types: ["Cardinal"]
+            )
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `a different brand-owner still fires on a stray Cardinal(0) (§A)`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal(0)",
+                types: ["Ordinal"]
+            )
+            #expect(findings.count == 1)
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests`.Unit {
+        @Test
+        func `Cardinal(0) is flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: "let c = Cardinal(0)")
+            let count = findings.count
+            #expect(count == 1)
+            if count == 1 {
+                #expect(findings[0].identifier == "zero or one literal")
+                #expect(findings[0].severity == .warning)
+            }
+        }
+
+        @Test
+        func `Cardinal(1) is flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: "let c = Cardinal(1)")
+            #expect(findings.count == 1)
+        }
+
+        @Test
+        func `Cardinal.init(0) is flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal.init(0)"
+            )
+            #expect(findings.count == 1)
+        }
+
+        @Test
+        func `Cardinal-of-T angle-bracket generic-specialized (0) is flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal<Int>(0)"
+            )
+            #expect(findings.count == 1)
+        }
+
+        @Test
+        func `Cardinal-of-T angle-bracket generic-specialized dot init(1) is flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal<Int>.init(1)"
+            )
+            #expect(findings.count == 1)
+        }
+
+        @Test
+        func `Cardinal-qualified Cardinal(0) is flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal.Cardinal(0)"
+            )
+            #expect(findings.count == 1)
+        }
+
+        @Test
+        func `Cardinal-qualified Cardinal dot init(1) is flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal.Cardinal.init(1)"
+            )
+            #expect(findings.count == 1)
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests`.Unit {
+        @Test
+        func `Cardinal(2) is NOT flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: "let c = Cardinal(2)")
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `Cardinal(unchecked, 0) (labeled single-arg) is NOT flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal(unchecked: 0)"
+            )
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `Cardinal(0, radix, 10) (true multi-arg) is NOT flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal(0, radix: 10)"
+            )
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `Cardinal(rawValue: 0) (labeled arg) is NOT flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(
+                in: "let c = Cardinal(rawValue: 0)"
+            )
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `Other type with literal 0 is NOT flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: "let i = Int(0)")
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `Cardinal.zero (canonical accessor) is NOT flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: "let c = Cardinal.zero")
+            #expect(findings.isEmpty)
+        }
+
+        @Test
+        func `Cardinal in string literal is NOT flagged`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: #"let s = "Cardinal(0)""#)
+            #expect(findings.isEmpty)
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests`.`Edge Case` {
+        @Test
+        func `Multi-line Cardinal with newline-arg is flagged`() {
+            let source = """
+                let c = Cardinal(
+                    0
+                )
+                """
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: source)
+            #expect(findings.count == 1)
+        }
+
+        @Test
+        func `Custom severity is honored`() {
+            let source = "let c = Cardinal(0)"
+            let parsed = Lint.Source.parsed(from: source)
+            let findings = Lint.Rule.`zero or one literal`.observe(parsed, .error).findings
+            #expect(findings.count == 1)
+            if findings.count == 1 {
+                #expect(findings[0].severity == .error)
+            }
+        }
+
+        @Test
+        func `Empty file produces no findings`() {
+            let findings = `Lint.Rule Tests`.`zero or one literal Tests`.findings(in: "")
+            #expect(findings.isEmpty)
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests`.Integration {
+        static func repaired(_ source: Swift::String) -> Swift::String? {
+            let proposal = Lint.Rule.`zero or one literal`.repair(Lint.Source.parsed(from: source, file: "test.swift"))
+            guard case .edits(let edits) = proposal, case .rewrite(_, let contents) = edits.first else { return nil }
+            return contents
+        }
+
+        @Test
+        func `the repair writes the accessor on the type the call spelled`() {
+            #expect(
+                Self.repaired("let a = Cardinal(0)\nlet b = f(Cardinal.init(1), Cardinal(2))\n")
+                    == "let a = Cardinal.zero\nlet b = f(Cardinal.one, Cardinal(2))\n"
+            )
+            #expect(
+                Self.repaired("let c = Cardinal_Primitives.Cardinal(1) + n\n")
+                    == "let c = Cardinal_Primitives.Cardinal.one + n\n"
+            )
+            let repaired = Self.repaired("let a = Cardinal(0)\n") ?? ""
+            #expect(`Lint.Rule Tests`.`zero or one literal Tests`.findings(in: repaired).isEmpty)
+        }
+
+        @Test
+        func `the repair leaves every other call alone`() {
+            #expect(Self.repaired("let a = Cardinal(2)\nlet b = Ordinal(0)\nlet c = Cardinal(count: 0)\n") == nil)
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests` {
+        @Test
+        func `a call of what has no name makes no count`() {
+            let source = """
+                let a = { Cardinal }()(1)
+                let b = Cardinal(1)
+                let c = Kit.Cardinal(0)
+                let d = Cardinal.init(1)
+                let e = Cardinal(2)
+                """
+            let observation = Lint.Rule.`zero or one literal`.observe(Lint.Source.parsed(from: source, file: "test.swift"), .warning)
+            #expect(observation.findings.map(\.location.line) == [2, 3, 4])
+        }
+    }
+
+    extension `Lint.Rule Tests`.`zero or one literal Tests` {
+        @Test
+        func `the package that declares the count keeps its own calls`() {
+            let source = Lint.Source.parsed(from: "struct Cardinal { static let zero = Cardinal(0) }", types: ["Cardinal"])
+            #expect(Lint.Rule.`zero or one literal`.observe(source, .warning).findings.isEmpty)
+            guard case .unchanged = Lint.Rule.`zero or one literal`.repair(source) else {
+                Issue.record("its own call is rewritten")
+                return
+            }
+        }
+    }
+#endif

@@ -1,0 +1,73 @@
+# rule for macOS (Apple silicon), built from the commit release.yml pins on GitHub's hosted Xcode image and kept gzipped, as
+# rule-macos-arm64.gz.
+# The assets of the release `build`, so that a session without a built rule downloads one:
+#   https://github.com/rule-works/rule-codes-rules/releases/download/build/rule-linux-x86_64
+# Each platform's asset has a list beside it, rule-<platform>.commits: the commits of main up to the one the asset
+# was built from, newest first, and after them every commit of rule-codes/fleet from when `rule` was built there
+# (.github/commits-in-fleet.txt), so that a rule built there finds itself in the list too. An installed rule reads that
+# list to see whether it is behind, and then replaces itself with the asset (`rule version` says how). No workflow reads
+# what another published.
+
+name: Release macOS
+
+on:
+  workflow_call:
+    inputs:
+      commit:
+        description: The commit of this repository to build, which holds the Package.resolved it is built from.
+        type: string
+        required: true
+
+permissions:
+  contents: write
+
+# Commits come more often than a build takes: a commit that stopped the running build would let no build end. So a running
+# build ends, and only the newest commit waits. Each platform is a workflow of its own: a commit that replaces a waiting
+# build of one platform leaves the runs of the other two as they are, and each passes or fails by itself.
+concurrency:
+  group: release-macos
+  cancel-in-progress: false
+
+jobs:
+  # rule for macOS, which the Mac's installed rule follows. A release build on Xcode's toolchain; macOS holds the
+  # standard library.
+  macos:
+    name: rule for macOS
+    runs-on: xcode-27
+    timeout-minutes: 90
+    env:
+      COMMIT: ${{ inputs.commit }}
+      XCODE_VERSION: "27.3"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.commit }}
+          fetch-depth: 0
+      - name: Xcode
+        run: sudo xcode-select -s "/Applications/Xcode_${XCODE_VERSION}.app"
+      - name: Build rule
+        run: |
+          test "$(uname -m)" = arm64
+          swift --version
+          swift build --enable-all-traits --only-use-versions-from-resolved-file -c release --product rule
+          mkdir -p "$RUNNER_TEMP/out"
+          cp "$(swift build --enable-all-traits -c release --show-bin-path)/rule" "$RUNNER_TEMP/out/rule-macos-arm64"
+          "$RUNNER_TEMP/out/rule-macos-arm64" version | tee /dev/stderr | grep -q "^rule $COMMIT"
+          "$RUNNER_TEMP/out/rule-macos-arm64" codes sweep --help > /dev/null
+      - name: Publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # GitHub now and then answers an upload with a server error (run 52859151479: HTTP 500), after --clobber
+          # may already have removed the old asset, so each upload is tried up to four times.
+          publish() {
+            for attempt in 1 2 3; do
+              gh release upload build "$@" --clobber && return 0
+              sleep $((attempt * 20))
+            done
+            gh release upload build "$@" --clobber
+          }
+          gzip -9 -c "$RUNNER_TEMP/out/rule-macos-arm64" > "$RUNNER_TEMP/out/rule-macos-arm64.gz"
+          publish "$RUNNER_TEMP/out/rule-macos-arm64.gz"
+          { git rev-list HEAD; cat .github/commits-in-fleet.txt; } > "$RUNNER_TEMP/out/rule-macos-arm64.commits"
+          publish "$RUNNER_TEMP/out/rule-macos-arm64.commits"

@@ -1,0 +1,9 @@
+#if Command
+    internal import SwiftSyntax
+
+    internal struct Primary {
+        let type: any DeclGroupSyntax & NamedDeclSyntax
+        let extensionPrefix: Swift::String
+        let wrappingExtension: ExtensionDeclSyntax?
+    }
+#endif

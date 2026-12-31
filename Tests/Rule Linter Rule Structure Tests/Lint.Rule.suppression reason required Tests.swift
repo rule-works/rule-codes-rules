@@ -1,0 +1,120 @@
+#if Command
+    import Lint
+    import Lint_Place
+    import Lint_Rule_Test_Support
+    import SwiftParser
+    import SwiftSyntax
+    import Testing
+
+    @testable import Rule_Linter_Rule_Structure
+
+    extension `Lint.Rule Tests` {
+        @Suite
+        struct `suppression reason required Tests` {
+            @Suite struct Unit {}
+            @Suite struct `Edge Case` {}
+            @Suite struct Integration {}
+            @Test
+            func `disable next with prose is permitted`() {
+                let source = """
+                    // swift-linter:disable:next malformed suppression directive
+                    // REASON: the fixture intentionally exercises the suppression channel
+                    let value = compute()
+                    """
+                let parsed = Lint.Source.parsed(from: source, file: "/Sources/X/File.swift")
+                let findings = Lint.Rule.`suppression reason required`.observe(parsed, .error).findings
+                #expect(findings.isEmpty)
+            }
+
+            @Test
+            func `disable line with prose is permitted`() {
+                let source = """
+                    let value = compute() // swift-linter:disable:line malformed suppression directive
+                    // REASON: the line is a controlled fixture
+                    """
+                let parsed = Lint.Source.parsed(from: source, file: "/Sources/X/File.swift")
+                let findings = Lint.Rule.`suppression reason required`.observe(parsed, .error).findings
+                #expect(findings.isEmpty)
+            }
+
+            @Test
+            func `reasonless next and line are flagged`() {
+                let source = """
+                    // swift-linter:disable:next malformed suppression directive
+                    let first = compute()
+                    let second = compute() // swift-linter:disable:line malformed suppression directive
+                    """
+                let parsed = Lint.Source.parsed(from: source, file: "/Sources/X/File.swift")
+                let findings = Lint.Rule.`suppression reason required`.observe(parsed, .error).findings
+                #expect(findings.count == 2)
+            }
+
+            @Test
+            func `whitespace-only reason is flagged`() {
+                let source = """
+                    // swift-linter:disable:next malformed suppression directive
+                    // REASON:    \t
+                    let value = compute()
+                    """
+                let parsed = Lint.Source.parsed(from: source, file: "/Sources/X/File.swift")
+                let findings = Lint.Rule.`suppression reason required`.observe(parsed, .error).findings
+                #expect(findings.count == 1)
+            }
+
+            @Test
+            func `intervening code or a blank line breaks reason association`() {
+                let source = """
+                    // swift-linter:disable:next malformed suppression directive
+                    let first = compute()
+                    // REASON: this later prose is not associated
+                    // swift-linter:disable:next malformed suppression directive
+
+                    // REASON: this later prose is not associated either
+                    let second = compute()
+                    """
+                let parsed = Lint.Source.parsed(from: source, file: "/Sources/X/File.swift")
+                let findings = Lint.Rule.`suppression reason required`.observe(parsed, .error).findings
+                #expect(findings.count == 2)
+            }
+
+            @Test
+            func `a later reason cannot repair an empty immediate reason`() {
+                let source = """
+                    // swift-linter:disable:next malformed suppression directive
+                    // REASON:\(String(repeating: " ", count: 3))
+                    // REASON: later prose does not override the empty continuation
+                    let value = compute()
+                    """
+                let parsed = Lint.Source.parsed(from: source, file: "/Sources/X/File.swift")
+                let findings = Lint.Rule.`suppression reason required`.observe(parsed, .error).findings
+                #expect(findings.count == 1)
+            }
+
+            @Test
+            func `reasonless suppression targeting this rule self-fires`() {
+                let source = """
+                    // swift-linter:disable:next suppression reason required
+                    let value = compute()
+                    """
+                let parsed = Lint.Source.parsed(from: source, file: "/Sources/X/File.swift")
+                let findings = Lint.Rule.`suppression reason required`.observe(parsed, .error).findings
+                #expect(findings.count == 1)
+                #expect(findings.first?.identifier == "suppression reason required")
+            }
+        }
+    }
+
+    extension `Lint.Rule Tests`.`suppression reason required Tests`.`Edge Case` {
+        @Test
+        func `a directive that names no rule needs no reason`() {
+            let parsed = Lint.Source.parsed(from: "// swift-linter:disable:next   \nlet value = 1", file: "Sources/X/File.swift")
+            #expect(Lint.Rule.`suppression reason required`.observe(parsed, .error).findings.isEmpty)
+        }
+
+        @Test
+        func `a directive on the last line has no reason`() {
+            let parsed = Lint.Source.parsed(from: "let value = 1 // swift-linter:disable:line some rule", file: "Sources/X/File.swift")
+            #expect(Lint.Rule.`suppression reason required`.observe(parsed, .error).findings.count == 1)
+        }
+    }
+#endif
