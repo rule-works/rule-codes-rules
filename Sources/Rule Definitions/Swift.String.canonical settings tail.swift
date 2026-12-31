@@ -15,8 +15,8 @@
 
         """
 
-    package let canonicalSettingsTailInFork: Swift::String = canonicalSettingsTailText.with(
-        "[.system, .binary, .plugin, .macro, .test]",
-        for: "[.system, .binary, .plugin, .macro]"
+    package let canonicalSettingsTailInFork: Swift::String = canonicalSettingsTailText.replacing(
+        "[.system, .binary, .plugin, .macro]",
+        with: "[.system, .binary, .plugin, .macro, .test]"
     )
 #endif

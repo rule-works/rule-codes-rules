@@ -39,7 +39,7 @@
                     .breach(
                         "in fork upstream loop over libraries",
                         at: "Package.swift",
-                        both + upstream.with("target.type == .regular", for: "target.type == .test")
+                        both + upstream.replacing("target.type == .test", with: "target.type == .regular")
                     ),
                     .breach("in fork missing", at: "Package.swift", bare),
                 ]
@@ -59,12 +59,12 @@
                 .breach(
                     "then a warning block without an issue",
                     at: "Package.swift",
-                    manifest + warning.with("a bug", for: "rule-codes/toolchain-issues#104")
+                    manifest + warning.replacing("rule-codes/toolchain-issues#104", with: "a bug")
                 ),
                 .breach(
                     "then a block that sets more than one warning",
                     at: "Package.swift",
-                    manifest + warning.with("as: .warning), .define(\"EXTRA\")]", for: "as: .warning)]")
+                    manifest + warning.replacing("as: .warning)]", with: "as: .warning), .define(\"EXTRA\")]")
                 ),
             ]
             return Self(
