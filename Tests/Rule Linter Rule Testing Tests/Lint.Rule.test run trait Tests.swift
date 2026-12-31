@@ -148,6 +148,19 @@
             #expect(reason.contains("not written as a list"))
         }
 
+        @Test func `a counted test loses its time limit, as the generated suite watches it`() {
+            let path: Path::Path = "Tests/Allocations/Kit/Kit Counted Tests.swift"
+            let source = "#if !DEBUG\nextension Allocations {\n    @Test(.timeLimit(.minutes(1))) func a() {}\n}\n#endif"
+            let parsed = Lint.Source.parsed(from: source, file: "Tests/Allocations/Kit/Kit Counted Tests.swift", path: path)
+            #expect(Lint.Rule.`test run trait`.observe(parsed, .note).findings.count == 1)
+            #expect(
+                Lint.Rule.`test run trait`.repair(parsed)
+                    == .edits([
+                        .rewrite(path: path, contents: source.replacing("@Test(.timeLimit(.minutes(1)))", with: "@Test"))
+                    ])
+            )
+        }
+
         @Test func `the import of hang goes before the import of Testing, with its indentation`() {
             let tree = Parser.parse(source: "#if canImport(Testing)\n    import Core\n    import Testing\n#endif\n")
             #expect(

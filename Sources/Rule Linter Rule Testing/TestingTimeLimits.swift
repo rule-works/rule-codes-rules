@@ -10,14 +10,14 @@
         private(set) var kept: [(argument: LabeledExprSyntax, reason: Swift::String)] = []
         private(set) var replaced: [LabeledExprSyntax] = []
 
-        init(in tree: some SyntaxProtocol) {
+        init(in tree: some SyntaxProtocol, watched: Swift::Bool = false) {
             let attributes = Self.attributes(in: tree)
             let limited = Swift::Set(
                 attributes.filter { $0.isSuite && Self.hangsAfterwards($0.attribute) }.map(\.context)
             )
             for found in attributes {
                 let enclosing = found.isSuite ? Swift::Array(found.context.dropLast()) : found.context
-                rewrite(found.attribute, covered: testingPrefixes(enclosing).contains(where: limited.contains))
+                rewrite(found.attribute, covered: watched || testingPrefixes(enclosing).contains(where: limited.contains))
             }
         }
     }

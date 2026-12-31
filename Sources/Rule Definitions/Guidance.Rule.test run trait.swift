@@ -37,7 +37,8 @@
                 applies: .always,
                 check: .detector(
                     sees: "`.timeLimit`, `.serialized` and environment-read `.enabled` or `.disabled` on a `@Test` or `@Suite`, and a `DEBUG` "
-                        + "condition around tests; `.hang` and live test targets are passed over",
+                        + "condition around tests; under `Tests/Allocations`, whose generated suite watches each test, only `.timeLimit`; `.hang` and "
+                        + "live test targets are passed over",
                     repair: .cheap
                 ),
                 examples: [

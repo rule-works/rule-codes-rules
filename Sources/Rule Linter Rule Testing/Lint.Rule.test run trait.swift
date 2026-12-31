@@ -12,6 +12,11 @@
             .`test run trait`,
             default: .note,
             repair: { source in
+                if testingIsCounted(source) {
+                    let limits = TestingTimeLimits(in: source.tree, watched: true)
+                    guard !limits.changes.isEmpty else { return .unchanged }
+                    return .edits([.rewrite(path: source.path, contents: limits.rewritten(source.tree))])
+                }
                 guard let test = Manifest.Test(source), !test.live else { return .unchanged }
                 let limits = TestingTimeLimits(in: source.tree)
                 guard !limits.changes.isEmpty else { return .unchanged }
@@ -42,6 +47,11 @@
                 return .edits([.rewrite(path: source.path, contents: contents)] + edits)
             }
         ) { source in
+            if testingIsCounted(source) {
+                let limits = TestingTimeLimits(in: source.tree, watched: true)
+                let own = Swift::Set(limits.replaced.map(\.position))
+                return `Testing Run Trait`.found(in: source.tree).filter { own.contains($0.position) }
+            }
             guard let test = Manifest.Test(source), !test.live else { return [] }
             let limits = TestingTimeLimits(in: source.tree)
             var kept = Swift::Dictionary(limits.kept.map { ($0.argument.position, $0.reason) }, uniquingKeysWith: { first, _ in first })
@@ -56,6 +66,10 @@
                 kept[site.position].map { Lint.Rule.Site(at: site.position, case: "time limit kept", ["reason": $0]) } ?? site
             }
         }
+    }
+
+    private func testingIsCounted(_ source: borrowing Lint.Source.Parsed) -> Swift::Bool {
+        !Manifest.isUpstream(source.index.license) && ManifestPackageSources.relative(source).hasPrefix("Tests/Allocations/")
     }
 
     private func testingHangManifest(of test: Manifest.Test, in source: borrowing Lint.Source.Parsed) -> TestingHangManifest? {
