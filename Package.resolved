@@ -1,5 +1,5 @@
 {
-  "originHash" : "4334d92b9d27a65096c1a916ef481e7c7b28d0daf95dc6a505be2d73a074e175",
+  "originHash" : "8452a4b64bc0e3d640c5f9fa33e86041c6a6bceb27c395642d1d6e404dcee734",
   "pins" : [
     {
       "identity" : "addition",
@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "adc0754886ad203de469e631eb13372a550f89e1"
+        "revision" : "b95353731b1b68b1720380f0527bcb54e84ff168"
       }
     },
     {
@@ -1321,7 +1321,7 @@
       "location" : "https://github.com/rule-codes/nist-fips-180",
       "state" : {
         "branch" : "main",
-        "revision" : "02338c935a510f8db0dcca14317de275d1a51c92"
+        "revision" : "b2d2f12f968b465d6f8d4162d0bdcd5a99d8223c"
       }
     },
     {
@@ -1348,7 +1348,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "fea5e1af916e8c59f202c5d4a4349423029154f3"
+        "revision" : "4fb29389497c0b9a6f4501225eab638e882604bb"
       }
     },
     {
