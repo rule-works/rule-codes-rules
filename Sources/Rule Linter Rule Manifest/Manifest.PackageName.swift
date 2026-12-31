@@ -16,7 +16,7 @@
     }
 
     internal func manifestParentManifestPath(_ file: Path::Path) -> Swift::String? {
-        let path = manifestPortable(file.portable)
+        let path = file.portable
         let rooted = path.hasPrefix("/")
         var folder = path.split(separator: "/", omittingEmptySubsequences: true).dropLast().filter { $0 != "." }
         if let last = folder.last, last != ".." {

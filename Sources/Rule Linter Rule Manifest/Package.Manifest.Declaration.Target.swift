@@ -1,5 +1,6 @@
 #if Command
     internal import File_System
+    internal import Path
     internal import Package_Manager_Syntax
 
     extension Package.Manifest.Declaration.Target {
@@ -12,8 +13,8 @@
         }
 
         internal func swiftFiles(in checkout: Swift::String) -> [(path: Swift::String, text: Swift::String)] {
-            guard let folder = folder?.portable else { return [] }
-            return manifestSwiftFiles(under: checkout + "/" + folder)
+            guard let folder = folder.flatMap({ Path::Path(checking: checkout + "/" + $0.portable) }) else { return [] }
+            return manifestSwiftFiles(under: File.Directory(folder))
         }
     }
 #endif

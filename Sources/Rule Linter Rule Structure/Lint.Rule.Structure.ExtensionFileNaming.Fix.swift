@@ -11,8 +11,7 @@
     internal func structureExtensionFileNamingRepair(
         _ source: borrowing Lint.Source.Parsed
     ) -> Lint.Rule.Repair.Proposal {
-        let path = source.path.portable
-        let filename = structureFileName(of: path)
+        let filename = structureFileName(of: source.path)
         guard filename.hasSuffix(".swift"), !structureIsEntryPointFile(source) else { return .unchanged }
         let basename = structureBareName(Swift::String(filename.dropLast(".swift".count)))
         guard structureFileNameNestedPathMismatch(of: source.path, tree: source.tree) == nil else { return .unchanged }

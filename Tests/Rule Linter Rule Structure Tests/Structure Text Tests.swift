@@ -1,4 +1,5 @@
 #if Command
+    import Path
     import SwiftParser
     import SwiftSyntax
     import Testing

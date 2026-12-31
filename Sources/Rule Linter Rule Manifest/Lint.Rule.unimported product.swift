@@ -1,4 +1,6 @@
 #if Command
+    internal import File_System
+    internal import Path
     public import Lint
     public import Lint_Place
     internal import Lint_Rule_Scope
@@ -43,7 +45,8 @@
             var imported: Swift::Set<Swift::String> = []
             var texts: [Swift::String] = []
             if onDisk {
-                let files = manifestSwiftFiles(under: root + "/" + folder)
+                guard let directory = Path::Path(checking: root + "/" + folder) else { continue }
+                let files = manifestSwiftFiles(under: File.Directory(directory))
                 guard !files.isEmpty else { continue }
                 for (path, text) in files {
                     texts.append(text)

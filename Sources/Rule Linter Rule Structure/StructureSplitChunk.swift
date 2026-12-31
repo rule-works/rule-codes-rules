@@ -116,9 +116,9 @@
         guard names.count == units.count else { return .unchanged }
 
         let path = source.path.portable
-        let filename = structureFileName(of: path)
+        let filename = structureFileName(of: source.path)
         let basename = Swift::String(filename.dropLast(".swift".count))
-        let directory = structureDirectory(of: path)
+        let directory = structureDirectory(of: source.path)
         guard
             let home = units.first(where: { $0 == basename }) ?? units.first(where: { basename.hasSuffix(".\($0)") })
                 ?? units.first

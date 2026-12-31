@@ -1,5 +1,7 @@
 #if Command
+    internal import File_System
     internal import Lint
+    internal import Path
     internal import Lint_Place
     internal import Lint_Rule_Scope
     internal import Rule_Linter_Rule_Manifest
@@ -70,12 +72,14 @@
         test: Manifest.Test,
         source: borrowing Lint.Source.Parsed
     ) -> [Swift::String]? {
-        guard !merge.hosts.isEmpty, let root = Lint.Rule.Scope.File.root(of: source) else { return [] }
+        guard !merge.hosts.isEmpty, let root = Lint.Rule.Scope.File.root(of: source),
+            let folder = Path::Path(checking: root + "/" + test.base)
+        else { return [] }
         let hosts = Swift::Set(merge.hosts.flatMap(testingPrefixes))
         let names = hosts.compactMap(\.last)
         var inherited: [Swift::String] = []
         var hasTraits = false
-        for (_, text) in manifestSwiftFiles(under: root + "/" + test.base) where names.contains(where: text.contains) {
+        for (_, text) in manifestSwiftFiles(under: File.Directory(folder)) where names.contains(where: text.contains) {
             Lint.Syntax.walk(in: Parser.parse(source: text)) { node in
                 if node.is(FunctionDeclSyntax.self) { return .skipChildren }
                 guard let type = `Testing Outline`.type(node),
@@ -121,13 +125,14 @@
         test: Manifest.Test,
         source: borrowing Lint.Source.Parsed
     ) -> Swift::Bool {
-        guard let root = Lint.Rule.Scope.File.root(of: source) else { return false }
+        guard let root = Lint.Rule.Scope.File.root(of: source), let folder = Path::Path(checking: root + "/" + test.base)
+        else { return false }
         let own = root + "/" + ManifestPackageSources.relative(source)
         var names: Swift::Set<Swift::String> = ["`\(name)`"]
         for path in merge.dissolved where !merge.dissolved.contains(Swift::Array(path.dropLast())) {
             names.insert(path.map { $0.contains(" ") ? "`\($0)`" : $0 }.joined(separator: "."))
         }
-        return manifestSwiftFiles(under: root + "/" + test.base).contains { path, text in
+        return manifestSwiftFiles(under: File.Directory(folder)).contains { path, text in
             path != own && names.contains(where: text.contains)
         }
     }

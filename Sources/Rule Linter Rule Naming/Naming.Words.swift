@@ -1,4 +1,6 @@
 #if Command
+    internal import Path
+
     extension Naming {
         internal struct Words {
             internal let known: Swift::Set<Swift::String>
@@ -15,14 +17,14 @@
             return folded == title || folded == local || (!publication.isEmpty && folded == publication.joined())
         }
 
-        internal func located(at path: Swift::String) -> Self {
+        internal func located(at path: Path::Path) -> Self {
             var located = self
             located.local = title(ofTargetAt: path)
             return located
         }
 
-        internal func title(ofTargetAt path: Swift::String) -> Swift::String? {
-            let folders = path.split(separator: "/")
+        internal func title(ofTargetAt path: Path::Path) -> Swift::String? {
+            let folders = path.portable.split(separator: "/")
             guard !publication.isEmpty, let sources = folders.lastIndex(of: "Sources"),
                 let target = folders.dropFirst(sources + 1).dropLast().first
             else { return nil }

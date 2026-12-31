@@ -86,12 +86,14 @@
         }.joined()
     }
 
-    internal func structureDirectory(of path: Swift::String) -> Swift::String {
+    internal func structureDirectory(of file: Path::Path) -> Swift::String {
+        let path = file.portable
         guard let slash = path.lastIndex(of: "/") else { return "" }
         return Swift::String(path[...slash])
     }
 
-    internal func structureFileName(of path: Swift::String) -> Swift::String {
+    internal func structureFileName(of file: Path::Path) -> Swift::String {
+        let path = file.portable
         guard let slash = path.lastIndex(of: "/") else { return path }
         return Swift::String(path[path.index(after: slash)...])
     }
@@ -109,13 +111,12 @@
         _ source: borrowing Lint.Source.Parsed,
         to basename: Swift::String
     ) -> Lint.Rule.Repair.Proposal {
-        let path = source.path.portable
         let basename = structureBareName(basename)
         guard !basename.isEmpty, !basename.contains("/"), !basename.contains("\\"), !basename.hasPrefix(".") else {
             return .unchanged
         }
-        let target = structureDirectory(of: path) + basename + ".swift"
-        guard target != path, let moved = try? Path::Path(validating: target), structureNamesakes(of: moved, besides: source.path, in: source).isEmpty else {
+        let target = structureDirectory(of: source.path) + basename + ".swift"
+        guard target != source.path.portable, let moved = try? Path::Path(validating: target), structureNamesakes(of: moved, besides: source.path, in: source).isEmpty else {
             return .unchanged
         }
         return .edits([.move(from: source.path, to: moved)])

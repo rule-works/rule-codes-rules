@@ -1,5 +1,7 @@
 #if Command
+    internal import File_System
     internal import Lint
+    internal import Path
     internal import Lint_Place
     internal import Lint_Rule_Scope
     internal import Rule_Linter_Rule_Manifest
@@ -31,7 +33,8 @@
         static func under(root: Swift::String) -> Self {
             if let hit = cache.withLock({ $0[root] }) { return hit }
             var helpers = Self(in: Parser.parse(source: ""))
-            for (_, text) in manifestSwiftFiles(under: root + "/Tests") { helpers.merge(Self(in: Parser.parse(source: text))) }
+            let folder = Path::Path(checking: root + "/Tests").map(File.Directory.init)
+            for (_, text) in folder.map(manifestSwiftFiles(under:)) ?? [] { helpers.merge(Self(in: Parser.parse(source: text))) }
             cache.withLock { $0[root] = helpers }
             return helpers
         }

@@ -37,7 +37,7 @@
                 }
             }
             if structureIsEntryPointFile(source) { return [] }
-            let filename = structureFileName(of: path)
+            let filename = structureFileName(of: source.address)
             guard let mismatch = structureFileNameNestedPathMismatch(of: source.address, tree: source.tree) else { return [] }
             return [
                 Lint.Rule.Site(
@@ -53,8 +53,7 @@
         of file: Path::Path,
         tree: SourceFileSyntax
     ) -> (dottedPath: Swift::String, position: AbsolutePosition)? {
-        let path = file.portable
-        let filename = structureFileName(of: path)
+        let filename = structureFileName(of: file)
         guard filename.hasSuffix(".swift") else { return nil }
         let basename = structureBareName(Swift::String(filename.dropLast(".swift".count)))
 
@@ -309,7 +308,7 @@
             other.portable != own && other.portable.split(separator: "/").prefix(2).elementsEqual(target)
         }
         guard siblings, let manifest = structureFileText("Package.swift", beside: source) else { return false }
-        return !(manifest.contains("sources:") && manifest.contains(structureFileName(of: own)))
+        return !(manifest.contains("sources:") && manifest.contains(structureFileName(of: source.path)))
     }
 
     internal func structureEmptySourceFileApplies(_ file: Path::Path) -> Swift::Bool {

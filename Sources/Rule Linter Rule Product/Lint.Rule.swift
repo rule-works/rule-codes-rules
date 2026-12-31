@@ -596,13 +596,13 @@
         )
     }
 
-    private func productEntries(in folder: Swift::String) -> [Swift::String] {
-        [Path::Path(checking: folder)].compactMap { $0 }.flatMap { Lint.Rule.Scope.File.entries(in: File.Directory($0)) }
+    private func productEntries(under root: Swift::String, relative: Swift::String) -> [Swift::String] {
+        [Path::Path(checking: relative.isEmpty ? root : root + "/" + relative)].compactMap { $0 }.flatMap { Lint.Rule.Scope.File.entries(in: File.Directory($0)) }
     }
 
     private func stringCatalogFiles(under root: Swift::String, relative: Swift::String) -> [Swift::String] {
         var files: [Swift::String] = []
-        for name in productEntries(in: root + "/" + relative) {
+        for name in productEntries(under: root, relative: relative) {
             let path = relative + "/" + name
             if Lint.Rule.Scope.File.isDirectory(root + "/" + path) {
                 guard !Lint.Rule.Scope.File.skipped.contains(name) else { continue }
@@ -728,7 +728,7 @@
 
     private func xcodeProjects(under root: Swift::String, relative: Swift::String) -> [Swift::String] {
         var projects: [Swift::String] = []
-        for name in productEntries(in: relative.isEmpty ? root : root + "/" + relative) {
+        for name in productEntries(under: root, relative: relative) {
             let path = relative.isEmpty ? name : relative + "/" + name
             guard Lint.Rule.Scope.File.isDirectory(root + "/" + path) else { continue }
             if name.hasSuffix(".xcodeproj") {

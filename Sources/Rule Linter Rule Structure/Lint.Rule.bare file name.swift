@@ -18,6 +18,7 @@
             guard let name = structureJudgedFileName(source) else { return [] }
             let other = structureNamesakes(of: source.path, besides: source.path, in: source)
                 .filter { structureFileName(of: $0) != "\(name).swift" }
+                .map(\.portable)
                 .min()
             let start = AbsolutePosition(utf8Offset: 0)
             if let other { return [Lint.Rule.Site(at: start, case: "clash", ["file": name, "other": other])] }
@@ -41,7 +42,7 @@
         of path: Path::Path,
         besides own: Path::Path,
         in source: borrowing Lint.Source.Parsed
-    ) -> [Swift::String] {
+    ) -> [Path::Path] {
         let others = source.index.imports.keys.filter { $0.portable != own.portable && structureHasOneFileName($0, path) }
         guard !others.isEmpty else { return [] }
         let graph = ManifestPackageSources.of(source)?.graph
@@ -50,7 +51,7 @@
                 ?? file.portable.split(separator: "/").prefix(2).joined(separator: "/")
         }
         let home = target(path)
-        return others.filter { target($0) == home }.map(\.portable)
+        return others.filter { target($0) == home }
     }
 
     private func structureHasOneFileName(_ first: Path::Path, _ second: Path::Path) -> Swift::Bool {

@@ -1,4 +1,5 @@
 #if Command
+    import File_System
     import Lint
     import Lint_Place
     import Lint_Rule_Scope
@@ -68,14 +69,12 @@
 
         @Test
         func `a path is written with slashes, and the Swift files of a folder come with their text`() throws {
-            #expect(manifestPortable("a\\b/c") == "a/b/c")
+            #expect(manifestPortable(Lint.Source.parsed(from: "", file: "a\\b/c").file) == "a/b/c")
             let fixture = try Self.fixture()
-            let files = manifestSwiftFiles(under: fixture.root + "/Kit")
+            let files = try manifestSwiftFiles(under: File.Directory(validating: fixture.root + "/Kit"))
             #expect(files.map(\.path) == [fixture.root + "/Kit/Inner/Inner.swift", fixture.root + "/Kit/Outer.swift"])
             #expect(files.map(\.text) == ["public enum Inner {}", "public enum Outer {}"])
-            #expect(manifestSwiftFiles(under: "a\u{0}b").isEmpty)
-            #expect(manifestEntries(of: fixture.root + "/Kit") == ["Inner", "Outer.swift"])
-            #expect(manifestEntries(of: "a\u{0}b").isEmpty)
+            #expect(try manifestSwiftFiles(under: File.Directory(validating: "/no such folder")).isEmpty)
         }
     }
 #endif

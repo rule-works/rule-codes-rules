@@ -38,7 +38,7 @@
 
         package static func of(_ source: borrowing Lint.Source.Parsed) -> Self? {
             if let root = Lint.Rule.Scope.File.root(of: source) { return of(root: root) }
-            let file = manifestPortable(source.file.name.id)
+            let file = manifestPortable(source.file)
             let relative = relative(source)
             guard file.hasPrefix("./"), !relative.isEmpty, file.hasSuffix("/" + relative) else { return nil }
             let root = Swift::String(file.dropLast(relative.count + 1))

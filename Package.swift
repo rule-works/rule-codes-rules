@@ -278,6 +278,7 @@ let package = Package(
         .target(
             name: "Rule Linter Rule Testing",
             dependencies: [
+                .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),
                 .product(name: "Package", package: "package", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Definitions"),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["Command"])),
@@ -388,6 +389,7 @@ let package = Package(
         .testTarget(
             name: "Rule Linter Rule Naming Tests",
             dependencies: [
+                .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),
                 .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
@@ -460,6 +462,7 @@ let package = Package(
         .testTarget(
             name: "Rule Linter Rule Manifest Tests",
             dependencies: [
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Command"])),
                 .product(name: "Git", package: "git", condition: .when(traits: ["Command"])),
                 .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Rule Package", package: "lint", condition: .when(traits: ["Command"])),

@@ -1,4 +1,5 @@
 #if Command
+    import Path
     import Testing
 
     @testable import Rule_Linter_Rule_Naming
@@ -8,7 +9,7 @@
             @Test
             func `a target's own title is what stands behind the publication in its folder`() {
                 let words = Naming.Words(known: ["LinkedIn"], title: "workos", publication: ["rfc", "9110"])
-                func title(_ path: Swift::String) -> Swift::String? { words.title(ofTargetAt: path) }
+                let title = words.title(ofTargetAt:)
                 #expect(title("Sources/RFC 9110 Field Types/A.swift") == "field")
                 #expect(title("Sources/RFC 9110 Field Name/A.swift") == "fieldname")
                 #expect(title("Sources/RFC 9110 Types/A.swift") == nil)

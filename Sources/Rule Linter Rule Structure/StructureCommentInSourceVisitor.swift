@@ -17,7 +17,7 @@
                 .`comment in source`(fork: fork),
                 default: .error,
                 repair: { source in
-                    guard structureCommentInSourceIsJudged(source.file.name.id) else { return .unchanged }
+                    guard structureCommentInSourceIsJudged(source.address) else { return .unchanged }
                     let original = source.tree.description
                     let contents = StructureCommentInSourceRewriter(
                         ceiling: structureCommentInSourceIsCounted(source.address),
@@ -30,7 +30,7 @@
                         : .edits([.rewrite(path: source.path, contents: contents)])
                 }
             ) { source in
-                guard structureCommentInSourceIsJudged(source.file.name.id) else { return [] }
+                guard structureCommentInSourceIsJudged(source.address) else { return [] }
                 let visitor = StructureCommentInSourceVisitor(
                     ceiling: structureCommentInSourceIsCounted(source.address),
                     verify: structureCommentInSourceIsTest(source.address),
@@ -41,8 +41,9 @@
         }
     }
 
-    private func structureCommentInSourceIsJudged(_ path: Swift::String) -> Swift::Bool {
-        path.hasPrefix("Sources/") || path.contains("/Sources/") || path.hasPrefix("Tests/") || path.contains("/Tests/")
+    private func structureCommentInSourceIsJudged(_ file: Path::Path) -> Swift::Bool {
+        let path = file.portable
+        return path.hasPrefix("Sources/") || path.contains("/Sources/") || path.hasPrefix("Tests/") || path.contains("/Tests/")
     }
 
     internal struct StructureCommentInSourceVisitor {

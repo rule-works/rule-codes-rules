@@ -31,13 +31,13 @@
         let definition = Guidance.Rule<Lint.Place>.`path name grammar`(files: scope == .directoriesAndFiles)
         return Lint.Rule(
             definition,
-            repair: { source in namingPathGrammarRepair(source, words: words.located(at: source.path.portable), scope: scope) }
+            repair: { source in namingPathGrammarRepair(source, words: words.located(at: source.path), scope: scope) }
         ) { source in
             namingPathGrammarSites(
                 path: source.address,
                 tree: source.tree,
-                files: source.index.imports.keys.map(\.portable),
-                words: words.located(at: source.address.portable),
+                files: Swift::Array(source.index.imports.keys),
+                words: words.located(at: source.address),
                 scope: scope
             )
         }
@@ -47,7 +47,7 @@
         basename: Swift::String,
         paths: Swift::Set<Swift::String>,
         words: Naming.Words,
-        files: [Swift::String]
+        files: [Path::Path]
     ) -> [Swift::String] {
         let all = basename.split(separator: ".").map(Swift::String.init)
         let segments = paths.contains(basename) ? all.dropLast() : all[...]
@@ -68,7 +68,7 @@
         let path = source.path.portable
         guard scope == .directoriesAndFiles, let file = Naming.File(source.path) else { return .unchanged }
         let collector = NamingPathGrammarPrimaryTypeCollector(in: source.tree)
-        let files = source.index.imports.keys.map(\.portable)
+        let files = Swift::Array(source.index.imports.keys)
         guard collector.paths.count == 1, let declared = collector.paths.first,
             declared != file.stem, !declared.contains(where: { $0 == "/" || $0.isWhitespace }),
             !namingPathGrammarCompoundSegments(basename: file.stem, paths: collector.paths, words: words, files: files).isEmpty,
@@ -78,7 +78,7 @@
         let target = path.dropLast((file.name + ".swift").count) + declared + file.suffix + ".swift"
         let folded = target.lowercased()
         let module = folded.split(separator: "/")
-        for other in files where other != path {
+        for other in files.map(\.portable) where other != path {
             let candidate = other.lowercased()
             if candidate == folded { return .unchanged }
             let components = candidate.split(separator: "/")
@@ -111,17 +111,17 @@
 
     private func namingPathGrammarNamesSourceFile(
         test stem: Swift::String,
-        among files: [Swift::String]
+        among files: [Path::Path]
     ) -> Swift::Bool {
         guard stem.hasSuffix(" Tests") else { return false }
         let name = "/" + stem.dropLast(" Tests".count) + ".swift"
-        return files.contains { $0.hasSuffix(name) && $0.split(separator: "/").contains("Sources") }
+        return files.map(\.portable).contains { $0.hasSuffix(name) && $0.split(separator: "/").contains("Sources") }
     }
 
     private func namingPathGrammarSites(
         path: Path::Path,
         tree: SourceFileSyntax,
-        files: [Swift::String],
+        files: [Path::Path],
         words: Naming.Words,
         scope: NamingPathGrammarScope
     ) -> [Lint.Rule.Site] {

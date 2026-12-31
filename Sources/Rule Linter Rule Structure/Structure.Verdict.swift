@@ -30,7 +30,6 @@
     }
 
     private func structureExtensionFileNamingSites(path: Path::Path, tree: SourceFileSyntax) -> [Lint.Rule.Site] {
-        let path = path.portable
         let filename = structureFileName(of: path)
         guard filename.hasSuffix(".swift") else { return [] }
         let basename = structureBareName(Swift::String(filename.dropLast(".swift".count)))

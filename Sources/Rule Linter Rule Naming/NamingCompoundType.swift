@@ -16,7 +16,7 @@
             let unlocated = Naming.Words(known: known, title: title, publication: publication)
             return Lint.Rule(.`compound type name`) { source in
                 guard !Lint.Rule.Scope.File.isManifest(source.path) else { return [] }
-                let words = unlocated.located(at: source.path.portable)
+                let words = unlocated.located(at: source.path)
                 return Lint.Syntax.collect(DeclSyntax.self, in: source.tree).compactMap { declaration in
                     guard let name = NamingCompoundType.flaggedName(declaration, words: NamingCompoundType.isNamespace(declaration) ? words : unlocated) else { return nil }
                     guard NamingCompoundType.isTopLevel(Syntax(declaration)) else { return Lint.Rule.Site(name) }

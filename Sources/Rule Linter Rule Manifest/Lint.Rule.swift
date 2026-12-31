@@ -1,7 +1,7 @@
 #if Command
     internal import Path
     internal import Console
-    internal import File_System
+    package import File_System
     public import Lint
     public import Lint_Place
     internal import Lint_Rule_Scope
@@ -300,22 +300,14 @@
         return (paths, unread)
     }
 
-    internal func manifestPortable(_ path: Swift::String) -> Swift::String {
-        path.split(separator: "\\", omittingEmptySubsequences: false).joined(separator: "/")
+    internal func manifestPortable(_ file: Source.File) -> Swift::String {
+        file.name.id.split(separator: "\\", omittingEmptySubsequences: false).joined(separator: "/")
     }
 
-    package func manifestSwiftFiles(under folder: Swift::String) -> [(path: Swift::String, text: Swift::String)] {
-        let directory: File.Directory
-        do { directory = try File.Directory(validating: folder) } catch { return [] }
-        return Lint.Rule.Scope.File.sources(under: directory).compactMap { path in
-            Lint.Rule.Scope.File.text(at: path).map { (manifestPortable(path), $0) }
+    package func manifestSwiftFiles(under folder: File.Directory) -> [(path: Swift::String, text: Swift::String)] {
+        Lint.Rule.Scope.File.sources(under: folder).compactMap { Path::Path(checking: $0) }.compactMap { path in
+            Lint.Rule.Scope.File.text(at: path.string).map { (path.portable, $0) }
         }
-    }
-
-    internal func manifestEntries(of folder: Swift::String) -> [Swift::String] {
-        let directory: File.Directory
-        do { directory = try File.Directory(validating: folder) } catch { return [] }
-        return Lint.Rule.Scope.File.entries(in: directory)
     }
 
     internal func packageTargetImportEdgeUnreadLine(root: Swift::String, unread: [Swift::String]) -> Swift::String {
@@ -369,10 +361,10 @@
                 }
             }
 
-            let folder = manifestPortable(root + "/" + place)
-            let skipped = target.uncompiled.map { folder + "/" + $0 }
+            guard let folder = Path::Path(checking: root + "/" + place) else { continue }
+            let skipped = target.uncompiled.map { folder.portable + "/" + $0 }
             var sightings: [Swift::String: (file: Swift::String, line: Swift::Int)] = [:]
-            for (path, text) in manifestSwiftFiles(under: folder)
+            for (path, text) in manifestSwiftFiles(under: File.Directory(folder))
             where !skipped.contains(where: { path == $0 || path.hasPrefix($0 + "/") }) {
                 let tree = Parser.parse(source: text)
                 let converter = SourceLocationConverter(fileName: path, tree: tree)
@@ -823,7 +815,7 @@
 
     internal func manifestPackageRoot(_ source: borrowing Lint.Source.Parsed) -> Swift::String? {
         if let root = Lint.Rule.Scope.File.root(of: source) { return root }
-        let file = manifestPortable(source.file.name.id)
+        let file = manifestPortable(source.file)
         let relative = ManifestPackageSources.relative(source)
         guard !relative.isEmpty, file == "./" + relative else { return nil }
         return "."
@@ -1049,9 +1041,9 @@
     }
 
     private func fileKindFiles(under root: Swift::String, relative: Swift::String) -> [Swift::String] {
-        let folder = relative.isEmpty ? root : root + "/" + relative
+        guard let folder = Path::Path(checking: relative.isEmpty ? root : root + "/" + relative) else { return [] }
         var files: [Swift::String] = []
-        for name in manifestEntries(of: folder) {
+        for name in Lint.Rule.Scope.File.entries(in: File.Directory(folder)) {
             let path = relative.isEmpty ? name : relative + "/" + name
             if Lint.Rule.Scope.File.isDirectory(root + "/" + path) {
                 guard !Lint.Rule.Scope.File.skipped.contains(name), !name.hasPrefix(".") else { continue }
