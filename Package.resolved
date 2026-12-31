@@ -1,5 +1,5 @@
 {
-  "originHash" : "14331c87f661cf9c1a6e065f4ee28df836f48b54f4b4ec3c359df570f52d8c91",
+  "originHash" : "4334d92b9d27a65096c1a916ef481e7c7b28d0daf95dc6a505be2d73a074e175",
   "pins" : [
     {
       "identity" : "addition",
@@ -1087,7 +1087,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "3420029bb5b850ff3c7356a962b53be3c80b2703"
+        "revision" : "6f04f6ad9e1a5204340d71d484462311f4c40edf"
       }
     },
     {
