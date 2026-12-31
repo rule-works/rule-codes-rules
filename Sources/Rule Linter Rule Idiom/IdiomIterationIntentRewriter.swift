@@ -18,7 +18,7 @@
             guard let loop = visited.as(ForStmtSyntax.self),
                 let counted = idiomCountedLoop(loop),
                 idiomCounterOnlySubscripts(loop, counted),
-                let name = idiomCollectionName(counted.collection), arrays.contains(name)
+                let name = Lint.Syntax.property(of: counted.collection), arrays.contains(name)
             else { return visited }
             var sequence = ExprSyntax(
                 MemberAccessExprSyntax(base: counted.collection.trimmed, name: .identifier("indices"))
@@ -41,14 +41,6 @@
                 )
             )
         }
-    }
-
-    internal func idiomCollectionName(_ collection: ExprSyntax) -> Swift::String? {
-        if let reference = collection.as(DeclReferenceExprSyntax.self) { return reference.baseName.text }
-        guard let member = collection.as(MemberAccessExprSyntax.self),
-            member.base?.as(DeclReferenceExprSyntax.self)?.baseName.tokenKind == .keyword(.self)
-        else { return nil }
-        return member.declName.baseName.text
     }
 
     internal let idiomArrayTypeNames: Swift::Set<Swift::String> = ["Array", "ContiguousArray", "ArraySlice", "Span"]
