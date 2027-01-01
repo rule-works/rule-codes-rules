@@ -1357,7 +1357,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "d34b0ee12ff3e2bbd0cb3b99595981adf8de5fe6"
+        "revision" : "ebc8a16753b63c79e59d798b5f6d8e012296929d"
       }
     },
     {
@@ -1825,7 +1825,7 @@
       "location" : "https://github.com/rule-codes/storage",
       "state" : {
         "branch" : "main",
-        "revision" : "84bc7c990a5c595c7b801cc6b6cdfad0dc1f2238"
+        "revision" : "cdd82d4c562da20c462600fb7ce29c149f0366e4"
       }
     },
     {
@@ -1915,7 +1915,7 @@
       "location" : "https://github.com/rule-codes/test",
       "state" : {
         "branch" : "main",
-        "revision" : "3033e41359ea1f693b72d34543f50cf84eee870a"
+        "revision" : "055526b5aa73b2d26b821d06b5f99faf9f425180"
       }
     },
     {
