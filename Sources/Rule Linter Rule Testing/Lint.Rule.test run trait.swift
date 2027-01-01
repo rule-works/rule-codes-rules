@@ -76,6 +76,7 @@
         guard let root = Lint.Rule.Scope.File.root(of: source),
             let text = Lint.Rule.Scope.File.text(at: root + "/Package.swift")
         else { return nil }
-        return TestingHangManifest(text, target: test.target)
+        let imports = Lint.Source.Index.collect(from: source.tree, path: source.path).imports[source.path] ?? []
+        return TestingHangManifest(text, target: test.target, guards: imports.first { $0.module == "Testing" }?.clauses ?? [])
     }
 #endif

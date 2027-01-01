@@ -125,8 +125,8 @@
                 #"dependencies: [.package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main")], targets: [.testTarget(name: "Kit Tests", dependencies: [.product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions")])])"#
             ),
             (
-                #"let p = Package(name: "k", dependencies: [.package(path: "../standard-library-extensions")], targets: [.testTarget(name: "Kit Tests", dependencies: [.product(name: "A", package: "a", condition: .when(traits: ["T"]))])])"#,
-                #"package: "standard-library-extensions", condition: .when(traits: ["T"]))])])"#
+                #"let p = Package(name: "k", traits: ["T"], dependencies: [.package(path: "../standard-library-extensions")], targets: [.testTarget(name: "Kit Tests", dependencies: [.product(name: "A", package: "a", condition: .when(traits: ["T"]))])])"#,
+                #"package: "standard-library-extensions")])])"#
             ),
         ]
 
@@ -137,6 +137,79 @@
                 return
             }
             #expect(written.contains(part), "\(written)")
+        }
+
+        private static let gated = """
+            let p = Package(
+                name: "k",
+                traits: [.trait(name: "Iterator"), .trait(name: "Sequence", enabledTraits: ["Iterator"]), "Shear"],
+                dependencies: [.package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main")],
+                targets: [
+                    .testTarget(
+                        name: "Kit Tests",
+                        dependencies: [
+                            .product(name: "Iterator", package: "iterator", condition: .when(traits: ["Sequence"])),
+                        ]
+                    )
+                ]
+            )
+            """
+
+        private static let added = ".product(name: \"Standard Library Extensions Test Support\", package: \"standard-library-extensions\""
+
+        private static func written(
+            _ manifest: Swift::String,
+            beside source: Swift::String
+        ) throws -> Swift::String? {
+            let folder = try Lint.Source.Fixture.temporary(prefix: "test-run-trait-")
+            defer { Lint.Source.Fixture.remove(folder) }
+            let relative = "Tests/Kit Tests/A.swift"
+            try Lint.Source.Fixture.write(manifest, to: folder + "/Package.swift")
+            try Lint.Source.Fixture.write(source, to: folder + "/" + relative)
+            let parsed = Lint.Source.parsed(
+                from: source,
+                file: Lint.Source.Name(folder + "/" + relative),
+                path: Path::Path(stringLiteral: relative)
+            )
+            guard case .edits(let edits) = Lint.Rule.`test run trait`.repair(parsed) else { return nil }
+            for case .rewrite("Package.swift", let contents) in edits { return contents }
+            return manifest
+        }
+
+        @Test(arguments: [
+            ("", "", ""),
+            ("#if Sequence\n", "\n#endif", ", condition: .when(traits: [\"Sequence\"])"),
+            ("#if Shear\n", "\n#endif", ", condition: .when(traits: [\"Shear\"])"),
+            ("#if os(Linux)\n", "\n#endif", ""),
+        ])
+        func `the condition of the product follows the file that imports it`(
+            before: Swift::String,
+            after: Swift::String,
+            condition: Swift::String
+        ) throws {
+            let source = before + "import Testing\n@Suite(.timeLimit(.minutes(1))) struct A {}" + after
+            let written = try #require(try Self.written(Self.gated, beside: source))
+            #expect(written.contains(Self.added + condition + ")"), "\(written)")
+        }
+
+        @Test(arguments: [
+            ("", "", ""),
+            ("#if Shear\n", "\n#endif", ", condition: .when(traits: [\"Sequence\", \"Shear\"])"),
+            ("#if Sequence\n", "\n#endif", ", condition: .when(traits: [\"Sequence\"])"),
+        ])
+        func `a condition that does not cover a further file is widened for it`(
+            before: Swift::String,
+            after: Swift::String,
+            condition: Swift::String
+        ) throws {
+            let taken = Self.gated.replacing(
+                "dependencies: [\n                .product(",
+                with: "dependencies: [\n                \(Self.added), condition: .when(traits: [\"Sequence\"])),\n                .product("
+            )
+            try #require(taken != Self.gated)
+            let source = before + "import Testing\n@Suite(.timeLimit(.minutes(1))) struct A {}" + after
+            let written = try #require(try Self.written(taken, beside: source))
+            #expect(written.contains(Self.added + condition + ")"), "\(written)")
         }
 
         @Test func `a manifest that does not write the dependencies out is left with its reason`() {
