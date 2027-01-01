@@ -35,7 +35,7 @@
                 .enable(.`for loop in result builder`),
                 .enable(.`suppression reason required`, severity: .error),
                 .enable(.`architecture foundation type`),
-                .enable(.`raw concept`),
+                .enable(.`raw concept`, severity: .error),
                 .enable(.`concept parallel`),
                 .enable(.`architecture namespace shape`, severity: .error),
                 .enable(.`associated type shadows namespace`),
