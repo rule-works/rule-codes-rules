@@ -3,6 +3,7 @@
     public import Lint_Place
     internal import Lint_Rule_Scope
     internal import Rule_Definitions
+    internal import Rule_Linter_Rule_Manifest
     internal import SwiftSyntax
 
     extension Lint.Rule {
@@ -10,18 +11,24 @@
             let path = source.file.name.id
             let isSource = path.hasPrefix("Sources/") || path.contains("/Sources/")
             let isTest = path.hasPrefix("Tests/") || path.contains("/Tests/")
-            let components = path.split(separator: "/")
-            let isLive = isTest && components.dropLast().contains { $0.hasSuffix(" Live Tests") }
-            guard isSource || isTest, !isLive else {
+            guard isSource || isTest else {
                 return []
             }
             let index = source.index
-            return Lint.Syntax.collect(FunctionCallExprSyntax.self, in: source.tree).compactMap { node in
+            let sites = Lint.Syntax.collect(FunctionCallExprSyntax.self, in: source.tree).compactMap { node in
                 idiomTaskSleepCase(for: node, isSource: isSource, index: index).map { name in
                     Lint.Rule.Site(node, case: name)
                 }
             }
+            if isTest, !sites.isEmpty, idiomIsLiveTest(source) { return [] }
+            return sites
         }
+    }
+
+    private func idiomIsLiveTest(_ source: borrowing Lint.Source.Parsed) -> Swift::Bool {
+        if let test = Manifest.Test(source) { return test.live }
+        let graph = Lint.Rule.Scope.File.root(of: source).flatMap(ManifestPackageSources.graph(root:))
+        return source.file.name.id.split(separator: "/").dropLast().contains { Manifest.Test.isLive(Swift::String($0), in: graph) }
     }
 
     private let idiomYieldingProtocols: Swift::Set<Swift::String> = [

@@ -178,6 +178,7 @@ let package = Package(
             name: "Rule Linter Rule Idiom",
             dependencies: [
                 .target(name: "Rule Definitions"),
+                .target(name: "Rule Linter Rule Manifest"),
                 .product(name: "Algebra Shape Syntax", package: "algebra", condition: .when(traits: ["Command"])),
                 .product(name: "Product Syntax", package: "product", condition: .when(traits: ["Command"])),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),

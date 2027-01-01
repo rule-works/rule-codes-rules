@@ -12,6 +12,7 @@
             package let base: Swift::String
             package let folders: [Swift::String]
             package let stem: Swift::String
+            package let live: Swift::Bool
             package let sources: [Source]?
         }
     }
@@ -38,6 +39,7 @@
             }
             self.folders = path.dropFirst(base.count + 1).split(separator: "/").dropLast().map(Swift::String.init)
             self.stem = Self.plain(Swift::String(file.dropLast(".swift".count)))
+            self.live = Self.isLive(target, in: graph)
             self.sources = Self.sources(of: target, in: graph, among: source.index.imports.keys.map(\.portable))
         }
 
@@ -48,12 +50,15 @@
             } ?? false
         }
 
-        package var live: Swift::Bool { target.hasSuffix(" Live Tests") }
-
         package var front: Swift::Bool { live || target.hasSuffix(" Journeys") }
 
         package var subject: Swift::String? {
             stem.hasSuffix(" Tests") ? Swift::String(stem.dropLast(" Tests".count)) : nil
+        }
+
+        package static func isLive(_ target: Swift::String, in graph: Package.Manifest.Declaration?) -> Swift::Bool {
+            guard target.hasSuffix(" Live Tests") else { return false }
+            return graph?.target(named: Swift::String(target.dropLast(" Tests".count))) == nil
         }
 
         package static func plain(_ name: Swift::String) -> Swift::String {
@@ -74,7 +79,7 @@
                     )
                 }
             }
-            let front = target.hasSuffix(" Live Tests") || target.hasSuffix(" Journeys")
+            let front = isLive(target, in: graph) || target.hasSuffix(" Journeys")
             let library = target.hasSuffix(" Tests") ? Swift::String(target.dropLast(" Tests".count)) : target
             guard let graph else {
                 let found = files(in: front ? "Sources" : "Sources/" + library)

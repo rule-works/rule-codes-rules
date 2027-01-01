@@ -70,6 +70,27 @@
             #expect(journeys?.front == true)
         }
 
+        @Test
+        func `the tests of a target whose own name ends in Live are not live`() throws {
+            let fixture = try Lint.Source.Fixture(files: [
+                "Package.swift": """
+                let package = Package(name: "time-to-live", targets: [
+                    .target(name: "Time To Live"),
+                    .target(name: "Owner"),
+                    .testTarget(name: "Time To Live Tests", dependencies: ["Time To Live"]),
+                    .testTarget(name: "Owner Live Tests", dependencies: ["Owner"]),
+                ])
+                """
+            ])
+            let root = fixture.root
+            let own = Manifest.Test(Self.source("Tests/Time To Live Tests/Value Tests.swift", in: root))
+            #expect(own?.live == false)
+            #expect(own?.front == false)
+            let live = Manifest.Test(Self.source("Tests/Owner Live Tests/Owner Tests.swift", in: root))
+            #expect(live?.live == true)
+            #expect(live?.front == true)
+        }
+
         @Test(
             arguments: [
                 "Sources/Owner/Owner Tests.swift", "Tests/Owner Tests.swift", "Tests/Support/Fixture.swift", "Tests/Owner Tests/notes.txt",
