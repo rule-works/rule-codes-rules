@@ -1,5 +1,5 @@
 {
-  "originHash" : "8452a4b64bc0e3d640c5f9fa33e86041c6a6bceb27c395642d1d6e404dcee734",
+  "originHash" : "9d93add76effbb09b8c640cf555d9f8ba9fe9c23815e88062ffbabe08732d61a",
   "pins" : [
     {
       "identity" : "addition",
@@ -178,7 +178,7 @@
       "location" : "https://github.com/rule-codes/binary",
       "state" : {
         "branch" : "main",
-        "revision" : "a2016acee7348f734acf34869984b41498847440"
+        "revision" : "5c08afbbeb3636b38fbef80b705a81eca2d8fe62"
       }
     },
     {
@@ -223,7 +223,7 @@
       "location" : "https://github.com/rule-codes/calendar",
       "state" : {
         "branch" : "main",
-        "revision" : "bc8c3d834187b5d94f80d2799960093f73dc5825"
+        "revision" : "d70c9dccf2b9c1f9e49bc70e2ca382d3f83b834f"
       }
     },
     {
@@ -304,7 +304,7 @@
       "location" : "https://github.com/rule-codes/compiler",
       "state" : {
         "branch" : "main",
-        "revision" : "4eee8304aae38faef2dde8a05bb58183670990ef"
+        "revision" : "a249ee11dfc15d11fa392141167910c6e98fae82"
       }
     },
     {
@@ -340,7 +340,7 @@
       "location" : "https://github.com/rule-codes/coproduct",
       "state" : {
         "branch" : "main",
-        "revision" : "a650f6592d9358715970c4d5a87b4cf35256255c"
+        "revision" : "f144c6faef712d797ac0727453c9413432a6d3a9"
       }
     },
     {
@@ -1123,7 +1123,7 @@
       "location" : "https://github.com/rule-codes/linear",
       "state" : {
         "branch" : "main",
-        "revision" : "d5592153267990f7614b75a9888dd96ff50d5533"
+        "revision" : "5288e7c3518b7958c3b76d0d1f26be6048dfb64a"
       }
     },
     {
@@ -1150,7 +1150,7 @@
       "location" : "https://github.com/rule-codes/linux-kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "c92dd63db7d95d3231f11d6fed6b0635a03714e6"
+        "revision" : "3ccd77faf661e10c5e34e6b9b91567af32647561"
       }
     },
     {
@@ -1384,7 +1384,7 @@
       "location" : "https://github.com/rule-codes/order",
       "state" : {
         "branch" : "main",
-        "revision" : "605e786c9a8cc153cc886229a97c69cc588fb16d"
+        "revision" : "a1f3da257d5f05859a06fda9f0417e0f0b71bd86"
       }
     },
     {
@@ -1438,7 +1438,7 @@
       "location" : "https://github.com/rule-codes/package-manager",
       "state" : {
         "branch" : "main",
-        "revision" : "c1fbc8ff1b3564ef59ee9f429c32c57cd015a323"
+        "revision" : "18105e0fa2a31890813c945ab41dc2be3a0988e9"
       }
     },
     {
@@ -1555,7 +1555,7 @@
       "location" : "https://github.com/rule-codes/product",
       "state" : {
         "branch" : "main",
-        "revision" : "96b628ae91aec564f0c15f1bb2b2213d11be7d01"
+        "revision" : "7148512305f8e69ce3a4c8e1329aca9d0662e116"
       }
     },
     {
