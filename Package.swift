@@ -565,6 +565,7 @@ let package = Package(
                 .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
+                .target(name: "Linter Product Rules"),
                 .target(name: "Linter Rule Rules"),
                 .product(name: "Fleet", package: "fleet", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Linter Rule Architecture"),
