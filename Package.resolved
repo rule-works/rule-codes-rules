@@ -322,7 +322,7 @@
       "location" : "https://github.com/rule-codes/console",
       "state" : {
         "branch" : "main",
-        "revision" : "236f1bd5cca342b04646c74ea2d53717c5f8923b"
+        "revision" : "33de36094d39209f8c10a9d6fa02a45f4fae1c9e"
       }
     },
     {
@@ -502,7 +502,7 @@
       "location" : "https://github.com/rule-codes/environment",
       "state" : {
         "branch" : "main",
-        "revision" : "98b25b77d19f18aea8eb7f0e279f32ad92cfd1a4"
+        "revision" : "22ae44190f24208cb57e0036f8879c521a345139"
       }
     },
     {
@@ -1942,7 +1942,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "d1d30337b34b122a7a767636e4f06c7e5845b794"
+        "revision" : "42010aa6b3e57b4a6e4bfbec73e9023cc1945caf"
       }
     },
     {
