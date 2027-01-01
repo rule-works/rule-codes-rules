@@ -11,7 +11,7 @@
         func `the generated gitignore of a library admits NOTICE.md and no DocC catalog`(_ kind: String) throws {
             let lines = try Gitignore.text(kind).split(separator: "\n").map(String.init)
             #expect(!lines.contains("!**/*.docc/**/*.md"))
-            #expect(lines.contains("!/NOTICE.md") && lines.contains("!NOTICE.md"))
+            #expect(lines.contains("!/NOTICE.md") && !lines.contains("!NOTICE.md"))
         }
 
         @Test
