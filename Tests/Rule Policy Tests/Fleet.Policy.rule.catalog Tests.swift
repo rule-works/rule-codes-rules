@@ -5,6 +5,7 @@
     import Lint
     import Lint_Place
     import Rule_Policy
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     extension Fleet.Policy {
@@ -65,7 +66,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(5)))
+        @Test(.hang)
         func `every rule of the bundle of an atom is in the catalog once, with a statement and an example`() async throws {
             let ended = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 await Fleet.Application.run(under: .located(in: "rule-codes/byte", kind: "atom"), arguments: ["swift-linter", "--catalog", "rule"])
@@ -78,7 +79,7 @@
             #expect(named?.lines.contains { $0.hasPrefix("  seen: every variable bound as `impl`") } == true)
         }
 
-        @Test(.timeLimit(.minutes(5)))
+        @Test(.hang)
         func `every rule of the bundle of a standard is in the catalog once, with a statement and an example`() async throws {
             let ended = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 await Fleet.Application.run(under: .located(in: "rule-codes/ietf-rfc-3339", kind: "standard"), arguments: ["swift-linter", "--catalog", "rule"])
@@ -87,7 +88,7 @@
             Self.judge(text, repository: "rule-codes/ietf-rfc-3339", kind: "standard")
         }
 
-        @Test(.timeLimit(.minutes(5)))
+        @Test(.hang)
         func `a rule placed in a layer applies in a composition`() async throws {
             let ended = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 await Fleet.Application.run(under: .located(in: "rule-codes/json", kind: "composition"), arguments: ["swift-linter", "--catalog", "rule"])
@@ -97,7 +98,7 @@
             #expect(Self.entries(text).first { $0.id == "libc import in composition" }?.applies == true)
         }
 
-        @Test(.timeLimit(.minutes(5)))
+        @Test(.hang)
         func `a rule placed in a layer does not apply in a repository outside the layers`() async throws {
             let ended = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 await Fleet.Application.run(under: .located(in: "rule-codes/rule", kind: "control"), arguments: ["swift-linter", "--catalog", "rule"])
@@ -107,7 +108,7 @@
             #expect(Self.entries(text).first { $0.id == "libc import in composition" }?.applies == false)
         }
 
-        @Test(.timeLimit(.minutes(5)))
+        @Test(.hang)
         func `the rules for a manifest and for a test file are those that give findings there`() async throws {
             let manifest = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) {
                 await Fleet.Application.run(under: .located(in: "rule-codes/byte", kind: "atom"), arguments: ["swift-linter", "--catalog", "rule", "manifest"])

@@ -11,6 +11,7 @@
     import Lint_Place
     import Rule
     import Rule_Policy
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     #if canImport(Glibc)
@@ -49,7 +50,7 @@
         }
 
         #if !os(Windows)
-            @Test(.timeLimit(.minutes(5)))
+            @Test(.hang)
             func `rule codes context states the rules whose check is wanted in its first group`() async throws {
                 let anchor = try File.Path.Temporary.deterministic(prefix: "rule-context-tests", key: "", suffix: "")
                 let root = File.Directory(try File.Path.Temporary.sibling(of: anchor, prefix: "rule-context-tests-"))

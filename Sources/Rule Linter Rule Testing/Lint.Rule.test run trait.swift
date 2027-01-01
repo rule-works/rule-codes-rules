@@ -10,7 +10,7 @@
     extension Lint.Rule {
         public static let `test run trait` = Lint.Rule(
             .`test run trait`,
-            default: .note,
+            default: .error,
             repair: { source in
                 if testingIsCounted(source) {
                     let limits = `Testing Time Limits`(in: source.tree, watched: true)
