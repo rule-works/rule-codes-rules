@@ -61,7 +61,7 @@
       "location" : "https://github.com/rule-codes/apple-darwin",
       "state" : {
         "branch" : "main",
-        "revision" : "cf1e4038dd1278bdcce6173079bd1990276d394e"
+        "revision" : "788ea71e86873ab6951f3ea50493c7f41d4f47ed"
       }
     },
     {
@@ -268,7 +268,7 @@
       "location" : "https://github.com/rule-codes/coder",
       "state" : {
         "branch" : "main",
-        "revision" : "e111f582fd9b7fcba30e1d6370b0ab67e46c644e"
+        "revision" : "3381e557de6f21f95c53dc7e7c92afcee9ad0658"
       }
     },
     {
@@ -286,7 +286,7 @@
       "location" : "https://github.com/rule-codes/command",
       "state" : {
         "branch" : "main",
-        "revision" : "caf7993235a3c2dc8c849620d7eef0164a03f1bd"
+        "revision" : "b4c458380f399db256eb01d2a4a81c0f92582a8c"
       }
     },
     {
@@ -547,7 +547,7 @@
       "location" : "https://github.com/rule-codes/exponential",
       "state" : {
         "branch" : "main",
-        "revision" : "b7df11dda562acae2f2a15293fc34f4ad9d1c0e9"
+        "revision" : "9cd5b8da8c0549abbde58141ce9dac63c7693a84"
       }
     },
     {
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "0b2e36dc46f68deabe84b03b7a2e37e29a4a0b3d"
+        "revision" : "39fa09cab39aabd770d17b6e860496b85d9f1df6"
       }
     },
     {
@@ -929,6 +929,15 @@
       }
     },
     {
+      "identity" : "ietf-rfc-6266",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-6266",
+      "state" : {
+        "branch" : "main",
+        "revision" : "3d86b6a51dcb9d09e70bd60c339afcd434b258d7"
+      }
+    },
+    {
       "identity" : "ietf-rfc-6531",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rule-codes/ietf-rfc-6531",
@@ -974,6 +983,15 @@
       }
     },
     {
+      "identity" : "ietf-rfc-8187",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-8187",
+      "state" : {
+        "branch" : "main",
+        "revision" : "8d25683a1cdc31172b40f735c570c7b368e2feee"
+      }
+    },
+    {
       "identity" : "ietf-rfc-8259",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/rule-codes/ietf-rfc-8259",
@@ -988,7 +1006,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8288",
       "state" : {
         "branch" : "main",
-        "revision" : "31c877560775755ecc08b8076e9f3b0438061470"
+        "revision" : "7df5f3877dfa053ae5b550fb123f40d6b862d7e9"
       }
     },
     {
@@ -1213,7 +1231,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "eee518ac02116e2b09b2c4c0151039e4549e7557"
+        "revision" : "d4e62395ecaf94174cdd6ea5b3776a8e6772bb9b"
       }
     },
     {
@@ -1573,7 +1591,7 @@
       "location" : "https://github.com/rule-codes/package-registry",
       "state" : {
         "branch" : "main",
-        "revision" : "74843ffdc0c5eb4a0a9e8110276e9b7b9dab7699"
+        "revision" : "65e595168d13e58bbc9dcd49165ba28610855bb4"
       }
     },
     {
@@ -2014,7 +2032,7 @@
       "location" : "https://github.com/rule-codes/sweep",
       "state" : {
         "branch" : "main",
-        "revision" : "f77eb56cb91329ce4e3c286936c2e99e845fced0"
+        "revision" : "a0fade4c1cef78a0040ab17cd03b2d4069b56e81"
       }
     },
     {
