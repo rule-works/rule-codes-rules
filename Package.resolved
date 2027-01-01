@@ -268,7 +268,7 @@
       "location" : "https://github.com/rule-codes/coder",
       "state" : {
         "branch" : "main",
-        "revision" : "3b4c939bce6913412345e20803b8ae8a9f58d16d"
+        "revision" : "f25fd1de62308ca013640d64807b5db88a5145c8"
       }
     },
     {
@@ -610,7 +610,7 @@
       "location" : "https://github.com/rule-codes/git",
       "state" : {
         "branch" : "main",
-        "revision" : "c67bfbcbd4b76b8841888e0640345e6b2fbbff04"
+        "revision" : "58103209bb2e4586ee978e6b94d1d633ef2465d1"
       }
     },
     {
@@ -817,7 +817,25 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5890",
       "state" : {
         "branch" : "main",
-        "revision" : "e60edcf155951ad723770ba53cc0e7a9e2a99798"
+        "revision" : "89a2231a1f79d8a1c85a4d2b48bdab17a2c8479e"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-5892",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-5892",
+      "state" : {
+        "branch" : "main",
+        "revision" : "14a5b410779640b3d70fcd869594a740a717367c"
+      }
+    },
+    {
+      "identity" : "ietf-rfc-5893",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/ietf-rfc-5893",
+      "state" : {
+        "branch" : "main",
+        "revision" : "19b3050adc20d6d4402d0cda1281bfb5a0f5f37d"
       }
     },
     {
@@ -1060,7 +1078,7 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "6d53aaa6641df2114975ce0c4e1a769f77c65cb2"
+        "revision" : "cadb76f88034daefb7fe3f15d3e960d00a6da0a3"
       }
     },
     {
@@ -1096,7 +1114,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "f1c076ca998c5e70bbb0e4726c16f480ed301863"
+        "revision" : "48462aaebdb144cb25572bccd60f7e47d6278f94"
       }
     },
     {
@@ -1357,7 +1375,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "dedf59d044e937f46c9e0b099a31db462583c684"
+        "revision" : "bc23a44c3e62a7b0245796563642bc2c6ccf0bdd"
       }
     },
     {
@@ -1555,7 +1573,7 @@
       "location" : "https://github.com/rule-codes/product",
       "state" : {
         "branch" : "main",
-        "revision" : "3870ce468558aa675ac5d04145901390e8eccbc4"
+        "revision" : "2b9c84ab73cae786f3ac60b27156bc5af893a582"
       }
     },
     {
@@ -1942,7 +1960,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "690d7dc61aa404695a2474b69e91158e51a89d3c"
+        "revision" : "ea948f25a2e5f9a1155e0a14dedbf0f307d788c7"
       }
     },
     {
@@ -1996,7 +2014,7 @@
       "location" : "https://github.com/rule-codes/unicode-ucd",
       "state" : {
         "branch" : "main",
-        "revision" : "7aa21b24f403c99972d6cc12fa976947896a9037"
+        "revision" : "e9d7976622179a528731382aa9a4580595f2d7a8"
       }
     },
     {
