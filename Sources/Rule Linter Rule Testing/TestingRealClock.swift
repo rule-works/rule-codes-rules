@@ -74,12 +74,17 @@
             if let member = call.calledExpression.as(MemberAccessExprSyntax.self) {
                 let name = member.declName.baseName.text
                 guard let base = member.base.flatMap(Self.last) else { return nil }
-                if name == "sleep", ["Task", "Thread"].contains(base) { return "\(base).sleep" }
-                if Self.sleeps.contains(name), Self.systems.contains(base) { return name }
+                if name == "sleep", ["Task", "Thread"].contains(base) { return Self.hands(call) ? nil : "\(base).sleep" }
+                if Self.sleeps.contains(name), Self.systems.contains(base) { return Self.hands(call) ? nil : name }
                 return name == "measure" && base == "self" && measures ? name : nil
             }
             guard let name = call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text, !declared.contains(name) else { return nil }
-            return Self.sleeps.contains(name) || (name == "measure" && measures) ? name : nil
+            if Self.sleeps.contains(name) { return Self.hands(call) ? nil : name }
+            return name == "measure" && measures ? name : nil
+        }
+
+        private static func hands(_ call: FunctionCallExprSyntax) -> Swift::Bool {
+            call.trailingClosure != nil || call.arguments.contains { $0.label?.text == "by" }
         }
 
         private static func last(of expression: ExprSyntax) -> Swift::String? {

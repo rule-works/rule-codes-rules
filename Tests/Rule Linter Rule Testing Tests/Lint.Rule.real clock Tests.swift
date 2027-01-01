@@ -56,6 +56,13 @@
             #expect(Self.findings("@Test func `a`() { let clock = Clock.Test(); clock.advance(by: .seconds(1)) }").isEmpty)
         }
 
+        @Test func `a sleep that is handed its waiter by a trailing closure or by: is none`() {
+            #expect(Self.findings("@Test func `a`() { POSIX.Kernel.Thread.sleep(.seconds(3)) { d in d } }").isEmpty)
+            #expect(Self.findings("@Test func `a`() { POSIX.Kernel.Thread.sleep(.seconds(3), by: { d in d }) }").isEmpty)
+            #expect(Self.findings("@Test func `a`() { sleep(1) { d in d } }").isEmpty)
+            #expect(Self.findings("@Test func `a`() { Thread.sleep(forTimeInterval: 1) }").count == 1)
+        }
+
         @Test func `a date with a value and a Date that the file declares are none`() {
             #expect(Self.findings("@Test func `a`() { let start = Date(timeIntervalSince1970: 0) }").isEmpty)
             #expect(Self.findings("struct Date {}\n@Test func `a`() { let start = Date() }").isEmpty)
