@@ -53,7 +53,7 @@
                     return ProductAmbientInputVisitor.found(in: source.tree).map { found in
                         (
                             found.position,
-                            Guidance.Rule<Lint.Place>.`ambient input`.message(
+                            Lint.Definition.`ambient input`.rule.message(
                                 here: "`\(found.text)` in `\(place.target)` makes its own; take it as a parameter, or as a "
                                     + "closure handed in at composition."
                             )
@@ -169,7 +169,7 @@
         return traits.filter { shipped.contains($0.package) }.map { found in
             (
                 found.position,
-                Guidance.Rule<Lint.Place>.`heavy dependency`.message(
+                Lint.Definition.`heavy dependency`.rule.message(
                     case: "trait",
                     ["package": found.package, "trait": found.trait]
                 )
@@ -180,7 +180,7 @@
     internal func productHeavyDependencyFindings(
         _ graph: Package.Manifest.Declaration
     ) -> [(position: AbsolutePosition, message: Swift::String)] {
-        let definition = Guidance.Rule<Lint.Place>.`heavy dependency`
+        let definition = Lint.Definition.`heavy dependency`
         var findings: [(position: AbsolutePosition, message: Swift::String)] = []
         for target in graph.targets where target.kind != .test {
             if !productIsTestSupport(target.name) {
@@ -192,18 +192,18 @@
                         }
                     guard let support else { continue }
                     let values = ["target": target.name, "support": support]
-                    findings.append((edge.position, definition.message(case: "linked Test Support", values)))
+                    findings.append((edge.position, definition.rule.message(case: "linked Test Support", values)))
                 }
             }
             if target.kind == .system {
-                findings.append((target.position, definition.message(case: "system library", ["target": target.name])))
+                findings.append((target.position, definition.rule.message(case: "system library", ["target": target.name])))
             }
             for edge in target.edges {
                 guard case .product(let name, let package) = edge.reference, productIsHeavy(name, of: package) else {
                     continue
                 }
                 let values = ["target": target.name, "product": name, "package": package]
-                findings.append((edge.position, definition.message(case: "heavy product", values)))
+                findings.append((edge.position, definition.rule.message(case: "heavy product", values)))
             }
         }
         return findings
@@ -227,10 +227,10 @@
         settings: Product.Settings.Visitor,
         leaf: Swift::Bool
     ) -> [(position: AbsolutePosition, message: Swift::String)] {
-        let definition = Guidance.Rule<Lint.Place>.`product isolation`
+        let definition = Lint.Definition.`product isolation`
         var findings: [(position: AbsolutePosition, message: Swift::String)] = []
         if !settings.languageModeSix, let position = graph.position {
-            findings.append((position, definition.message(here: "The package does not state `swiftLanguageModes: [.v6]`.")))
+            findings.append((position, definition.rule.message(here: "The package does not state `swiftLanguageModes: [.v6]`.")))
         }
         for target in graph.targets where [.regular, .executable, .test].contains(target.kind) {
             let own = settings.targets[target.name] ?? Product.Settings()
@@ -239,7 +239,7 @@
                 findings.append(
                     (
                         target.position,
-                        definition.message(
+                        definition.rule.message(
                             here: "`\(target.name)` is not an app leaf's UI target and is under default MainActor "
                                 + "isolation, which pins every client of it to the main actor."
                         )
@@ -252,7 +252,7 @@
                 findings.append(
                     (
                         target.position,
-                        definition.message(
+                        definition.rule.message(
                             here: "`\(target.name)` does not enable " + missing.map { "`\($0)`" }.joined(separator: " or ") + "."
                         )
                     )
@@ -296,7 +296,7 @@
                             else { return nil }
                             return (
                                 edge.position,
-                                Guidance.Rule<Lint.Place>.`layer import`.message(
+                                Lint.Definition.`layer import`.rule.message(
                                     case: "leaf adapter in a test",
                                     ["target": target.name, "dependency": name]
                                 )
@@ -471,7 +471,7 @@
         _ graph: Package.Manifest.Declaration,
         leaf directory: File.Directory?
     ) -> [(position: AbsolutePosition, message: Swift::String)] {
-        let definition = Guidance.Rule<Lint.Place>.`nested package`
+        let definition = Lint.Definition.`nested package`
         let folder = directory?.path.portable
         guard let position = graph.position else { return [] }
         var findings: [(position: AbsolutePosition, message: Swift::String)] = []
@@ -485,7 +485,7 @@
                     }
             }
         if !heavy {
-            findings.append((position, definition.message(case: "nothing heavy", ["package": graph.name ?? folder ?? ""])))
+            findings.append((position, definition.rule.message(case: "nothing heavy", ["package": graph.name ?? folder ?? ""])))
         }
         let name = graph.name ?? ""
         let suffix = ["-app", "-server", "-film", "-cli", "-web"].first { name.hasSuffix($0) }
@@ -500,7 +500,7 @@
             var values = ["package": name]
             values["folder"] = folder
             values["repository"] = repository.map { Swift::String($0.map { $0 == "." ? "-" : $0 }) }
-            findings.append((position, definition.message(case: "\(holder) of \(rooted)", values)))
+            findings.append((position, definition.rule.message(case: "\(holder) of \(rooted)", values)))
         }
         return findings
     }
@@ -528,7 +528,7 @@
             else { return nil }
             return (
                 dependency.position,
-                Guidance.Rule<Lint.Place>.`nested package`.message(
+                Lint.Definition.`nested package`.rule.message(
                     case: "dependent of the root",
                     ["dependency": dependency.identity, "repository": repository]
                 )
@@ -560,7 +560,7 @@
                     catalogs = source.index.documents.filter { $0.hasPrefix(folder) && $0.hasSuffix(".xcstrings") }.sorted()
                         .map { ($0, nil) }
                 }
-                let definition = Guidance.Rule<Lint.Place>.`string catalog`
+                let definition = Lint.Definition.`string catalog`
                 var findings: [Diagnostic.Record] = []
                 for catalog in catalogs {
                     let name = catalog.path.split(separator: "/").suffix(1).joined()
@@ -571,7 +571,7 @@
                                 source,
                                 severity: severity,
                                 identifier: "string catalog",
-                                message: definition.message(
+                                message: definition.rule.message(
                                     here: "`\(catalog.path)` is a catalog of the interface; move its words into the `Words` target."
                                 )
                             )
@@ -584,7 +584,7 @@
                                 source,
                                 severity: severity,
                                 identifier: "string catalog",
-                                message: definition.message(
+                                message: definition.rule.message(
                                     here: "`\(key)` in `\(catalog.path)` is no App Intents title; move it into the `Words` target."
                                 )
                             )
@@ -710,7 +710,7 @@
     }
 
     private func xcodePackageReferenceMessage(_ reference: Swift::String, project: Swift::String) -> Swift::String {
-        Guidance.Rule<Lint.Place>.`xcode package reference`.message(
+        Lint.Definition.`xcode package reference`.rule.message(
             here: "`\(project)` references `\(reference)`; take it as a dependency of the root's manifest."
         )
     }
@@ -761,7 +761,7 @@
                 guard leaf || shellRoles.contains(where: { shell(target, is: $0) }) else { continue }
                 if composes, shellOpensDatabase(dependencies) { continue }
                 for dependency in dependencies where shell(dependency.name, is: "Store") {
-                    let message = Guidance.Rule<Lint.Place>.`shell store`.message(
+                    let message = Lint.Definition.`shell store`.rule.message(
                         case: "store dependency",
                         ["target": target, "dependency": dependency.name]
                     )

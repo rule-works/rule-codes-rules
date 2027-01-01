@@ -14,7 +14,7 @@
         public static func `libc import in composition`(
             in repository: Fleet::Fleet.Repository.Coordinate?
         ) -> Lint.Rule {
-            let definition = Guidance.Rule<Lint.Place>.`libc import in composition`(
+            let definition = Lint.Definition.`libc import in composition`(
                 composition: repository?.kind == .composition,
                 package: repository?.name ?? "swift-package"
             )

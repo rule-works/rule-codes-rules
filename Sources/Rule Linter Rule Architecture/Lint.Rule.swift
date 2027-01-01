@@ -84,7 +84,7 @@
             let spaced = words.map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
             let layered = repository.map { ($0.kind ?? .control) != .control } ?? false
             let zebra = Manifest.concept(of: Package.Name(_unchecked: name)).text == "zebra"
-            let definition = Guidance.Rule<Lint.Place>.`claimed path owner`(
+            let definition = Lint.Definition.`claimed path owner`(
                 package: name,
                 owner: owner,
                 target: spaced,

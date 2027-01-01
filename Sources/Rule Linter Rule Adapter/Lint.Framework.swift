@@ -100,7 +100,7 @@
                     at: node,
                     severity: severity,
                     identifier: "layer import",
-                    message: Guidance.Rule<Lint.Place>.`layer import`.message(
+                    message: Lint.Definition.`layer import`.rule.message(
                         case: "framework in a presentation",
                         ["module": module, "target": target]
                     )

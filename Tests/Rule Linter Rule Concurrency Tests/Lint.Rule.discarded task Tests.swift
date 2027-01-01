@@ -106,7 +106,7 @@
             let rule = Lint.Rule.`discarded task`
             for (source, name) in [("final class C { deinit { Task { await wake() } } }", "wake"), ("func f() { Task { await save() } }", "discarded")] {
                 let found = rule.observe(Lint.Source.parsed(from: source, file: "Sources/Consumer/File.swift"), .warning).findings.map(\.message)
-                #expect(found == [rule.definition?.message(case: name) ?? ""], "\(name)")
+                #expect(found == [rule.definition?.rule.message(case: name) ?? ""], "\(name)")
             }
         }
     }

@@ -24,7 +24,7 @@
                         at: position,
                         severity: severity,
                         identifier: "foundation integration leaf target",
-                        message: Guidance.Rule<Lint.Place>.`foundation integration leaf target`.message()
+                        message: Lint.Definition.`foundation integration leaf target`.rule.message()
                     )
                 }
                 let coverage: Lint.Rule.Coverage =

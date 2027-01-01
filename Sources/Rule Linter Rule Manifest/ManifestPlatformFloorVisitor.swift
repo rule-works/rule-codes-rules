@@ -42,17 +42,17 @@
                     )
                 }
                 let declared = visitor.declared
-                let definition = Guidance.Rule<Lint.Place>.`platform floor`
+                let definition = Lint.Definition.`platform floor`
                 let messages: [Swift::String] =
                     declared == nil
-                    ? [definition.message(case: "platforms missing")]
+                    ? [definition.rule.message(case: "platforms missing")]
                     : manifestPlatformFloorPlatforms.compactMap { platform in
                         switch declared?[platform] {
-                        case .none: definition.message(case: "platform missing", ["platform": platform])
+                        case .none: definition.rule.message(case: "platform missing", ["platform": platform])
                         case .some("v27"): nil
 
                         case .some(let version):
-                            definition.message(case: "platform version", ["platform": platform, "version": version])
+                            definition.rule.message(case: "platform version", ["platform": platform, "version": version])
                         }
                     }
                 let findings = messages.map { message in

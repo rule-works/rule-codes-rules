@@ -40,14 +40,14 @@
             guard holds(source.path) else {
                 return Lint.Rule.Observation(findings: [], coverage: .measured, applicability: .inapplicable)
             }
-            let definition = Guidance.Rule<Lint.Place>.`host boundary`
+            let definition = Lint.Definition.`host boundary`
             let records = Visitor(in: source.tree).found.map { found in
                 Lint.Scope.record(
                     at: found.node,
                     in: source,
                     severity: severity,
                     identifier: identifier,
-                    message: definition.message(case: found.name, found.values)
+                    message: definition.rule.message(case: found.name, found.values)
                 )
             }
             return Lint.Rule.Observation(findings: records, coverage: .measured)

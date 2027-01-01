@@ -32,7 +32,7 @@
                         Lint.Source.parsed(from: source, file: Lint.Source.Name("Sources/Consumer/File.swift")),
                         .warning
                     ).findings
-                    #expect(findings.map(\.message) == [rule.definition?.message(case: "recursive lock") ?? ""])
+                    #expect(findings.map(\.message) == [rule.definition?.rule.message(case: "recursive lock") ?? ""])
                 }
             }
 

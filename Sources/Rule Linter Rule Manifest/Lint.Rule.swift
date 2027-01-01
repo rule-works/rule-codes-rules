@@ -68,7 +68,7 @@
         public static let `package policy revision 1 in fork` = `package policy revision 1`(fork: true)
 
         internal static func `package policy revision 1`(fork: Swift::Bool) -> Lint.Rule {
-            let definition = Guidance.Rule<Lint.Place>.`package policy revision 1`
+            let definition = Lint.Definition.`package policy revision 1`
             return Lint.Rule(
                 definition,
                 default: .error,
@@ -108,7 +108,7 @@
                                 location: location,
                                 severity: severity,
                                 identifier: "package policy revision 1",
-                                message: definition.message(case: name, values)
+                                message: definition.rule.message(case: name, values)
                             )
                         )
                     }
@@ -187,15 +187,15 @@
         package static func observation(
             manifest source: borrowing Lint.Source.Parsed,
             severity: Diagnostic.Severity,
-            definition: Guidance.Rule<Lint.Place>,
+            definition: Lint.Definition,
             sites: (Package.Manifest.Declaration) -> [Lint.Rule.Site]?
         ) -> Lint.Rule.Observation {
-            observation(manifest: source, severity: severity, identifier: definition.id) { graph in
+            observation(manifest: source, severity: severity, identifier: definition.rule.id) { graph in
                 sites(graph)?.map { site in
                     (
                         position: site.position,
-                        message: site.named.map { definition.message(case: $0, site.values) }
-                            ?? definition.message(site.found, here: site.here, fix: site.fix)
+                        message: site.named.map { definition.rule.message(case: $0, site.values) }
+                            ?? definition.rule.message(site.found, here: site.here, fix: site.fix)
                     )
                 }
             }
@@ -469,7 +469,7 @@
         public static let `canonical settings tail in fork` = `canonical settings tail`(fork: true)
 
         internal static func `canonical settings tail`(fork: Swift::Bool) -> Lint.Rule {
-            let definition = Guidance.Rule<Lint.Place>.`canonical settings tail`(fork: fork)
+            let definition = Lint.Definition.`canonical settings tail`(fork: fork)
             return Lint.Rule(
                 definition,
                 repair: { source in
@@ -516,7 +516,7 @@
                                 ),
                                 severity: severity,
                                 identifier: "canonical settings tail",
-                                message: definition.message(case: found)
+                                message: definition.rule.message(case: found)
                             )
                         ],
                         coverage: .measured
@@ -1079,7 +1079,7 @@
         public static let `repository name of a fork` = `repository name of a fork`(original: nil)
 
         package static func `repository name of a fork`(original: Fleet.Repository.Slug?) -> Lint.Rule {
-            let definition = Guidance.Rule<Lint.Place>.`repository name of a fork`
+            let definition = Lint.Definition.`repository name of a fork`
             return Lint.Rule(
                 definition,
                 observe: { source, severity in
@@ -1114,7 +1114,7 @@
     }
 
     private func repositoryNameRule(standards: Swift::Bool = false, product: Swift::Bool = false) -> Lint.Rule {
-        let definition = Guidance.Rule<Lint.Place>.`repository name`(standards: standards, product: product)
+        let definition = Lint.Definition.`repository name`(standards: standards, product: product)
         return Lint.Rule(
             definition,
             observe: { source, severity in

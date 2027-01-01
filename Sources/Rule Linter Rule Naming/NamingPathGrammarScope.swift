@@ -28,7 +28,7 @@
         words: Naming.Words,
         scope: NamingPathGrammarScope
     ) -> Lint.Rule {
-        let definition = Guidance.Rule<Lint.Place>.`path name grammar`(files: scope == .directoriesAndFiles)
+        let definition = Lint.Definition.`path name grammar`(files: scope == .directoriesAndFiles)
         return Lint.Rule(
             definition,
             repair: { source in namingPathGrammarRepair(source, words: words.located(at: source.path), scope: scope) }

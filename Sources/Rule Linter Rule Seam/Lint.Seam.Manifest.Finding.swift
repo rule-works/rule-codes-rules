@@ -48,7 +48,7 @@
                     findings.append(
                         Finding(
                             node: dependency.node,
-                            message: Guidance.Rule<Lint.Place>.`layer import`.message(
+                            message: Lint.Definition.`layer import`.rule.message(
                                 case: "target dependency",
                                 ["target": target, "dependency": dependency.name, "product": product]
                             )

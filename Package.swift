@@ -45,6 +45,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro", "Syntax"]),
         .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/guidance", branch: "main"),
+        .package(url: "https://github.com/rule-codes/rule", branch: "main"),
     ],
     targets: [
         .executableTarget(
@@ -78,6 +79,7 @@ let package = Package(
                 .product(name: "Fleet Policy", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Fleet Command", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
+                .product(name: "Rule", package: "rule", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Policy"),
                 .product(name: "Guidance", package: "guidance", condition: .when(traits: ["Command"])),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
@@ -695,6 +697,7 @@ let package = Package(
                 .product(name: "Fleet", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Rule Definitions", package: "lint", condition: .when(traits: ["Command"])),
+                .product(name: "Rule", package: "rule", condition: .when(traits: ["Command"])),
             ]
         ),
         .testTarget(

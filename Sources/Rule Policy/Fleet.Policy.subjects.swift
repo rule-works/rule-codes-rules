@@ -9,7 +9,7 @@
 
     extension Fleet.Policy {
         static var subjects: [Subject: Swift.Set<Lint.Rule.ID>] {
-            let stated: [Subject: [Guidance.Rule<Lint.Place>]] = [
+            let stated: [Subject: [Lint.Definition]] = [
                 .compound: [.`compound identifier`],
                 .dependency: [.`unimported product`],
                 .emptiness: [.`empty target`],
@@ -24,7 +24,7 @@
                 .type: [.`architecture foundation type`],
                 .xctest: [.`xctest import`],
             ]
-            return stated.mapValues { rules in Swift.Set(rules.map { Lint.Rule.ID($0.id) }) }
+            return stated.mapValues { rules in Swift.Set(rules.map { Lint.Rule.ID($0.rule.id) }) }
         }
     }
 #endif

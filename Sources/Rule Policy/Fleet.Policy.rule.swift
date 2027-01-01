@@ -25,7 +25,7 @@
                 },
                 asked: Lint.Rule.Bundle.asked,
                 subjects: subjects,
-                definitions: Guidance.Rule<Lint.Place>.all,
+                definitions: Lint.Definition.all,
                 words: Lint.Word.fleet,
                 binary: .init(repository: .init(owner: "rule-works", name: "rule-codes-rules"), product: .init(_unchecked: "rule")),
                 identity: identity,

@@ -20,7 +20,7 @@
         _ graph: Package.Manifest.Declaration,
         gate: (Swift::String) -> Swift::Set<Swift::String>
     ) -> [(position: AbsolutePosition, message: Swift::String)] {
-        let definition = Guidance.Rule<Lint.Place>.`trait conditional product dependency`
+        let definition = Lint.Definition.`trait conditional product dependency`
         let implied = Swift::Set(graph.enabled.values.joined())
         var findings: [(position: AbsolutePosition, message: Swift::String)] = []
         for target in graph.targets where [.regular, .macro].contains(target.kind) {
@@ -37,7 +37,7 @@
                     findings.append(
                         (
                             edge.position,
-                            definition.message(
+                            definition.rule.message(
                                 case: "implied trait",
                                 ["target": target.name, "traits": reached.map { "`\($0)`" }.joined(separator: ", ")]
                             )
@@ -47,7 +47,7 @@
                     findings.append(
                         (
                             edge.position,
-                            definition.message(
+                            definition.rule.message(
                                 case: "missing condition",
                                 [
                                     "target": target.name,

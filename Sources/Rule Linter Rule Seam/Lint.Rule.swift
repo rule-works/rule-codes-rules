@@ -16,7 +16,7 @@
                         Lint.Seam.engines.contains(site.module) || Lint.Seam.interfaces.contains(site.module)
                             || Lint.Seam.platforms.contains(site.module)
                     else { return nil }
-                    return Guidance.Rule<Lint.Place>.`core seam`.message(
+                    return Lint.Definition.`core seam`.rule.message(
                         "`\(site.module)` is imported by \(target), the package's core.",
                         fix: "move the code that needs it into `\(target) Store` or an "
                             + "adapter `\(target) <Framework>` behind a contract the core declares, and give the core its own type "
@@ -35,7 +35,7 @@
                 Lint.Seam.observation(of: source, severity: severity, identifier: "sql seam") { site in
                     guard let target = site.target, target.hasSuffix(" SQL"), Lint.Seam.executors.contains(site.module)
                     else { return nil }
-                    return Guidance.Rule<Lint.Place>.`sql seam`.message("`\(site.module)` is imported by \(target).")
+                    return Lint.Definition.`sql seam`.rule.message("`\(site.module)` is imported by \(target).")
                 }
             }
         )
@@ -50,7 +50,7 @@
                     guard site.isHost || site.target.map({ Lint.Seam.Manifest.isPresentation($0, in: site.manifest) }) == true,
                         Lint.Seam.isStorage(site.module), !Lint.Seam.isDebug(site.entry), let holder = site.isHost ? "a host" : site.target
                     else { return nil }
-                    return Guidance.Rule<Lint.Place>.`presentation seam`.message("`\(site.module)` is imported by \(holder).")
+                    return Lint.Definition.`presentation seam`.rule.message("`\(site.module)` is imported by \(holder).")
                 }
             }
         )
@@ -64,7 +64,7 @@
                 Lint.Seam.observation(of: source, severity: severity, identifier: "server seam") { site in
                     guard let target = site.target, target.hasSuffix(" Server"), Lint.Seam.interfaces.contains(site.module)
                     else { return nil }
-                    return Guidance.Rule<Lint.Place>.`server seam`.message("`\(site.module)` is imported by \(target).")
+                    return Lint.Definition.`server seam`.rule.message("`\(site.module)` is imported by \(target).")
                 }
             }
         )
@@ -95,34 +95,34 @@
                     let isLeaf = Lint.Seam.Role.isLeaf(manifest)
                     let isHost = Lint.Seam.Role.isHost(manifest)
                     let isInstance = Lint.Seam.Role.instance(of: manifest) != nil
-                    let definition = Guidance.Rule<Lint.Place>.`target role`
+                    let definition = Lint.Definition.`target role`
                     let libraries = manifest.declarations.filter { manifest.libraries.contains($0.key) }
                     return libraries.sorted { $0.key < $1.key }.compactMap { target, node in
                         guard let role = Lint.Seam.Role.role(of: target, product: product) else {
                             return .init(
                                 node: node,
-                                message: definition.message(case: "no product name", ["target": target, "product": product])
+                                message: definition.rule.message(case: "no product name", ["target": target, "product": product])
                             )
                         }
                         let last = role.split(separator: " ").suffix(1).joined()
                         let values = ["target": target, "role": last]
                         if Lint.Seam.Role.retired.contains(last) {
                             let retired = ["target": target, "role": last, "product": product]
-                            return .init(node: node, message: definition.message(case: "retired role", retired))
+                            return .init(node: node, message: definition.rule.message(case: "retired role", retired))
                         }
                         if isHost, Lint.Seam.Role.hostForbidden.contains(last) {
-                            return .init(node: node, message: definition.message(case: "product role in a host", values))
+                            return .init(node: node, message: definition.rule.message(case: "product role in a host", values))
                         }
                         if isInstance, Lint.Seam.Role.instanceForbidden.contains(last) {
-                            return .init(node: node, message: definition.message(case: "role in an instance", values))
+                            return .init(node: node, message: definition.rule.message(case: "role in an instance", values))
                         }
                         if isLeaf, role.isEmpty || Lint.Seam.Role.rootOnly.contains(last) {
-                            return .init(node: node, message: definition.message(case: "root role in a leaf", ["target": target]))
+                            return .init(node: node, message: definition.rule.message(case: "root role in a leaf", ["target": target]))
                         }
                         guard !isLeaf, Lint.Seam.Role.leaf.contains(last) || Lint.Seam.Role.heavy.contains(last) else {
                             return nil
                         }
-                        return .init(node: node, message: definition.message(case: "leaf role in the root", ["target": target]))
+                        return .init(node: node, message: definition.rule.message(case: "leaf role in the root", ["target": target]))
                     }
                 }
             }
@@ -141,7 +141,7 @@
                     guard Lint.Seam.Role.isHost(site.manifest), let target = site.target,
                         Lint.Seam.hostForbidden.contains(site.module)
                     else { return nil }
-                    return Guidance.Rule<Lint.Place>.`host boundary`.message(case: "import", ["module": site.module, "target": target])
+                    return Lint.Definition.`host boundary`.rule.message(case: "import", ["module": site.module, "target": target])
                 }
             }
         )
@@ -165,7 +165,7 @@
                             let role = Lint.Seam.Role.role(of: dependency.name, product: primary).map { "`\($0)`" } ?? "product"
                             return .init(
                                 node: dependency.node,
-                                message: Guidance.Rule<Lint.Place>.`product edge`.message(
+                                message: Lint.Definition.`product edge`.rule.message(
                                     case: "another product's target",
                                     ["target": target, "dependency": dependency.name, "role": role, "primary": primary]
                                 )
@@ -189,7 +189,7 @@
                                 guard ["Store", "SQL", "Schema"].contains(last) else { return nil }
                                 return .init(
                                     node: dependency.node,
-                                    message: Guidance.Rule<Lint.Place>.`intents store`.message(
+                                    message: Lint.Definition.`intents store`.rule.message(
                                         here: "`\(target)` depends on `\(dependency.name)`; call a contract, "
                                             + "and let the app's composition plug the store in."
                                     )
@@ -216,7 +216,7 @@
                         else { return nil }
                         return .init(
                             node: package.node,
-                            message: Guidance.Rule<Lint.Place>.`leaf root`.message(
+                            message: Lint.Definition.`leaf root`.rule.message(
                                 case: "named by URL",
                                 ["root": package.identity, "name": name, "url": url.description]
                             )
@@ -238,7 +238,7 @@
                     else { return nil }
                     let role = target.split(separator: " ").suffix(1).joined()
                     guard !["Dependency", "Feature", "App", "Server"].contains(role) else { return nil }
-                    return Guidance.Rule<Lint.Place>.`dependencies import`.message(
+                    return Lint.Definition.`dependencies import`.rule.message(
                         here: "`\(target)` imports `\(site.module)`; take what it needs as a parameter."
                     )
                 }
@@ -252,7 +252,7 @@
             observe: { source, severity in
                 Lint.Seam.Manifest.observation(of: source, severity: severity, identifier: "host repository") { manifest in
                     guard Lint.Seam.Role.isHost(manifest), let name = manifest.name, let anchor = manifest.anchor else { return [] }
-                    let definition = Guidance.Rule<Lint.Place>.`host repository`
+                    let definition = Lint.Definition.`host repository`
                     var findings: [Lint.Seam.Manifest.Finding] = manifest.packages.compactMap { package in
                         let last = package.identity.split(separator: "-").suffix(1).joined()
                         let owner = package.url.flatMap(Lint.Seam.Role.owner(of:))
@@ -262,17 +262,17 @@
                         guard leaf || outside else { return nil }
                         return .init(
                             node: package.node,
-                            message: definition.message(
+                            message: definition.rule.message(
                                 here: "`\(name)` depends on `\(package.identity)`, "
                                     + (leaf ? "a leaf; depend on its root." : "a library from outside; use a rule.codes library.")
                             )
                         )
                     }
                     if manifest.executables.isEmpty {
-                        findings.append(.init(node: anchor, message: definition.message(here: "`\(name)` has no executable target.")))
+                        findings.append(.init(node: anchor, message: definition.rule.message(here: "`\(name)` has no executable target.")))
                     }
                     if manifest.tests.isEmpty {
-                        findings.append(.init(node: anchor, message: definition.message(here: "`\(name)` has no test target.")))
+                        findings.append(.init(node: anchor, message: definition.rule.message(here: "`\(name)` has no test target.")))
                     }
                     return findings
                 }
@@ -293,7 +293,7 @@
                         else { return nil }
                         return .init(
                             node: package.node,
-                            message: Guidance.Rule<Lint.Place>.`instance dependency`.message(
+                            message: Lint.Definition.`instance dependency`.rule.message(
                                 here: "\(manifest.name.map { "`\($0)`" } ?? "This package") depends on the instance `\(package.identity)` (`\(code)`); "
                                     + "move what it needs into the product root, or compose the two in a host repository."
                             )

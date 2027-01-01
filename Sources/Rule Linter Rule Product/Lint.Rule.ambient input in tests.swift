@@ -30,7 +30,7 @@
                         in: source,
                         severity: .note,
                         identifier: "ambient input",
-                        message: Guidance.Rule<Lint.Place>.`ambient input in tests`.message(
+                        message: Lint.Definition.`ambient input in tests`.rule.message(
                             here: "`\(input.text)` makes its own."
                         )
                     )

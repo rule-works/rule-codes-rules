@@ -40,13 +40,13 @@
         public static let `state library` = Lint.Rule(
             .`state library`,
             observe: { source, severity in
-                let definition = Guidance.Rule<Lint.Place>.`state library`
+                let definition = Lint.Definition.`state library`
                 guard Lint.Seam.Manifest.prefix(of: source.path) == nil else {
                     return Lint.Seam.observation(of: source, severity: severity, identifier: "state library") { site in
                         guard Lint.Seam.Role.isStateLibrary(site.module),
                             site.module != "ComposableArchitecture1"
                         else { return nil }
-                        return definition.message(case: "import", ["module": site.module])
+                        return definition.rule.message(case: "import", ["module": site.module])
                     }
                 }
                 let records = Lint.Feature.hits(.composableArchitecture1, in: source, reach: .app).map { hit in
@@ -54,7 +54,7 @@
                         at: hit.node,
                         severity: severity,
                         identifier: "state library",
-                        message: definition.message(case: "first Composable Architecture", ["detail": hit.detail])
+                        message: definition.rule.message(case: "first Composable Architecture", ["detail": hit.detail])
                     )
                 }
                 return Lint.Rule.Observation(findings: records, coverage: .measured)

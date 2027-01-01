@@ -8,6 +8,8 @@
     import Git_Client
     import Guidance
     import Lint
+    import Lint_Place
+    import Rule
     import Rule_Policy
     import Testing
 
@@ -29,7 +31,7 @@
         }
 
         @Test func `every rule a subject names is defined`() {
-            let defined = Swift.Set(Self.policy.definitions.map(\.id))
+            let defined = Swift.Set(Self.policy.definitions.map(\.rule.id))
             for subject in Fleet.Policy.Subject.allCases {
                 let tokens = Self.policy.tokens(on: subject)
                 #expect(!tokens.isEmpty, "\(subject)")

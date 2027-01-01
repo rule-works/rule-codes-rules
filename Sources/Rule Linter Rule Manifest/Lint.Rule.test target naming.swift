@@ -55,7 +55,7 @@
                             at: test.position,
                             severity: severity,
                             identifier: "test target naming",
-                            message: Guidance.Rule<Lint.Place>.`test target naming`.message(case: broken, ["test": test.name])
+                            message: Lint.Definition.`test target naming`.rule.message(case: broken, ["test": test.name])
                         )
                     )
                 }

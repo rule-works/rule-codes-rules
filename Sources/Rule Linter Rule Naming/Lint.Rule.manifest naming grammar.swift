@@ -15,7 +15,7 @@
             publication: [Swift::String] = []
         ) -> Lint.Rule {
             let words = Naming.Words(known: known, title: title, publication: publication)
-            let definition = Guidance.Rule<Lint.Place>.`manifest naming grammar`(addresses: separators.contains("."))
+            let definition = Lint.Definition.`manifest naming grammar`(addresses: separators.contains("."))
             return Lint.Rule(definition) { source in
                 guard Lint.Rule.Scope.File.isManifest(source.path) else { return [] }
                 return Lint.Syntax.collect(FunctionCallExprSyntax.self, in: source.tree)

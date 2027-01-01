@@ -37,7 +37,7 @@
                         at: position,
                         severity: severity,
                         identifier: "bare string dependency",
-                        message: Guidance.Rule<Lint.Place>.`bare string dependency`.message()
+                        message: Lint.Definition.`bare string dependency`.rule.message()
                     )
                 }
                 return Lint.Rule.Observation(findings: findings, coverage: coverage)

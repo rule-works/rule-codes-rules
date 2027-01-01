@@ -45,7 +45,7 @@
             guard let first = words.first, Package.Concept(type: [first]) == claim,
                 !words.dropFirst().contains(where: { namingWordIsCompound($0, words: []) })
             else { return nil }
-            return Guidance.Rule<Lint.Place>.`path name grammar`.message(case: "file name", ["segment": segment, "basename": full])
+            return Lint.Definition.`path name grammar`.rule.message(case: "file name", ["segment": segment, "basename": full])
         }
 
     }

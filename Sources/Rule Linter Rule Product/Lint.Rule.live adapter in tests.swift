@@ -23,7 +23,7 @@
             guard let path = live.path(from: test), let adapter = path.last, let reason = live.adapters[adapter] else { return nil }
             return (
                 test.position,
-                Guidance.Rule<Lint.Place>.`live adapter in tests`.message(
+                Lint.Definition.`live adapter in tests`.rule.message(
                     case: "reached adapter",
                     [
                         "target": test.name, "adapter": adapter, "reason": reason,

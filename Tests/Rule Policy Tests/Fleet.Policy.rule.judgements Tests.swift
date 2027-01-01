@@ -7,17 +7,17 @@
     import Testing
 
     @Suite struct `Fleet.Policy.rule.judgements Tests` {
-        static let costly = Fleet.Policy.rule(identity: .init()).definitions.filter(\.isShownBefore)
+        static let costly = Fleet.Policy.rule(identity: .init()).definitions.filter(\.rule.isShownBefore)
 
-        static func citation(of rule: Guidance.Rule<Lint.Place>) -> Swift.String? {
-            guard case .judgement(let citation?) = rule.basis else { return nil }
+        static func citation(of rule: Lint.Definition) -> Swift.String? {
+            guard case .judgement(let citation?) = rule.rule.basis else { return nil }
             return citation
         }
 
         @Test func `a rule of lint that is costly to repair afterwards cites a judgement`() {
             #expect(!Self.costly.isEmpty)
             for rule in Self.costly {
-                #expect(Self.citation(of: rule) != nil, "\(rule.id) cites no judgement")
+                #expect(Self.citation(of: rule) != nil, "\(rule.rule.id) cites no judgement")
             }
         }
 
@@ -29,7 +29,7 @@
         )
         func `a rule of lint that is costly to repair afterwards has a judgement that is sent before`() {
             for rule in Self.costly {
-                #expect(Self.citation(of: rule).map(Self.served.contains) == true, "\(rule.id)")
+                #expect(Self.citation(of: rule).map(Self.served.contains) == true, "\(rule.rule.id)")
             }
         }
     }

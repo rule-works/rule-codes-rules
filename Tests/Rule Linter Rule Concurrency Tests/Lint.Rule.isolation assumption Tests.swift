@@ -72,8 +72,8 @@
             #expect(Self.findings("extension MainActor { static func f() { assumeIsolated { } } }").count == 1)
             #expect(Self.findings("func f() { MainActor.assumeIsolated { } }").count == 1)
             #expect(Self.findings("func f() { make()() }").count == 0)
-            #expect(Self.findings("func f() { MainActor.assumeIsolated { } }").map(\.message) == [Self.rule.definition?.message(case: "assume isolated") ?? ""])
-            #expect(Self.findings("@preconcurrency import A").map(\.message) == [Self.rule.definition?.message(case: "preconcurrency import") ?? ""])
+            #expect(Self.findings("func f() { MainActor.assumeIsolated { } }").map(\.message) == [Self.rule.definition?.rule.message(case: "assume isolated") ?? ""])
+            #expect(Self.findings("@preconcurrency import A").map(\.message) == [Self.rule.definition?.rule.message(case: "preconcurrency import") ?? ""])
         }
     }
 #endif

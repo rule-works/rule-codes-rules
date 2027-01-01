@@ -67,7 +67,7 @@
                         issues.append(
                             Issue(
                                 position: dependency.position,
-                                message: Guidance.Rule<Lint.Place>.`trait consistency`.message(
+                                message: Lint.Definition.`trait consistency`.rule.message(
                                     case: "unguarded import",
                                     [
                                         "dependency": dependency.name,
