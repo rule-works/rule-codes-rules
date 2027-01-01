@@ -322,7 +322,7 @@
       "location" : "https://github.com/rule-codes/console",
       "state" : {
         "branch" : "main",
-        "revision" : "0253742a069d546da23b60d8cbb4bc298bb30ca4"
+        "revision" : "410866d68ce80cc901664fbc27e41a9d7dfaefe5"
       }
     },
     {
@@ -502,7 +502,7 @@
       "location" : "https://github.com/rule-codes/environment",
       "state" : {
         "branch" : "main",
-        "revision" : "b6b59a12a81dfc92f79e96527672900c760b98be"
+        "revision" : "13dab2b255ed31dd6c7846ef9e3ade648261b327"
       }
     },
     {
@@ -574,7 +574,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "0c49145516c59cba9f3fdc9f6333373303795df1"
+        "revision" : "dbc8c402a30a2bb51a2b4312dad4b228339d85b2"
       }
     },
     {
@@ -1528,7 +1528,7 @@
       "location" : "https://github.com/rule-codes/posix",
       "state" : {
         "branch" : "main",
-        "revision" : "6336cf7fb8e7f514a96886c6202b8da25d7af511"
+        "revision" : "399bdcbe2d998058ddca20383fef51ffa16bf870"
       }
     },
     {
@@ -1771,7 +1771,7 @@
       "location" : "https://github.com/rule-codes/snapshot",
       "state" : {
         "branch" : "main",
-        "revision" : "a73cb0e1a65ec732890e96a5d79f697dfd89847c"
+        "revision" : "e10ce7f8610415a63df28d322458a9957ef9794a"
       }
     },
     {
@@ -1843,7 +1843,7 @@
       "location" : "https://github.com/rule-codes/stream",
       "state" : {
         "branch" : "main",
-        "revision" : "fc2ab98d8765ebd3369cd7ffd54b0e6fb37dc3f9"
+        "revision" : "57a860e383a8aa596114a30b9143872b31730e84"
       }
     },
     {
@@ -1933,7 +1933,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "be87950cacfc0d343fea81a3dec47f7154381ced"
+        "revision" : "95496e079a8c712677a678aca12a5e00b13dd233"
       }
     },
     {
