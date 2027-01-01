@@ -17,15 +17,13 @@
             .holds(
                 Guidance.Fact(
                     "in the target that has the name of its repository",
-                    test: Predicate { place in place.repository.map { $0.words == place.targetWords } == true }
+                    test: Predicate { place in place.repository.map { $0.words == targetWords(of: place) } == true }
                 )
             )
         }
-    }
 
-    extension Lint.Place {
-        fileprivate var targetWords: [Swift::String]? {
-            target?.split { $0 == " " || $0 == "-" }.map { $0.lowercased() }
+        fileprivate static func targetWords(of place: Lint.Place) -> [Swift::String]? {
+            place.target?.split { $0 == " " || $0 == "-" }.map { $0.lowercased() }
         }
     }
 #endif
