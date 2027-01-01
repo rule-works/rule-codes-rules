@@ -1,5 +1,5 @@
 {
-  "originHash" : "436d2671ab151ac2a4865034ac1aa5c0ca227258c31f303ae8b1514f30fe7bac",
+  "originHash" : "1c1b826da307e85ddea5fe50ee39f41990a1748bb86ac095e4251c0356c26c46",
   "pins" : [
     {
       "identity" : "addition",
@@ -268,7 +268,7 @@
       "location" : "https://github.com/rule-codes/coder",
       "state" : {
         "branch" : "main",
-        "revision" : "f25fd1de62308ca013640d64807b5db88a5145c8"
+        "revision" : "e111f582fd9b7fcba30e1d6370b0ab67e46c644e"
       }
     },
     {
@@ -574,7 +574,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "1cbc29f6a813d5d7b39f8d76304d5df9a54dfc0f"
+        "revision" : "a77bf7bd9e93238340fb8738ffc0a1f0d0ff918c"
       }
     },
     {
@@ -817,7 +817,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5890",
       "state" : {
         "branch" : "main",
-        "revision" : "89a2231a1f79d8a1c85a4d2b48bdab17a2c8479e"
+        "revision" : "04ff6f3677022deec52d3f572321cadd37634ccc"
       }
     },
     {
@@ -1078,7 +1078,7 @@
       "location" : "https://github.com/rule-codes/iso-9945",
       "state" : {
         "branch" : "main",
-        "revision" : "cadb76f88034daefb7fe3f15d3e960d00a6da0a3"
+        "revision" : "1c031277cd482ac5ba130b71a82ec94e44b48393"
       }
     },
     {
@@ -1159,7 +1159,7 @@
       "location" : "https://github.com/rule-codes/lint",
       "state" : {
         "branch" : "main",
-        "revision" : "5887f72b5660a638ec6a5f88c1c385885eca5724"
+        "revision" : "42cd094c8879f797cfaef6e7fe48001a04584151"
       }
     },
     {
@@ -1807,7 +1807,7 @@
       "location" : "https://github.com/rule-codes/source",
       "state" : {
         "branch" : "main",
-        "revision" : "0213228eac2a78acc462cb863affb4ca74f9935e"
+        "revision" : "1cb1556e5eb87d3efd3f7da6e78461bdc143bba3"
       }
     },
     {
@@ -1843,7 +1843,7 @@
       "location" : "https://github.com/rule-codes/standard-library-extensions",
       "state" : {
         "branch" : "main",
-        "revision" : "bfbc0195d2defd18d44cd3fdc9b2544424a90746"
+        "revision" : "2c28a97464ef8a81fc442abe8b0da6d62202db8f"
       }
     },
     {
@@ -1960,7 +1960,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "ea948f25a2e5f9a1155e0a14dedbf0f307d788c7"
+        "revision" : "0df95ee1425b4b1bf6529a0e8bd82f34c56e87d9"
       }
     },
     {
@@ -2104,7 +2104,7 @@
       "location" : "https://github.com/rule-codes/whatwg-html",
       "state" : {
         "branch" : "main",
-        "revision" : "c6c1417e6da18a6d75c9316aeac408e8a06d1434"
+        "revision" : "1b9fb0f75edcf86b23daed77a98e58cb97e03eff"
       }
     },
     {
