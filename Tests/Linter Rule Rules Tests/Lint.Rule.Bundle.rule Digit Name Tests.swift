@@ -23,7 +23,7 @@
             .map(\.rule)
         }
 
-        @Test(arguments: ["3d-systems", "3d-systems-stl", "radix"], [Fleet.Kind.composition, .standard])
+        @Test(arguments: ["3d-systems-api", "3d-systems-stl", "radix"], [Fleet.Kind.composition, .standard])
         func `every control of the bundle holds whatever the repository's name begins with`(name: Swift::String, kind: Fleet.Kind) {
             for rule in Self.rules(for: name, kind: kind) {
                 for outcome in rule.outcomes() {
