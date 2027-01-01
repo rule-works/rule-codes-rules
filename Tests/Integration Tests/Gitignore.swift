@@ -3,7 +3,7 @@
 
     enum Gitignore {
         static let kinds = [
-            "dotfiles", "fork", "generator", "interface", "legal", "package", "product", "profile", "reproducers", "rule", "scaffold", "skills", "tap",
+            "checks", "dotfiles", "fork", "generator", "interface", "legal", "package", "product", "profile", "reproducers", "rule", "scaffold", "skills", "tap",
         ]
 
         static func file(_ kind: String) -> String {

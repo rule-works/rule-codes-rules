@@ -108,6 +108,14 @@
 
         static let account = [
             (
+                "checks",
+                [
+                    "README.md", "scripts/a.sh", "scripts/a.jq", "scripts/a/b.sh", ".github/workflows/sweep.yml",
+                    ".github/actions/a/action.yml",
+                ],
+                ["notes.md", "scripts/a.py", "scripts/a.log", "a.sh", "Sources/A/A.swift", "scripts/.cache/a.sh"]
+            ),
+            (
                 "profile",
                 [
                     "profile/README.md", "README.md", "CODE_OF_CONDUCT.md", "CONTRIBUTING.md",

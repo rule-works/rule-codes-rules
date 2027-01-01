@@ -1,0 +1,43 @@
+# ========== CANONICAL (auto-synced, do not edit) ==========
+# This file is generated - do not edit by hand.
+
+*~
+.DS_Store
+
+Package.resolved
+Thumbs.db
+
+# Top-level entries (opt-in only)
+# A repository of checks holds its workflows, its composite actions and the
+# shell and jq programs that they run, and nothing else.
+/*
+!/.github/
+!/scripts/
+!/LICENSE
+!/LICENSE.md
+!/LICENSE-COMMERCIAL.md
+!/README.md
+!/.gitignore
+
+/scripts/**/*
+!/scripts/**/
+!/scripts/**/*.sh
+!/scripts/**/*.jq
+
+# Prose: README.md and LICENSE.md only.
+*.md
+!README.md
+!LICENSE.md
+!LICENSE-COMMERCIAL.md
+
+# Tool state: dot-directories are denied at EVERY depth, not just the
+# root. /.github is re-included after.
+**/.*/
+!/.github/
+
+# Closed semantic capability admissions
+!**/.benchmarks/
+!**/.snapshots/
+!**/Fixtures/MANIFEST.md
+
+# ========== END CANONICAL ==========
