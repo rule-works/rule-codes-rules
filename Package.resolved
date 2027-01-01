@@ -1294,7 +1294,7 @@
       "location" : "https://github.com/rule-codes/linux-kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "ae613932e358a006abfeeb6a1c87c35d6fb4eb9d"
+        "revision" : "18f2017a0ac0c31404a38c1569a4e93e9bebbf10"
       }
     },
     {
