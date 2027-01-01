@@ -235,6 +235,9 @@ let package = Package(
         .target(
             name: "Rule Linter Rule Platform",
             dependencies: [
+                .product(name: "File System", package: "file-system", condition: .when(traits: ["Command"])),
+                .product(name: "Package Manager Syntax", package: "package-manager", condition: .when(traits: ["Command"])),
+                .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
                 .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),
                 .product(name: "Package", package: "package", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Definitions"),
