@@ -1,5 +1,5 @@
 {
-  "originHash" : "27468876495b21d118d82a5f2e2757353fb9a7d8f2261b4afd257f548373d1b8",
+  "originHash" : "57b5bcf2f8728e713046e877e75744f1525dd3910487e8b87ca486c5c0ce99cf",
   "pins" : [
     {
       "identity" : "addition",
@@ -205,7 +205,7 @@
       "location" : "https://github.com/rule-codes/buffer",
       "state" : {
         "branch" : "main",
-        "revision" : "7902ee2733b27400881e2e5a11e94ee30ac2b4b1"
+        "revision" : "70e28e1142f6eefcdd92edca2e3e9ae119760c22"
       }
     },
     {
