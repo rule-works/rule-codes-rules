@@ -8,10 +8,11 @@
     extension Lint.Rule {
         public static let `unification typealias` = Lint.Rule(
             .`unification typealias`,
-            repair: { source in namingUnificationTypealiasRepair(source) }
-        ) { source in
-            NamingUnificationTypealiasVisitor(index: source.index).sites(in: source.tree)
-        }
+            repair: { source in namingUnificationTypealiasRepair(source) },
+            sites: { source in
+                NamingUnificationTypealiasVisitor(index: source.index).sites(in: source.tree)
+            }
+        )
     }
 
     internal struct NamingUnificationTypealiasVisitor {

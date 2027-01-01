@@ -13,18 +13,19 @@
             repair: { source in
                 guard let name = structureJudgedFileName(source), name.contains("`") else { return .unchanged }
                 return structureRename(source, to: structureBareName(name))
+            },
+            sites: { source in
+                guard let name = structureJudgedFileName(source) else { return [] }
+                let other = structureNamesakes(of: source.path, besides: source.path, in: source)
+                    .filter { structureFileName(of: $0) != "\(name).swift" }
+                    .map(\.portable)
+                    .min()
+                let start = AbsolutePosition(utf8Offset: 0)
+                if let other { return [Lint.Rule.Site(at: start, case: "clash", ["file": name, "other": other])] }
+                guard name.contains("`") else { return [] }
+                return [Lint.Rule.Site(at: start, case: "backticks", ["file": name, "bare": structureBareName(name)])]
             }
-        ) { source in
-            guard let name = structureJudgedFileName(source) else { return [] }
-            let other = structureNamesakes(of: source.path, besides: source.path, in: source)
-                .filter { structureFileName(of: $0) != "\(name).swift" }
-                .map(\.portable)
-                .min()
-            let start = AbsolutePosition(utf8Offset: 0)
-            if let other { return [Lint.Rule.Site(at: start, case: "clash", ["file": name, "other": other])] }
-            guard name.contains("`") else { return [] }
-            return [Lint.Rule.Site(at: start, case: "backticks", ["file": name, "bare": structureBareName(name)])]
-        }
+        )
     }
 
     private func structureJudgedFileName(_ source: borrowing Lint.Source.Parsed) -> Swift::String? {

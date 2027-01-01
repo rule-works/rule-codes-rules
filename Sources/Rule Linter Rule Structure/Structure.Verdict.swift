@@ -9,24 +9,25 @@
     extension Lint.Rule {
         public static let `extension file naming` = Lint.Rule(
             .`extension file naming`,
-            repair: { source in structureExtensionFileNamingRepair(source) }
-        ) { source in
-            if Manifest.isUpstream(source.index.license) { return [] }
-            let path = source.file.name.id
-            guard path.hasPrefix("Sources/") || path.contains("/Sources/") else {
-                return []
-            }
-            for excluded in ["Tests", "Experiments", "Examples"] {
-                if path == excluded
-                    || path.hasPrefix("\(excluded)/")
-                    || path.contains("/\(excluded)/")
-                {
+            repair: { source in structureExtensionFileNamingRepair(source) },
+            sites: { source in
+                if Manifest.isUpstream(source.index.license) { return [] }
+                let path = source.file.name.id
+                guard path.hasPrefix("Sources/") || path.contains("/Sources/") else {
                     return []
                 }
+                for excluded in ["Tests", "Experiments", "Examples"] {
+                    if path == excluded
+                        || path.hasPrefix("\(excluded)/")
+                        || path.contains("/\(excluded)/")
+                    {
+                        return []
+                    }
+                }
+                if structureIsEntryPointFile(source) { return [] }
+                return structureExtensionFileNamingSites(path: source.address, tree: source.tree)
             }
-            if structureIsEntryPointFile(source) { return [] }
-            return structureExtensionFileNamingSites(path: source.address, tree: source.tree)
-        }
+        )
     }
 
     private func structureExtensionFileNamingSites(path: Path::Path, tree: SourceFileSyntax) -> [Lint.Rule.Site] {

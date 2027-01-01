@@ -21,32 +21,33 @@
                 }
                 guard structurePathNamesFile(mismatch.dottedPath) else { return .unchanged }
                 return structureRename(source, to: mismatch.dottedPath)
-            }
-        ) { source in
-            if Manifest.isUpstream(source.index.license) { return [] }
-            let path = source.file.name.id
-            guard path.hasPrefix("Sources/") || path.contains("/Sources/") else {
-                return []
-            }
-            for excluded in ["Tests", "Experiments", "Examples"] {
-                if path == excluded
-                    || path.hasPrefix("\(excluded)/")
-                    || path.contains("/\(excluded)/")
-                {
+            },
+            sites: { source in
+                if Manifest.isUpstream(source.index.license) { return [] }
+                let path = source.file.name.id
+                guard path.hasPrefix("Sources/") || path.contains("/Sources/") else {
                     return []
                 }
+                for excluded in ["Tests", "Experiments", "Examples"] {
+                    if path == excluded
+                        || path.hasPrefix("\(excluded)/")
+                        || path.contains("/\(excluded)/")
+                    {
+                        return []
+                    }
+                }
+                if structureIsEntryPointFile(source) { return [] }
+                let filename = structureFileName(of: source.address)
+                guard let mismatch = structureFileNameNestedPathMismatch(of: source.address, tree: source.tree) else { return [] }
+                return [
+                    Lint.Rule.Site(
+                        at: mismatch.position,
+                        case: "mismatch",
+                        ["file": Swift::String(filename.dropLast(".swift".count)), "path": mismatch.dottedPath]
+                    )
+                ]
             }
-            if structureIsEntryPointFile(source) { return [] }
-            let filename = structureFileName(of: source.address)
-            guard let mismatch = structureFileNameNestedPathMismatch(of: source.address, tree: source.tree) else { return [] }
-            return [
-                Lint.Rule.Site(
-                    at: mismatch.position,
-                    case: "mismatch",
-                    ["file": Swift::String(filename.dropLast(".swift".count)), "path": mismatch.dottedPath]
-                )
-            ]
-        }
+        )
     }
 
     internal func structureFileNameNestedPathMismatch(
@@ -134,30 +135,31 @@
                 }
                 guard case .complete(let header) = recognized, let contents = header.removing(from: text) else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: contents)])
-            }
-        ) { source in
-            switch Lint.License.Header.recognize(in: source.tree.description) {
-            case .absent:
-                []
+            },
+            sites: { source in
+                switch Lint.License.Header.recognize(in: source.tree.description) {
+                case .absent:
+                    []
 
-            case .complete(let header):
-                [
-                    Lint.Rule.Site(
-                        at: source.converter.position(ofLine: Swift::Int(clamping: header.start.add.saturating(.one)), column: 1),
-                        case: "header"
-                    )
-                ]
+                case .complete(let header):
+                    [
+                        Lint.Rule.Site(
+                            at: source.converter.position(ofLine: Swift::Int(clamping: header.start.add.saturating(.one)), column: 1),
+                            case: "header"
+                        )
+                    ]
 
-            case .refused(let refusal):
-                [
-                    Lint.Rule.Site(
-                        at: source.converter.position(ofLine: 1, column: 1),
-                        case: "ambiguous",
-                        ["refusal": "\(refusal)"]
-                    )
-                ]
+                case .refused(let refusal):
+                    [
+                        Lint.Rule.Site(
+                            at: source.converter.position(ofLine: 1, column: 1),
+                            case: "ambiguous",
+                            ["refusal": "\(refusal)"]
+                        )
+                    ]
+                }
             }
-        }
+        )
     }
 
     extension Lint.Rule {
@@ -294,11 +296,12 @@
                     return .unchanged
                 }
                 return .edits([.delete(path: source.path)])
+            },
+            sites: { source in
+                guard structureEmptySourceFileApplies(source.address), structureIsEmptySource(source.tree) else { return [] }
+                return [Lint.Rule.Site(at: AbsolutePosition(utf8Offset: 0))]
             }
-        ) { source in
-            guard structureEmptySourceFileApplies(source.address), structureIsEmptySource(source.tree) else { return [] }
-            return [Lint.Rule.Site(at: AbsolutePosition(utf8Offset: 0))]
-        }
+        )
     }
 
     internal func structureEmptySourceFileDeletable(_ source: borrowing Lint.Source.Parsed) -> Swift::Bool {

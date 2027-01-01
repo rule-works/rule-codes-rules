@@ -9,19 +9,20 @@
     extension Lint.Rule {
         public static let `single type per file` = Lint.Rule(
             .`single type per file`,
-            repair: { source in structureSingleTypePerFileRepair(source) }
-        ) { source in
-            let path = source.file.name.id
-            for excluded in ["Tests", "Experiments", "Examples"] {
-                if path == excluded
-                    || path.hasPrefix("\(excluded)/")
-                    || path.contains("/\(excluded)/")
-                {
-                    return []
+            repair: { source in structureSingleTypePerFileRepair(source) },
+            sites: { source in
+                let path = source.file.name.id
+                for excluded in ["Tests", "Experiments", "Examples"] {
+                    if path == excluded
+                        || path.hasPrefix("\(excluded)/")
+                        || path.contains("/\(excluded)/")
+                    {
+                        return []
+                    }
                 }
+                return StructureSingleTypePerFileVisitor().matches(in: source.tree)
             }
-            return StructureSingleTypePerFileVisitor().matches(in: source.tree)
-        }
+        )
     }
 
     internal struct StructureSingleTypePerFileVisitor {}

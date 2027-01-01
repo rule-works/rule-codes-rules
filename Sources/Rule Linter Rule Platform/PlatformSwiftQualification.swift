@@ -11,10 +11,11 @@
             repair: { source in
                 guard let contents = platformSwiftQualificationFixed(source) else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: contents)])
+            },
+            sites: { source in
+                PlatformSwiftQualification.found(in: source.tree)
             }
-        ) { source in
-            PlatformSwiftQualification.found(in: source.tree)
-        }
+        )
     }
 
     @usableFromInline

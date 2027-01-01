@@ -31,16 +31,17 @@
         let definition = Lint.Definition.`path name grammar`(files: scope == .directoriesAndFiles)
         return Lint.Rule(
             definition,
-            repair: { source in namingPathGrammarRepair(source, words: words.located(at: source.path), scope: scope) }
-        ) { source in
-            namingPathGrammarSites(
-                path: source.address,
-                tree: source.tree,
-                files: Swift::Array(source.index.imports.keys),
-                words: words.located(at: source.address),
-                scope: scope
-            )
-        }
+            repair: { source in namingPathGrammarRepair(source, words: words.located(at: source.path), scope: scope) },
+            sites: { source in
+                namingPathGrammarSites(
+                    path: source.address,
+                    tree: source.tree,
+                    files: Swift::Array(source.index.imports.keys),
+                    words: words.located(at: source.address),
+                    scope: scope
+                )
+            }
+        )
     }
 
     internal func namingPathGrammarCompoundSegments(

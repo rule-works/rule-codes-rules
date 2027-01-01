@@ -12,15 +12,16 @@
             repair: { source in
                 guard let rewritten = Idiom.ForEach.rewritten(source.tree.description) else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: rewritten)])
-            }
-        ) { source in
-            Lint.Syntax.collect(CodeBlockItemSyntax.self, in: source.tree).compactMap { node in
-                guard case .expr(let expression) = node.item, Idiom.ForEach.loop(for: expression) != nil else {
-                    return nil
+            },
+            sites: { source in
+                Lint.Syntax.collect(CodeBlockItemSyntax.self, in: source.tree).compactMap { node in
+                    guard case .expr(let expression) = node.item, Idiom.ForEach.loop(for: expression) != nil else {
+                        return nil
+                    }
+                    return Lint.Rule.Site(expression)
                 }
-                return Lint.Rule.Site(expression)
             }
-        }
+        )
     }
 
     internal func idiomStandardSequence(_ expression: ExprSyntax) -> Swift::Bool {

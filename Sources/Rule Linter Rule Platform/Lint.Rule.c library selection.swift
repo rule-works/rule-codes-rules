@@ -22,13 +22,14 @@
                         return .refused(.other(code: "c-library-import", detail: "the file does not import `\(library)`"))
                     }
                     return .edits([.rewrite(path: source.path, contents: contents)])
+                },
+                sites: { source in
+                    guard platform else { return nil }
+                    return `Platform C Library Selection`.found(in: source.tree).map { found in
+                        Lint.Rule.Site(found.node, case: "branches of one module")
+                    }
                 }
-            ) { source in
-                guard platform else { return nil }
-                return `Platform C Library Selection`.found(in: source.tree).map { found in
-                    Lint.Rule.Site(found.node, case: "branches of one module")
-                }
-            }
+            )
         }
     }
 #endif

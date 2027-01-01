@@ -11,13 +11,14 @@
             repair: { source in
                 guard let contents = structureMinimalTypeBodyFixed(source) else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: contents)])
+            },
+            sites: { source in
+                if source.file.name.id.split(separator: "/", omittingEmptySubsequences: true).dropLast().contains("Tests") {
+                    return []
+                }
+                return StructureMinimalTypeBodyVisitor(index: source.index).matches(in: source.tree)
             }
-        ) { source in
-            if source.file.name.id.split(separator: "/", omittingEmptySubsequences: true).dropLast().contains("Tests") {
-                return []
-            }
-            return StructureMinimalTypeBodyVisitor(index: source.index).matches(in: source.tree)
-        }
+        )
     }
 
     internal func structureMinimalTypeBodyIsComputedProperty(_ node: VariableDeclSyntax) -> Swift::Bool {

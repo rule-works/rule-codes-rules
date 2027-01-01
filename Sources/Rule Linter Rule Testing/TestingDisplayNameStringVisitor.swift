@@ -11,10 +11,11 @@
             repair: { source in
                 guard let contents = testingDisplayNameStringFixed(source) else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: contents)])
+            },
+            sites: { source in
+                TestingDisplayNameStringVisitor.matches(in: source.tree)
             }
-        ) { source in
-            TestingDisplayNameStringVisitor.matches(in: source.tree)
-        }
+        )
     }
 
     private let displayNameOperatorCharacters: Set<Character> = [

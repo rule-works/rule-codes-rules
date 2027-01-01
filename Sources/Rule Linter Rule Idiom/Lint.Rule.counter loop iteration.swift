@@ -14,10 +14,11 @@
                 let rewritten = rewriter.visit(source.tree)
                 guard rewriter.changed else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: rewritten.description)])
+            },
+            sites: { source in
+                Lint.Syntax.collect(ForStmtSyntax.self, in: source.tree, where: { idiomCountedLoop($0) != nil }).map { Lint.Rule.Site($0) }
             }
-        ) { source in
-            Lint.Syntax.collect(ForStmtSyntax.self, in: source.tree, where: { idiomCountedLoop($0) != nil }).map { Lint.Rule.Site($0) }
-        }
+        )
     }
 
     internal func idiomCountedLoop(_ node: ForStmtSyntax) -> (collection: ExprSyntax, reversed: Swift::Bool, counter: Swift::String)? {

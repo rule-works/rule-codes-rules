@@ -12,12 +12,13 @@
             repair: { source in
                 guard let contents = throwsDoCatchTypedFixed(source) else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: contents)])
+            },
+            sites: { source in
+                let typed = throwsTypedFunctionNames(in: source.tree)
+                return Lint.Syntax.collect(DoStmtSyntax.self, in: source.tree, where: { throwsDoCatchIsReported($0, typed: typed) })
+                    .map { Lint.Rule.Site($0) }
             }
-        ) { source in
-            let typed = throwsTypedFunctionNames(in: source.tree)
-            return Lint.Syntax.collect(DoStmtSyntax.self, in: source.tree, where: { throwsDoCatchIsReported($0, typed: typed) })
-                .map { Lint.Rule.Site($0) }
-        }
+        )
     }
 
     internal func throwsDoCatchIsReported(_ node: DoStmtSyntax, typed: Swift::Set<Swift::String>) -> Swift::Bool {

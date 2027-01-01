@@ -45,27 +45,28 @@
                     }
                 }
                 return .edits([.rewrite(path: source.path, contents: contents)] + edits)
-            }
-        ) { source in
-            if testingIsCounted(source) {
-                let limits = TestingTimeLimits(in: source.tree, watched: true)
-                let own = Swift::Set(limits.replaced.map(\.position))
-                return `Testing Run Trait`.found(in: source.tree).filter { own.contains($0.position) }
-            }
-            guard let test = Manifest.Test(source), !test.live else { return [] }
-            let limits = TestingTimeLimits(in: source.tree)
-            var kept = limits.kept.reduce(into: [AbsolutePosition: Swift::String]()) { $0[$1.argument.position] = $1.reason }
-            if limits.writesHang, !TestingHangImport(in: source.tree).isWritten {
-                let blocked: Swift::String? =
-                    if case .refused(let reason) = testingHangManifest(of: test, in: source) { reason } else { nil }
-                if let blocked {
-                    for argument in limits.replaced { kept[argument.position] = blocked }
+            },
+            sites: { source in
+                if testingIsCounted(source) {
+                    let limits = TestingTimeLimits(in: source.tree, watched: true)
+                    let own = Swift::Set(limits.replaced.map(\.position))
+                    return `Testing Run Trait`.found(in: source.tree).filter { own.contains($0.position) }
+                }
+                guard let test = Manifest.Test(source), !test.live else { return [] }
+                let limits = TestingTimeLimits(in: source.tree)
+                var kept = limits.kept.reduce(into: [AbsolutePosition: Swift::String]()) { $0[$1.argument.position] = $1.reason }
+                if limits.writesHang, !TestingHangImport(in: source.tree).isWritten {
+                    let blocked: Swift::String? =
+                        if case .refused(let reason) = testingHangManifest(of: test, in: source) { reason } else { nil }
+                    if let blocked {
+                        for argument in limits.replaced { kept[argument.position] = blocked }
+                    }
+                }
+                return `Testing Run Trait`.found(in: source.tree).map { site in
+                    kept[site.position].map { Lint.Rule.Site(at: site.position, case: "time limit kept", ["reason": $0]) } ?? site
                 }
             }
-            return `Testing Run Trait`.found(in: source.tree).map { site in
-                kept[site.position].map { Lint.Rule.Site(at: site.position, case: "time limit kept", ["reason": $0]) } ?? site
-            }
-        }
+        )
     }
 
     private func testingIsCounted(_ source: borrowing Lint.Source.Parsed) -> Swift::Bool {

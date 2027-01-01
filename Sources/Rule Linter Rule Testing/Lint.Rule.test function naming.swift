@@ -13,15 +13,16 @@
                 let rewritten = rewriter.visit(source.tree)
                 guard rewriter.changed else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: rewritten.description)])
+            },
+            sites: { source in
+                Lint.Syntax.collect(
+                    FunctionDeclSyntax.self,
+                    in: source.tree,
+                    where: { functionNamingHasTestAttribute($0.attributes) && testingFunctionNamingReported($0) }
+                )
+                .map { Lint.Rule.Site($0.name) }
             }
-        ) { source in
-            Lint.Syntax.collect(
-                FunctionDeclSyntax.self,
-                in: source.tree,
-                where: { functionNamingHasTestAttribute($0.attributes) && testingFunctionNamingReported($0) }
-            )
-            .map { Lint.Rule.Site($0.name) }
-        }
+        )
     }
 
     internal func testingFunctionSentence(_ name: Swift::String) -> Swift::String? {

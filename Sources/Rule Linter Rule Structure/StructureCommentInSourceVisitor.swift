@@ -29,17 +29,18 @@
                     return contents == original
                         ? .unchanged
                         : .edits([.rewrite(path: source.path, contents: contents)])
+                },
+                sites: { source in
+                    guard structureCommentInSourceIsJudged(source.address) else { return [] }
+                    let visitor = StructureCommentInSourceVisitor(
+                        ceiling: structureCommentInSourceIsCounted(source.address),
+                        verify: structureCommentInSourceIsTest(source.address),
+                        header: fork || structureCommentInSourceIsGenerated(source.address),
+                        upstream: fork
+                    )
+                    return visitor.matches(in: source.tree)
                 }
-            ) { source in
-                guard structureCommentInSourceIsJudged(source.address) else { return [] }
-                let visitor = StructureCommentInSourceVisitor(
-                    ceiling: structureCommentInSourceIsCounted(source.address),
-                    verify: structureCommentInSourceIsTest(source.address),
-                    header: fork || structureCommentInSourceIsGenerated(source.address),
-                    upstream: fork
-                )
-                return visitor.matches(in: source.tree)
-            }
+            )
         }
     }
 

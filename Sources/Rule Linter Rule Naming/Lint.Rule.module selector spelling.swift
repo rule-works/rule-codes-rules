@@ -25,15 +25,16 @@
                 return .edits([
                     .rewrite(path: source.path, contents: Swift::String(decoding: bytes, as: Swift::UTF8.self))
                 ])
+            },
+            sites: { source in
+                let names = NamingModuleSelectorImports.names(in: source.tree)
+                let visitor = NamingModuleSelectorSpellingVisitor(
+                    modules: NamingModuleSelectorImports.modules(among: names, types: source.types, index: source.index),
+                    shown: NamingModuleSelectorImports.shown(names, in: source.tree.description),
+                    tree: source.tree
+                )
+                return visitor.matches
             }
-        ) { source in
-            let names = NamingModuleSelectorImports.names(in: source.tree)
-            let visitor = NamingModuleSelectorSpellingVisitor(
-                modules: NamingModuleSelectorImports.modules(among: names, types: source.types, index: source.index),
-                shown: NamingModuleSelectorImports.shown(names, in: source.tree.description),
-                tree: source.tree
-            )
-            return visitor.matches
-        }
+        )
     }
 #endif

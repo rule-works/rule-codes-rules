@@ -8,16 +8,17 @@
     extension Lint.Rule {
         public static let `compound suite name` = Lint.Rule(
             .`compound suite name`,
-            repair: { source in namingCompoundSuiteRepair(source) }
-        ) { source in
-            let file = source.path.portable.split(separator: "/").last?.dropLast(".swift".count).filter { $0 != "`" }
-            return Lint.Syntax.collect(DeclSyntax.self, in: source.tree).compactMap { declaration in
-                guard let name = compoundSuiteUnlawfulName(declaration) else { return nil }
-                let isMember = declaration.parent?.is(MemberBlockItemSyntax.self) == true
-                if !isMember, file?.hasSuffix(" Tests") == true, Lint.Syntax.Identifier.unescaped(name.text) == file { return nil }
-                return Lint.Rule.Site(name)
+            repair: { source in namingCompoundSuiteRepair(source) },
+            sites: { source in
+                let file = source.path.portable.split(separator: "/").last?.dropLast(".swift".count).filter { $0 != "`" }
+                return Lint.Syntax.collect(DeclSyntax.self, in: source.tree).compactMap { declaration in
+                    guard let name = compoundSuiteUnlawfulName(declaration) else { return nil }
+                    let isMember = declaration.parent?.is(MemberBlockItemSyntax.self) == true
+                    if !isMember, file?.hasSuffix(" Tests") == true, Lint.Syntax.Identifier.unescaped(name.text) == file { return nil }
+                    return Lint.Rule.Site(name)
+                }
             }
-        }
+        )
     }
 
     private func compoundSuiteHasSuiteAttribute(_ attributes: AttributeListSyntax) -> Swift::Bool {

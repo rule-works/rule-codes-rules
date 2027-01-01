@@ -60,21 +60,22 @@
             repair: { source in
                 guard let contents = frameworkSuiteCategoriesFixed(source) else { return .unchanged }
                 return .edits([.rewrite(path: source.path, contents: contents)])
-            }
-        ) { source in
-            Lint.Syntax.collect(
-                StructDeclSyntax.self,
-                in: source.tree,
-                where: { node in
-                    suiteCategoriesHasSuiteAttribute(node.attributes)
-                        && suiteCategoriesIsTopLevel(Syntax(node))
+            },
+            sites: { source in
+                Lint.Syntax.collect(
+                    StructDeclSyntax.self,
+                    in: source.tree,
+                    where: { node in
+                        suiteCategoriesHasSuiteAttribute(node.attributes)
+                            && suiteCategoriesIsTopLevel(Syntax(node))
+                    }
+                ).compactMap { node -> Lint.Rule.Site? in
+                    let missing = suiteCategoriesMissingFromBody(node.memberBlock)
+                    guard !missing.isEmpty else { return nil }
+                    return Lint.Rule.Site(node.name, here: "Missing: \(missing.joined(separator: ", ")).")
                 }
-            ).compactMap { node -> Lint.Rule.Site? in
-                let missing = suiteCategoriesMissingFromBody(node.memberBlock)
-                guard !missing.isEmpty else { return nil }
-                return Lint.Rule.Site(node.name, here: "Missing: \(missing.joined(separator: ", ")).")
             }
-        }
+        )
     }
 
     internal func suiteCategoriesHasSuiteAttribute(_ attrs: AttributeListSyntax) -> Swift::Bool {
