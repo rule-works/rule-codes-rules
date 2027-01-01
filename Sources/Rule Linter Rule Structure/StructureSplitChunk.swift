@@ -105,7 +105,8 @@
                 first = false
                 return statement.with(\.item, .decl(DeclSyntax(piece)))
             }
-            let others = members.filter { member in !typed.contains { $0.member.id == member.id } }
+            let named = Swift::Set(typed.map(\.member.id))
+            let others = members.filter { !named.contains($0.id) }
             if !others.isEmpty { chunks.append(.init(Syntax(part(others)), nesting: base, unit: false)) }
             for (member, name) in typed {
                 chunks.append(.init(Syntax(part([member])), nesting: "\(base).\(name)", unit: true))
@@ -144,8 +145,9 @@
         var edits: [Lint.Rule.Repair.Edit<Path::Path, Swift::String>] = []
         var taken: Swift::Set<Swift::String> = []
         let header = plainImports.isEmpty ? "" : plainImports.joined(separator: "\n") + "\n\n"
+        let held = Swift::Dictionary(grouping: placed, by: \.unit)
         for unit in units where unit != home {
-            let text = placed.filter { $0.unit == unit }.map(\.chunk.text).joined()
+            let text = held[unit, default: []].map(\.chunk.text).joined()
             guard !text.isEmpty else { continue }
             let name = structureBareName(unit)
             let target = directory + name + ".swift"

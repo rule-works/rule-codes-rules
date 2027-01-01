@@ -43,10 +43,18 @@
             }
             guard !built.isEmpty else { return [] }
             let contracts = Swift::Set(derived(in: tree) + (root.map { derived(root: $0) } ?? []))
+            let named = Swift::Dictionary(
+                contracts.sorted().flatMap { contract in suffixes(of: contract).map { ($0, contract) } },
+                uniquingKeysWith: { first, _ in first }
+            )
             return built.compactMap { call in
-                contracts.sorted().first { $0 == call.name || $0.hasSuffix("." + call.name) }
-                    .map { Finding(contract: $0, position: call.position) }
+                named[call.name].map { Finding(contract: $0, position: call.position) }
             }
+        }
+
+        static func suffixes(of name: Swift::String) -> [Swift::String] {
+            let components = name.split(separator: ".", omittingEmptySubsequences: false)
+            return components.indices.map { components[$0...].joined(separator: ".") }
         }
 
         private static func conformances(of protocolName: Swift::String, in tree: SourceFileSyntax) -> [Finding] {
