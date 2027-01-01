@@ -86,7 +86,7 @@
                 return texts.contains(node.declName.baseName.text) || node.base.map(rendered) == true
             }
             guard let node = expression.as(FunctionCallExprSyntax.self) else { return false }
-            if let names = TestingUntimedTestSignal.chain(node.calledExpression), let name = names.last {
+            if let names = `Testing Untimed Test Signal`.chain(node.calledExpression), let name = names.last {
                 if name.lowercased().hasPrefix("render") { return true }
                 if name == "String", let first = node.arguments.first {
                     guard first.label != nil else { return !first.expression.is(StringLiteralExprSyntax.self) }

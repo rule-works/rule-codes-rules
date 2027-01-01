@@ -6,7 +6,7 @@
 
     extension Lint.Rule {
         public static let `nonstandard lock` = Lint.Rule(.`nonstandard lock`, suppression: .next) { source in
-            let locks = ConcurrencyStoredLocks(in: source.tree)
+            let locks = `Concurrency Stored Locks`(in: source.tree)
             let sites: [Lint.Rule.Site] =
                 locks.stored.compactMap { stored in
                     switch stored.kind {

@@ -14,7 +14,7 @@
             let standard = standing.layer == .standard
             return Lint.Rule(.`platform one system`(standard: standard)) { source in
                 guard standard, platformIsLibrarySource(source.path) else { return nil }
-                return PlatformOneSystem.found(in: source.tree).map { found in
+                return `Platform One System`.found(in: source.tree).map { found in
                     Lint.Rule.Site(found.node, case: "one system only", ["name": found.name, "condition": found.condition])
                 }
             }

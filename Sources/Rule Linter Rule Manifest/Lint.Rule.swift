@@ -81,7 +81,7 @@
                         )
                     }
 
-                    let inspection = ManifestPackagePolicyInspection(source.tree, fork: fork)
+                    let inspection = `Manifest Package Policy Inspection`(source.tree, fork: fork)
                     if let reason = inspection.unmeasuredReason {
                         return Lint.Rule.Observation(
                             findings: [],

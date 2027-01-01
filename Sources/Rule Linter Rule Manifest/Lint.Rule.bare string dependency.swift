@@ -25,7 +25,7 @@
                         coverage: .unmeasured(.unsupportedSourceShape(shape))
                     )
                 }
-                let visitor = ManifestBareStringDependencyVisitor()
+                let visitor = `Manifest Bare String Dependency Visitor`()
                 visitor.collectFileScopeBindings(source.tree)
                 visitor.read(source.tree)
                 let coverage: Lint.Rule.Coverage =

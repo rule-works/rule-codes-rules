@@ -8,10 +8,10 @@
         public static let `module selector spelling` = Lint.Rule(
             .`module selector spelling`,
             repair: { source in
-                let names = NamingModuleSelectorImports.names(in: source.tree)
-                let visitor = NamingModuleSelectorSpellingVisitor(
-                    modules: NamingModuleSelectorImports.modules(among: names, types: source.types, index: source.index),
-                    shown: NamingModuleSelectorImports.shown(names, in: source.tree.description),
+                let names = `Naming Module Selector Imports`.names(in: source.tree)
+                let visitor = `Naming Module Selector Spelling Visitor`(
+                    modules: `Naming Module Selector Imports`.modules(among: names, types: source.types, index: source.index),
+                    shown: `Naming Module Selector Imports`.shown(names, in: source.tree.description),
                     tree: source.tree
                 )
                 let periods = zip(visitor.periods, visitor.periodModules).filter { visitor.shown.contains($0.1) }
@@ -27,10 +27,10 @@
                 ])
             },
             sites: { source in
-                let names = NamingModuleSelectorImports.names(in: source.tree)
-                let visitor = NamingModuleSelectorSpellingVisitor(
-                    modules: NamingModuleSelectorImports.modules(among: names, types: source.types, index: source.index),
-                    shown: NamingModuleSelectorImports.shown(names, in: source.tree.description),
+                let names = `Naming Module Selector Imports`.names(in: source.tree)
+                let visitor = `Naming Module Selector Spelling Visitor`(
+                    modules: `Naming Module Selector Imports`.modules(among: names, types: source.types, index: source.index),
+                    shown: `Naming Module Selector Imports`.shown(names, in: source.tree.description),
                     tree: source.tree
                 )
                 return visitor.matches

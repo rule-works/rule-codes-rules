@@ -24,7 +24,7 @@
         ])
         func `the body around an expression is a function's, an initializer's, an accessor's or a closure's`(source: Swift::String, hasBody: Swift::Bool) throws {
             let tree = Lint.Source.parsed(from: "class A { \(source) }").tree
-            let rows = try #require(ReferenceFinder.references(named: "rows", after: tree.position, in: tree).first)
+            let rows = try #require(`Reference Finder`.references(named: "rows", after: tree.position, in: tree).first)
             #expect((Lint.SQL.Read.body(around: Syntax(rows)) != nil) == hasBody)
         }
 

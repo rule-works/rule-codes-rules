@@ -9,7 +9,7 @@
         public static let `phantom generic error in typed throws` = Lint.Rule(
             .`phantom generic error in typed throws`
         ) { source in
-            ThrowsPhantomGenericErrorVisitor().sites(in: source.tree)
+            `Throws Phantom Generic Error Visitor`().sites(in: source.tree)
         }
     }
 
@@ -59,9 +59,9 @@
         }
     }
 
-    internal struct ThrowsPhantomGenericErrorVisitor {}
+    internal struct `Throws Phantom Generic Error Visitor` {}
 
-    extension ThrowsPhantomGenericErrorVisitor {
+    extension `Throws Phantom Generic Error Visitor` {
 
         private struct Match {
             let position: AbsolutePosition

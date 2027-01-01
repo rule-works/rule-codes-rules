@@ -5,7 +5,7 @@
 
     extension Lint.Rule {
         public static let `unchecked sendable revalidation anchor` = Lint.Rule(.`unchecked sendable revalidation anchor`) { source in
-            MemoryUncheckedSendableRevalidationAnchorVisitor.found(in: source.tree)
+            `Memory Unchecked Sendable Revalidation Anchor Visitor`.found(in: source.tree)
         }
     }
 #endif

@@ -17,7 +17,7 @@
         }
 
         override func visit(_ node: MemberAccessExprSyntax) -> ExprSyntax {
-            if let chain = TestingUntimedTestSignal.chain(ExprSyntax(node)), dissolved.contains(chain.map(Manifest.Test.plain)) {
+            if let chain = `Testing Untimed Test Signal`.chain(ExprSyntax(node)), dissolved.contains(chain.map(Manifest.Test.plain)) {
                 return renamed(leading: node.leadingTrivia, trailing: node.trailingTrivia)
             }
             guard let base = node.base else { return ExprSyntax(node) }
@@ -32,7 +32,7 @@
         }
 
         override func visit(_ node: MemberTypeSyntax) -> TypeSyntax {
-            if dissolved.contains(TestingUntimedTestVisitor.components(node.trimmedDescription)) {
+            if dissolved.contains(`Testing Untimed Test Visitor`.components(node.trimmedDescription)) {
                 return TypeSyntax(identifier(leading: node.leadingTrivia, trailing: node.trailingTrivia))
             }
             return super.visit(node)

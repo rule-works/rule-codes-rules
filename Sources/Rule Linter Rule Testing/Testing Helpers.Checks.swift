@@ -40,7 +40,7 @@
         }
 
         private mutating func visit(_ call: FunctionCallExprSyntax) {
-            guard let names = TestingUntimedTestSignal.chain(call.calledExpression) else {
+            guard let names = `Testing Untimed Test Signal`.chain(call.calledExpression) else {
                 if let member = call.calledExpression.as(MemberAccessExprSyntax.self) {
                     note(Lint.Syntax.Identifier.unescaped(member.declName.baseName.text))
                 }

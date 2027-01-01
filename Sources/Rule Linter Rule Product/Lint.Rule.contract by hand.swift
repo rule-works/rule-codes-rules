@@ -10,13 +10,13 @@
             Lint.Rule.productSites(source) { place in
                 var sites: [Lint.Rule.Site] = []
                 if place.role != "Routing" {
-                    sites += ContractByHandVisitor.routers(in: source.tree, requirements: source.index.requirements)
+                    sites += `Contract By Hand Visitor`.routers(in: source.tree, requirements: source.index.requirements)
                         .map { found in
                             Lint.Rule.Site(at: found.position, case: "routable by hand", ["contract": found.contract])
                         }
                 }
                 if place.role == "Remote" {
-                    sites += ContractByHandVisitor.closures(in: source.tree, root: Lint.Rule.Scope.File.root(of: source))
+                    sites += `Contract By Hand Visitor`.closures(in: source.tree, root: Lint.Rule.Scope.File.root(of: source))
                         .map { found in
                             Lint.Rule.Site(
                                 at: found.position,

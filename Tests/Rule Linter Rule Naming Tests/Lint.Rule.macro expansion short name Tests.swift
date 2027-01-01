@@ -262,7 +262,7 @@
 
         @Test
         func `a type is short unless it is a parameter, stands in a module or holds a member`() {
-            func names(_ source: Swift::String) -> [Swift::String] { NamingMacroExpansionShortNameTypeFinder.names(in: Parser.parse(source: source)) }
+            func names(_ source: Swift::String) -> [Swift::String] { `Naming Macro Expansion Short Name Type Finder`.names(in: Parser.parse(source: source)) }
             #expect(names("func f<T>(a: T, b: U) {}") == ["U"])
             #expect(names("let a: Swift::Int; let b: Swift.Int; let c: Int") == ["Int"])
             #expect(names("let a: Self; let b: [__macro_interpolation__]") == [])

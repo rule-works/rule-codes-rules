@@ -66,7 +66,7 @@
 
     extension Lint.Rule {
         public static let `client contract` = Lint.Rule(.`client contract`) { source in
-            ProductClientContractVisitor.findings(in: source.tree)
+            `Product Client Contract Visitor`.findings(in: source.tree)
         }
     }
 
@@ -79,7 +79,7 @@
     }
 
     internal func productCoderless(_ type: TypeSyntax) -> Swift::String? {
-        ProductCoderlessWalker.reason(in: type)
+        `Product Coderless Walker`.reason(in: type)
     }
 
     extension Lint.Rule {
@@ -145,7 +145,7 @@
             .`heavy dependency`,
             observe: { source, severity in
                 let nested = !Manifest.isRoot(source)
-                let traits = ProductHeavyTraitVisitor.found(in: source.tree)
+                let traits = `Product Heavy Trait Visitor`.found(in: source.tree)
                 return Lint.Rule.observation(manifest: source, severity: severity, identifier: "heavy dependency") { graph in
                     guard !productManifestIsLeaf(nested: nested, graph) else { return nil }
                     return productHeavyDependencyFindings(graph) + productHeavyTraitFindings(traits, graph)
@@ -336,7 +336,7 @@
     extension Lint.Rule {
         public static let `markup as text` = Lint.Rule(.`markup as text`) { source in
             Lint.Rule.productSites(source) { place in
-                return ProductMarkupVisitor.found(in: source.tree).map { found in
+                return `Product Markup Visitor`.found(in: source.tree).map { found in
                     Lint.Rule.Site(at: found.position, here: "`\(place.target)` writes \(found.text); build it with the DSL.")
                 }
             }
@@ -346,7 +346,7 @@
     extension Lint.Rule {
         public static let `notification center` = Lint.Rule(.`notification center`) { source in
             Lint.Rule.productSites(source) { place in
-                return ProductNotificationVisitor.found(in: source.tree, adapter: place.adapter).map { found in
+                return `Product Notification Visitor`.found(in: source.tree, adapter: place.adapter).map { found in
                     Lint.Rule.Site(
                         at: found.position,
                         here: "`\(place.target)` uses \(found.text); only an adapter target that wraps a system notification "
@@ -366,7 +366,7 @@
                 guard !place.test, place.role != "Words", !place.target.hasSuffix("Test Support"), swiftUI else {
                     return nil
                 }
-                return ProductWordVisitor.literals(in: source.tree).map { literal in
+                return `Product Word Visitor`.literals(in: source.tree).map { literal in
                     Lint.Rule.Site(
                         at: literal.position,
                         here: "`\(literal.callee)(\"\(literal.text)\")` in `\(place.target)` shows words of its own; take them "

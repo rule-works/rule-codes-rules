@@ -1,0 +1,83 @@
+#if Command
+    internal import Path
+    public import Lint
+    public import Lint_Place
+    internal import Lint_Rule_Scope
+    internal import Rule_Definitions
+    internal import SwiftSyntax
+    internal import Lint_Rule_Package
+
+    extension Lint.Rule {
+        public static let `path dependency` = Lint.Rule(.`path dependency`) { source in
+            guard isPackageManifest(source) else {
+                return nil
+            }
+            let parentPackageName = manifestParentPackageName(source.address)
+            let visitor = `Manifest Path Dependency Visitor`(
+                nestedTestManifest: manifestIsNestedTestManifest(source.address),
+                parentPackageName: parentPackageName,
+                filmSiblingName: manifestFilmSiblingName(tree: source.tree, parentPackageName: parentPackageName)
+            )
+            return visitor.sites(in: source.tree)
+        }
+    }
+
+    internal func manifestFilmSiblingName(tree: SourceFileSyntax, parentPackageName: Swift::String?) -> Swift::String? {
+        guard let parentPackageName else { return nil }
+        guard manifestPackageName(in: tree) == parentPackageName + "-film" else { return nil }
+        return parentPackageName + "-app"
+    }
+
+    internal func manifestIsNestedTestManifest(_ file: Path::Path) -> Swift::Bool {
+        let filePath = file.portable
+        let components = filePath.split(separator: "/", omittingEmptySubsequences: true)
+        return components.last == "Package.swift"
+            && components.dropLast().last == "Tests"
+    }
+
+    internal struct `Manifest Path Dependency Visitor` {
+        let nestedTestManifest: Swift::Bool
+        let parentPackageName: Swift::String?
+        let filmSiblingName: Swift::String?
+    }
+
+    extension `Manifest Path Dependency Visitor` {
+
+        func sites(in tree: some SyntaxProtocol) -> [Lint.Rule.Site] {
+            Lint.Syntax.collect(FunctionCallExprSyntax.self, in: tree, where: isPathDependency).map { Lint.Rule.Site($0) }
+        }
+
+        private func isPathDependency(_ node: FunctionCallExprSyntax) -> Swift::Bool {
+            guard let member = node.calledExpression.as(MemberAccessExprSyntax.self),
+                member.declName.baseName.text == "package",
+                let path = node.arguments.first(where: { $0.label?.text == "path" })
+            else { return false }
+            return !(nestedTestManifest && isParent(path.expression))
+                && !(isParent(path.expression) && namesParent(node))
+                && !namesFilmSibling(node, path: path.expression)
+        }
+
+        private func namesParent(_ node: FunctionCallExprSyntax) -> Swift::Bool {
+            guard let parentPackageName,
+                let argument = node.arguments.first(where: { $0.label?.text == "name" }),
+                let literal = argument.expression.as(StringLiteralExprSyntax.self)
+            else { return false }
+            return literal.content == parentPackageName
+        }
+
+        private func namesFilmSibling(_ node: FunctionCallExprSyntax, path: ExprSyntax) -> Swift::Bool {
+            guard let filmSiblingName,
+                let argument = node.arguments.first(where: { $0.label?.text == "name" }),
+                let name = argument.expression.as(StringLiteralExprSyntax.self),
+                let path = path.as(StringLiteralExprSyntax.self)
+            else { return false }
+            return name.content == filmSiblingName
+                && path.content == "../" + filmSiblingName
+        }
+
+        private func isParent(_ expression: ExprSyntax) -> Swift::Bool {
+            guard let literal = expression.as(StringLiteralExprSyntax.self) else { return false }
+            return literal.content == ".."
+        }
+    }
+#endif

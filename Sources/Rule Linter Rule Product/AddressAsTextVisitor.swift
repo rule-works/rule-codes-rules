@@ -32,7 +32,7 @@
                 var found: [(position: AbsolutePosition, text: Swift::String, place: Swift::String)] = []
                 if node.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName.text == "attribute",
                     node.arguments.count == 2,
-                    let name = node.arguments.first.flatMap({ ProductMarkupVisitor.text($0.expression) }),
+                    let name = node.arguments.first.flatMap({ `Product Markup Visitor`.text($0.expression) }),
                     attributes.contains(name),
                     let value = node.arguments.last,
                     let finding = judge(value.expression, place: "the `\(name)` of an element")
@@ -73,7 +73,7 @@
             guard let start, let head = start.segments.first?.as(StringSegmentSyntax.self)?.content.text,
                 head.hasPrefix("/"), !head.hasPrefix("//")
             else { return nil }
-            return (expression.positionAfterSkippingLeadingTrivia, ProductMarkupVisitor.plain(start), place)
+            return (expression.positionAfterSkippingLeadingTrivia, `Product Markup Visitor`.plain(start), place)
         }
     }
 #endif

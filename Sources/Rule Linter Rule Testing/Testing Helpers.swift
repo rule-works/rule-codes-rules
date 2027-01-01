@@ -15,7 +15,7 @@
         init(in tree: some SyntaxProtocol) {
             Lint.Syntax.walk(in: tree) { node in
                 if let function = node.as(FunctionDeclSyntax.self), let body = function.body {
-                    checks[TestingUncheckedTestVisitor.plain(function.name), default: []].append(Checks(in: body))
+                    checks[`Testing Unchecked Test Visitor`.plain(function.name), default: []].append(Checks(in: body))
                 } else if let initializer = node.as(InitializerDeclSyntax.self), let body = initializer.body,
                     let type = `Testing Outline`.names(of: node).last
                 {

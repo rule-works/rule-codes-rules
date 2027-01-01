@@ -1,0 +1,63 @@
+#if Command
+    public import Lint
+    public import Lint_Place
+    internal import Lint_Rule_Scope
+    internal import Rule_Definitions
+    internal import SwiftSyntax
+
+    extension Lint.Rule {
+        public static let `protocol sentinel under generic front door` = Lint.Rule(.`protocol sentinel under generic front door`) { source in
+            `Structure Protocol Sentinel Under Generic Front Door Visitor`().matches(in: source.tree)
+        }
+    }
+
+    internal struct `Structure Protocol Sentinel Under Generic Front Door Visitor` {}
+
+    private func psgfdHasPublicOrOpen(_ modifiers: DeclModifierListSyntax) -> Swift::Bool {
+        for modifier in modifiers {
+            switch modifier.name.tokenKind {
+            case .keyword(.public), .keyword(.open): return true
+            default: continue
+            }
+        }
+        return false
+    }
+
+    private func psgfdLeafIdentifierName(_ type: TypeSyntax) -> Swift::String? {
+        guard type.is(IdentifierTypeSyntax.self) || type.is(MemberTypeSyntax.self) else { return nil }
+        return Lint.Scope.Declaration.leaf(type)
+    }
+
+    private func psgfdProtocolSentinelPosition(_ decl: DeclSyntax) -> AbsolutePosition? {
+        guard !decl.is(ActorDeclSyntax.self),
+            let name = decl.as(TypeAliasDeclSyntax.self)?.name ?? Lint.Scope.Declaration.type(decl)?.name,
+            structureIsProtocolSentinelName(name.text)
+        else { return nil }
+        return name.positionAfterSkippingLeadingTrivia
+    }
+
+    extension `Structure Protocol Sentinel Under Generic Front Door Visitor` {
+
+        internal func matches(in tree: some SyntaxProtocol) -> [Lint.Rule.Site] {
+            let aliases = Lint.Syntax.collect(
+                TypeAliasDeclSyntax.self,
+                in: tree,
+                where: { node in
+                    node.genericParameterClause != nil && psgfdHasPublicOrOpen(node.modifiers)
+                }
+            )
+            let frontDoorCarrierNames = Swift::Set(aliases.compactMap { psgfdLeafIdentifierName($0.initializer.value) })
+            var matches: [Lint.Rule.Site] = []
+            for node in Lint.Syntax.collect(ExtensionDeclSyntax.self, in: tree) {
+                guard let carrierName = psgfdLeafIdentifierName(node.extendedType),
+                    frontDoorCarrierNames.contains(carrierName)
+                else { continue }
+                for member in node.memberBlock.members {
+                    guard let position = psgfdProtocolSentinelPosition(member.decl) else { continue }
+                    matches.append(Lint.Rule.Site(at: position))
+                }
+            }
+            return matches
+        }
+    }
+#endif

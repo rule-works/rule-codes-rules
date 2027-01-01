@@ -54,7 +54,7 @@
             var current = node.parent
             while let candidate = current {
                 if let extended = candidate.as(ExtensionDeclSyntax.self) {
-                    return TestingUntimedTestVisitor.components(extended.extendedType.trimmedDescription) + names
+                    return `Testing Untimed Test Visitor`.components(extended.extendedType.trimmedDescription) + names
                 }
                 if let type = type(candidate) { names.insert(Manifest.Test.plain(type.name.text), at: 0) }
                 current = candidate.parent

@@ -68,7 +68,7 @@
     ) -> Lint.Rule.Repair.Proposal {
         let path = source.path.portable
         guard scope == .directoriesAndFiles, let file = Naming.File(source.path) else { return .unchanged }
-        let collector = NamingPathGrammarPrimaryTypeCollector(in: source.tree)
+        let collector = `Naming Path Grammar Primary Type Collector`(in: source.tree)
         let files = Swift::Array(source.index.imports.keys)
         guard collector.paths.count == 1, let declared = collector.paths.first,
             declared != file.stem, !declared.contains(where: { $0 == "/" || $0.isWhitespace }),
@@ -156,7 +156,7 @@
         guard scope == .directoriesAndFiles, !file.isTest || !namingPathGrammarNamesSourceFile(test: file.name, among: files) else {
             return sites
         }
-        let paths = NamingPathGrammarPrimaryTypeCollector(in: tree).paths
+        let paths = `Naming Path Grammar Primary Type Collector`(in: tree).paths
         guard !paths.isEmpty else { return sites }
         for segment in namingPathGrammarCompoundSegments(basename: file.stem, paths: paths, words: words, files: files) {
             emit("file name", ["segment": segment, "basename": file.name])

@@ -5,7 +5,7 @@
 
     extension Lint.Rule {
         public static let `unmarked secret` = Lint.Rule(.`unmarked secret`, default: .note) { source in
-            MemoryUnmarkedSecretVisitor.sites(in: source.tree, index: source.index)
+            `Memory Unmarked Secret Visitor`.sites(in: source.tree, index: source.index)
         }
     }
 #endif

@@ -12,7 +12,7 @@
                 guard isPackageManifest(source) else {
                     return .unchanged
                 }
-                let visitor = ManifestTestTargetNamingVisitor(tree: source.tree)
+                let visitor = `Manifest Test Target Naming Visitor`(tree: source.tree)
                 let rewriter = ManifestTestTargetNamingRewriter(
                     subjects: visitor.targets.map(\.name),
                     tests: Swift::Set(visitor.testTargets.map(\.name))
@@ -29,7 +29,7 @@
                         applicability: .inapplicable
                     )
                 }
-                let visitor = ManifestTestTargetNamingVisitor(tree: source.tree)
+                let visitor = `Manifest Test Target Naming Visitor`(tree: source.tree)
                 let subjects = Swift::Set(visitor.targets.map(\.name))
                 var seen: Swift::Set<Swift::String> = []
                 var findings: [Diagnostic.Record] = []

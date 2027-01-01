@@ -51,7 +51,7 @@
     extension `Lint.Rule Tests`.`unconditional unchecked sendable Tests` {
         static func holes(_ source: Swift::String) -> [Swift::String] {
             let tree = Parser.parse(source: source)
-            return ConcurrencyUnconditionalUncheckedSendable(in: tree, index: .collect(from: tree)).findings.map(\.holes)
+            return `Concurrency Unconditional Unchecked Sendable`(in: tree, index: .collect(from: tree)).findings.map(\.holes)
         }
 
         @Test func `a stored parameter that need not be Sendable is a hole`() {

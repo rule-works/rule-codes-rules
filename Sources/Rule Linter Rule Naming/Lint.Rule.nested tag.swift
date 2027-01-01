@@ -7,7 +7,7 @@
 
     extension Lint.Rule {
         public static let `nested tag` = Lint.Rule(.`nested tag`) { source in
-            let typesWithConformance = NamingNestedTagConformanceCollector.typesWithConformance(in: source.tree)
+            let typesWithConformance = `Naming Nested Tag Conformance Collector`.typesWithConformance(in: source.tree)
             return Lint.Syntax.collect(
                 DeclSyntax.self,
                 in: source.tree,

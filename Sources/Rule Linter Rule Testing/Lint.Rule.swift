@@ -13,7 +13,7 @@
                 !components.contains(where: { $0.hasPrefix(".") })
             else { return [] }
             let graph = ManifestPackageSources.of(source)?.graph
-            let visitor = TestingUncheckedTestVisitor(
+            let visitor = `Testing Unchecked Test Visitor`(
                 declared: Swift::Set(graph?.traits ?? []),
                 defaults: graph?.defaultTraits ?? []
             )
@@ -30,7 +30,7 @@
             else { return [] }
             if let test = Manifest.Test(source), `Testing Outline`(of: source.tree).keepsForm(named: test.stem) { return [] }
             let isCounted = zip(components, components.dropFirst()).contains { $0 == "Tests" && $1 == "Allocations" }
-            return TestingUntimedTestVisitor(in: source.tree, limited: isCounted ? [["Allocations"]] : []).untimed()
+            return `Testing Untimed Test Visitor`(in: source.tree, limited: isCounted ? [["Allocations"]] : []).untimed()
         }
     }
 #endif

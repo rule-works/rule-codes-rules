@@ -187,7 +187,7 @@
                 proposal(hang + "@Test( .timeLimit(.minutes(1)), .hang /* a */ ) func a() {}")
                     == .edits([.rewrite(path: "Tests/Kit Tests/Kit Tests.swift", contents: hang + "@Test( .hang /* a */ ) func a() {}")])
             )
-            #expect(TestingHangImport(in: Parser.parse(source: "import Kit")).added(to: Parser.parse(source: "import Kit")) == nil)
+            #expect(`Testing Hang Import`(in: Parser.parse(source: "import Kit")).added(to: Parser.parse(source: "import Kit")) == nil)
         }
 
         @Test(arguments: [

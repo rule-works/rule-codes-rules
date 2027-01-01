@@ -75,7 +75,7 @@
 
     extension `Lint.Rule Tests`.`unchecked sendable without reason Tests` {
         static func cases(_ source: Swift::String) -> [Swift::Bool] {
-            ConcurrencyUncheckedSendable(in: Parser.parse(source: source)).conformances.map(\.immutable)
+            `Concurrency Unchecked Sendable`(in: Parser.parse(source: source)).conformances.map(\.immutable)
         }
 
         @Test func `a type is immutable when it stores nothing that changes`() {

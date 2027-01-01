@@ -7,11 +7,11 @@
 
     extension Lint.Rule {
         public static let `query in loop` = Lint.Rule(.`query in loop`) { source in
-            QueryInLoopVisitor(module: Lint.SQL.Module.of(source), in: source.tree).queries.map { Site($0) }
+            `Query In Loop Visitor`(module: Lint.SQL.Module.of(source), in: source.tree).queries.map { Site($0) }
         }
     }
 
-    internal struct QueryInLoopVisitor {
+    internal struct `Query In Loop Visitor` {
         var queries: [Syntax] = []
         private var seen: Swift::Set<AbsolutePosition> = []
         let module: Lint.SQL.Module
@@ -38,7 +38,7 @@
 
     }
 
-    extension QueryInLoopVisitor {
+    extension `Query In Loop Visitor` {
 
         static let iterating: Swift::Set<Swift::String> = ["map", "compactMap", "flatMap", "forEach"]
 

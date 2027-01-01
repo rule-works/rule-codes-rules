@@ -132,7 +132,7 @@
 
         @Test(arguments: Self.written)
         func `the product of hang is written as the manifest needs it`(manifest: Swift::String, part: Swift::String) {
-            guard case .written(let written) = TestingHangManifest(manifest, target: "Kit Tests") else {
+            guard case .written(let written) = `Testing Hang Manifest`(manifest, target: "Kit Tests") else {
                 Issue.record("the manifest was not written")
                 return
             }
@@ -214,7 +214,7 @@
 
         @Test func `a manifest that does not write the dependencies out is left with its reason`() {
             let manifest = "let p = Package(name: \"k\", targets: [.testTarget(name: \"Kit Tests\", dependencies: shared)])"
-            guard case .refused(let reason) = TestingHangManifest(manifest, target: "Kit Tests") else {
+            guard case .refused(let reason) = `Testing Hang Manifest`(manifest, target: "Kit Tests") else {
                 Issue.record("the manifest was not refused")
                 return
             }
@@ -237,7 +237,7 @@
         @Test func `the import of hang goes before the import of Testing, with its indentation`() {
             let tree = Parser.parse(source: "#if canImport(Testing)\n    import Core\n    import Testing\n#endif\n")
             #expect(
-                TestingHangImport(in: tree).added(to: tree)
+                `Testing Hang Import`(in: tree).added(to: tree)
                     == "#if canImport(Testing)\n    import Core\n    import Standard_Library_Extensions_Test_Support\n    import Testing\n#endif\n"
             )
         }

@@ -36,7 +36,7 @@
         let basename = structureBareName(Swift::String(filename.dropLast(".swift".count)))
         guard Path::Path(checking: filename).flatMap({ structureFileNameNestedPathMismatch(of: $0, tree: tree) }) == nil else { return [] }
 
-        let collector = StructureExtensionFileNamingCollector(tree)
+        let collector = `Structure Extension File Naming Collector`(tree)
         let verdict = structureExtensionFileNamingVerdict(basename: basename, collector: collector)
         guard let found = structureExtensionFileNamingCase(verdict) else { return [] }
 
@@ -59,7 +59,7 @@
 
     internal func structureExtensionFileNamingVerdict(
         basename: Swift::String,
-        collector: StructureExtensionFileNamingCollector
+        collector: `Structure Extension File Naming Collector`
     ) -> Structure.Verdict {
         let extensions = collector.extensions
         var bases: [Swift::String] = []

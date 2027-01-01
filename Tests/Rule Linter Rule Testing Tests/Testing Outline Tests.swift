@@ -38,11 +38,11 @@
 
         @Test
         func `the parts of a written type leave its arguments and spaces out, and keep a quoted name whole`() {
-            #expect(TestingUntimedTestVisitor.components("A . B") == ["A", "B"])
-            #expect(TestingUntimedTestVisitor.components("A\n.B") == ["A", "B"])
-            #expect(TestingUntimedTestVisitor.components("A<B.C<D>>.E") == ["A", "E"])
-            #expect(TestingUntimedTestVisitor.components("`A. <B>`.C") == ["A. <B>", "C"])
-            #expect(TestingUntimedTestVisitor.components("A>.B") == ["A", "B"])
+            #expect(`Testing Untimed Test Visitor`.components("A . B") == ["A", "B"])
+            #expect(`Testing Untimed Test Visitor`.components("A\n.B") == ["A", "B"])
+            #expect(`Testing Untimed Test Visitor`.components("A<B.C<D>>.E") == ["A", "E"])
+            #expect(`Testing Untimed Test Visitor`.components("`A. <B>`.C") == ["A. <B>", "C"])
+            #expect(`Testing Untimed Test Visitor`.components("A>.B") == ["A", "B"])
         }
     }
 #endif

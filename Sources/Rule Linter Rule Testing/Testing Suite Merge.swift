@@ -48,7 +48,7 @@
             guard let extended = decl.as(ExtensionDeclSyntax.self) else {
                 return Lint.Syntax.contains(AttributeSyntax.self, in: decl, where: { Self.marks($0) }) ? nil : false
             }
-            let names = TestingUntimedTestVisitor.components(extended.extendedType.trimmedDescription)
+            let names = `Testing Untimed Test Visitor`.components(extended.extendedType.trimmedDescription)
             let items = Swift::Array(extended.memberBlock.members)
             let inner = items.filter { dissolved.contains(names + [Self.name($0.decl)]) }
             guard dissolved.contains(names) || !inner.isEmpty else {

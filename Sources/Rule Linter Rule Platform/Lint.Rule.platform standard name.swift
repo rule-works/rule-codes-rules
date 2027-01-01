@@ -20,7 +20,7 @@
             }
             return Lint.Rule(.`platform standard name`(standard: standard)) { [shims] source in
                 guard standard, platformIsLibrarySource(source.path) else { return nil }
-                return PlatformStandardName.found(in: source.tree, shims: shims).map { found in
+                return `Platform Standard Name`.found(in: source.tree, shims: shims).map { found in
                     Lint.Rule.Site(found.node, case: "not of the standard", ["name": found.name])
                 }
             }

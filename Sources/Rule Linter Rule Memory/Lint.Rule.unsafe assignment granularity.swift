@@ -7,7 +7,7 @@
 
     extension Lint.Rule {
         public static let `unsafe assignment granularity` = Lint.Rule(.`unsafe assignment granularity`) { source in
-            MemoryUnsafeAssignmentGranularityVisitor.sites(in: source.tree)
+            `Memory Unsafe Assignment Granularity Visitor`.sites(in: source.tree)
         }
     }
 

@@ -14,7 +14,7 @@
             let platform = standing.platform || standing.layer != nil
             return Lint.Rule(.`platform namespace`(platform: platform), default: .error) { source in
                 guard !platform, !Lint.Rule.Scope.File.isManifest(source.address) else { return nil }
-                return PlatformNamespace.sites(in: source.tree)
+                return `Platform Namespace`.sites(in: source.tree)
             }
         }
     }

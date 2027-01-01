@@ -13,8 +13,8 @@
                 guard place.primary, place.shippedRoot, let root = Lint.Rule.Scope.File.root(of: source),
                     let product = Product.Remote(root: root, primary: place.target)
                 else { return nil }
-                let derived = Swift::Set(ContractByHandVisitor.derived(root: root).flatMap(ContractByHandVisitor.suffixes))
-                return ProductContractVisitor.contracts(in: source.tree).filter { product.answers($0.name) }.flatMap {
+                let derived = Swift::Set(`Contract By Hand Visitor`.derived(root: root).flatMap(`Contract By Hand Visitor`.suffixes))
+                return `Product Contract Visitor`.contracts(in: source.tree).filter { product.answers($0.name) }.flatMap {
                     contract -> [Lint.Rule.Site] in
                     guard !derived.contains(contract.name) else {
                         return []
@@ -53,13 +53,13 @@
     extension Product.Remote {
 
         func answers(_ contract: Swift::String) -> Swift::Bool {
-            contract.hasSuffix("Client") || remote.contains { !ProductExtensionVisitor.extensions(of: contract, in: $0).isEmpty }
+            contract.hasSuffix("Client") || remote.contains { !`Product Extension Visitor`.extensions(of: contract, in: $0).isEmpty }
         }
 
         func routes(of contract: Swift::String) -> Swift::Set<Swift::String> {
             var routed: Swift::Set<Swift::String> = []
             for file in api {
-                for node in ProductExtensionVisitor.extensions(of: contract, in: file) {
+                for node in `Product Extension Visitor`.extensions(of: contract, in: file) {
                     guard node.inheritanceClause?.inheritedTypes.contains(where: { $0.type.trimmedDescription.hasSuffix("Routable") }) == true else {
                         continue
                     }

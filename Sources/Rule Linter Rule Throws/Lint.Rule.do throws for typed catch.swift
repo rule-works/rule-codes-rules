@@ -23,7 +23,7 @@
 
     internal func throwsDoCatchIsReported(_ node: DoStmtSyntax, typed: Swift::Set<Swift::String>) -> Swift::Bool {
         if let clause = node.throwsClause {
-            guard let type = clause.type, ThrowsUntyped.isAnyError(type) else { return false }
+            guard let type = clause.type, `Throws Untyped`.isAnyError(type) else { return false }
             return throwsDoCallsTypedCallee(node, typed: typed)
         }
         guard !node.catchClauses.isEmpty else { return false }
@@ -69,7 +69,7 @@
             clause.body.statements.count == 1,
             clause.body.statements.first?.item.as(ThrowStmtSyntax.self) != nil,
             let enclosing = throwsEnclosingThrowsClause(of: Syntax(node)),
-            let type = enclosing.type, !ThrowsUntyped.isAnyError(type)
+            let type = enclosing.type, !`Throws Untyped`.isAnyError(type)
         else { return false }
         return !throwsDoCallsTypedCallee(node, typed: typed)
     }

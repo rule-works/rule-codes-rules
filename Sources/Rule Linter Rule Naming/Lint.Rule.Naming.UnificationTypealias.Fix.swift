@@ -7,11 +7,11 @@
     internal import SwiftSyntax
 
     internal func namingUnificationTypealiasRepair(_ source: borrowing Lint.Source.Parsed) -> Lint.Rule.Repair.Proposal {
-        let visitor = NamingUnificationTypealiasVisitor(index: source.index)
+        let visitor = `Naming Unification Typealias Visitor`(index: source.index)
         var aliases: [(name: Swift::String, canonical: TypeSyntax)] = []
         for statement in source.tree.statements {
             guard let alias = statement.item.as(TypeAliasDeclSyntax.self), alias.genericParameterClause == nil,
-                NamingUnificationTypealiasVisitor.isInternalFileScope(alias), visitor.reports(alias)
+                `Naming Unification Typealias Visitor`.isInternalFileScope(alias), visitor.reports(alias)
             else { continue }
             aliases.append((Lint.Syntax.Identifier.unescaped(alias.name.text), alias.initializer.value.trimmed))
         }

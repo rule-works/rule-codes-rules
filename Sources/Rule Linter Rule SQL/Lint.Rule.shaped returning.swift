@@ -7,7 +7,7 @@
 
     extension Lint.Rule {
         public static let `shaped returning` = Lint.Rule(.`shaped returning`) { source in
-            ReducedFetchVisitor(returning: true, in: source.tree).reducers.map { Site($0) }
+            `Reduced Fetch Visitor`(returning: true, in: source.tree).reducers.map { Site($0) }
         }
     }
 #endif

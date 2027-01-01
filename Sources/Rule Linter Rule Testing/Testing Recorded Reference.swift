@@ -39,7 +39,7 @@
         }
 
         private static func writes(_ call: FunctionCallExprSyntax) -> Swift::Bool {
-            guard let names = TestingUntimedTestSignal.chain(call.calledExpression) else {
+            guard let names = `Testing Untimed Test Signal`.chain(call.calledExpression) else {
                 guard let member = call.calledExpression.as(MemberAccessExprSyntax.self) else { return false }
                 let base = member.base?.as(MemberAccessExprSyntax.self)?.declName.baseName.text
                 return ["write", "createFile"].contains { $0 == member.declName.baseName.text || $0 == base }

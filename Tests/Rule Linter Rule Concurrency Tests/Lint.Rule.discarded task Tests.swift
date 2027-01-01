@@ -91,7 +91,7 @@
 
         @Test func `a task a deinit or a cancellation starts wakes who waits, one in a function there does not`() {
             func wakes(_ source: Swift::String) -> [Swift::Bool] {
-                ConcurrencyDiscardedTask.findings(in: Parser.parse(source: source)).map(\.wakesWaiters)
+                `Concurrency Discarded Task`.findings(in: Parser.parse(source: source)).map(\.wakesWaiters)
             }
             #expect(wakes("final class C { deinit { Task { await wake() } } }") == [true])
             #expect(wakes("final class C { deinit { _ = Task { await wake() } } }") == [true])

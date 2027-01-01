@@ -113,11 +113,11 @@
             let name = member.declName.baseName.text
             let literal = node.arguments.first?.expression.as(StringLiteralExprSyntax.self)
             if Self.comparisons.contains(name), let literal, node.arguments.count == 1,
-                !(name == "hasPrefix" && Self.relative.contains(ProductMarkupVisitor.plain(literal)))
+                !(name == "hasPrefix" && Self.relative.contains(`Product Markup Visitor`.plain(literal)))
             {
                 found.append((node.positionAfterSkippingLeadingTrivia, "`\(name)` with a literal"))
             } else if name == "split", node.arguments.first?.label?.text == "separator",
-                literal.map(ProductMarkupVisitor.plain) == "/"
+                literal.map(`Product Markup Visitor`.plain) == "/"
             {
                 found.append((node.positionAfterSkippingLeadingTrivia, "`split(separator: \"/\")`"))
             }

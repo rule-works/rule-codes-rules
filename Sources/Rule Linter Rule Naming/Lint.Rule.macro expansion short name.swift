@@ -14,7 +14,7 @@
                 guard let function = node.as(FunctionDeclSyntax.self),
                     let body = namingMacroExpansionShortNameBody(function)
                 else { return .visitChildren }
-                let finder = NamingMacroExpansionShortNameFinder(viewMode: .sourceAccurate)
+                let finder = `Naming Macro Expansion Short Name Finder`(viewMode: .sourceAccurate)
                 finder.walk(body)
                 for finding in finder.matches {
                     sites.append(Lint.Rule.Site(finding.literal.openingQuote, case: "short name", ["name": finding.name]))
