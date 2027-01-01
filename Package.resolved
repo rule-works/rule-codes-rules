@@ -25,7 +25,7 @@
       "location" : "https://github.com/rule-codes/algebra",
       "state" : {
         "branch" : "main",
-        "revision" : "8d67a2f269f0577a7328eb913e8b8cbc9da8ebdb"
+        "revision" : "551566b6f01951b42725111880708c0c48be78c7"
       }
     },
     {
@@ -259,7 +259,7 @@
       "location" : "https://github.com/rule-codes/clock",
       "state" : {
         "branch" : "main",
-        "revision" : "fefa9eea6da2bfaccaa8120f9fa99487835c6916"
+        "revision" : "1e9ee969212f9effafd20f1572f9b5874a5e980c"
       }
     },
     {
@@ -304,16 +304,16 @@
       "location" : "https://github.com/rule-codes/compiler",
       "state" : {
         "branch" : "main",
-        "revision" : "1d66879a3cb314808b4f319c85088a5cf0aa1532"
+        "revision" : "2e0136d8ebf675218ec8256d88ee1f0c9cab1203"
       }
     },
     {
-      "identity" : "compiler-symbol-graph",
+      "identity" : "compiler-symbol",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/rule-codes/compiler-symbol-graph",
+      "location" : "https://github.com/rule-codes/compiler-symbol",
       "state" : {
         "branch" : "main",
-        "revision" : "5283d3678f52f8e079a869d611114ce6a2e8dc20"
+        "revision" : "1fb371527c76ee4fb2a7a5a7d88707470a6279ae"
       }
     },
     {
@@ -547,7 +547,7 @@
       "location" : "https://github.com/rule-codes/file-system",
       "state" : {
         "branch" : "main",
-        "revision" : "b01c5811f7505c28f68421245c30ee9ae79b4561"
+        "revision" : "f6eb3bcc6b65fbc014d14119261793c6fc380122"
       }
     },
     {
@@ -574,7 +574,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "1b317c6dc5c29dfb482f9836fbe579cb46e84fed"
+        "revision" : "1cbc29f6a813d5d7b39f8d76304d5df9a54dfc0f"
       }
     },
     {
@@ -673,7 +673,7 @@
       "location" : "https://github.com/rule-codes/iana-media-types",
       "state" : {
         "branch" : "main",
-        "revision" : "b6e3f3bd0a155a7341a9fd9ee145a464de1717db"
+        "revision" : "84eaa7b49860a837233819933033153d089198cf"
       }
     },
     {
@@ -709,7 +709,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-1035",
       "state" : {
         "branch" : "main",
-        "revision" : "391fa59f026d823be81a63a4f5bfc2c0d7ff8474"
+        "revision" : "f95393c4ecf11f3ca8a2e20c4378653349e685dd"
       }
     },
     {
@@ -790,7 +790,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5321",
       "state" : {
         "branch" : "main",
-        "revision" : "a957e4f1a54242b15a065b13ceaa8cb84d05ba20"
+        "revision" : "c73f46d70c3fb67ac8c090a573289c3b65d0d5ef"
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "ac6d8af06158edaee36d74b45a3e35b30e2750b6"
+        "revision" : "eee518ac02116e2b09b2c4c0151039e4549e7557"
       }
     },
     {
@@ -1141,7 +1141,7 @@
       "location" : "https://github.com/rule-codes/lint",
       "state" : {
         "branch" : "main",
-        "revision" : "65f0c3b5403ec620b4190032fd9c635ccc024ecc"
+        "revision" : "5887f72b5660a638ec6a5f88c1c385885eca5724"
       }
     },
     {
@@ -1303,7 +1303,7 @@
       "location" : "https://github.com/rule-codes/microsoft-windows-32",
       "state" : {
         "branch" : "main",
-        "revision" : "f3caec6978520c4e99a687bc30a2b012fec056d7"
+        "revision" : "148d18ff56997dbbe723d6f05d6dfe42003e7d7d"
       }
     },
     {
@@ -1483,7 +1483,7 @@
       "location" : "https://github.com/rule-codes/plist",
       "state" : {
         "branch" : "main",
-        "revision" : "68e84bc7ac4d0c7f682e767c55f278557c5c6664"
+        "revision" : "3126ff1afbe36e94e51913441c0bd8c012bc0152"
       }
     },
     {
@@ -1906,7 +1906,7 @@
       "location" : "https://github.com/rule-codes/tagged",
       "state" : {
         "branch" : "main",
-        "revision" : "fef8b9bbf06c1fe39a15c47f5b19a120c277e745"
+        "revision" : "04d25613a2f43bfa61b7a84e34e3743f4eb18645"
       }
     },
     {
