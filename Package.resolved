@@ -547,7 +547,7 @@
       "location" : "https://github.com/rule-codes/file-system",
       "state" : {
         "branch" : "main",
-        "revision" : "a4d3a6e2ac191bea1162d171752fd9d68e51bf55"
+        "revision" : "4531edbd2824455bef3873989024d10d85c7c2aa"
       }
     },
     {
@@ -970,7 +970,7 @@
       "location" : "https://github.com/rule-codes/interface",
       "state" : {
         "branch" : "main",
-        "revision" : "5e5482add6dafbe0023d18ef144f2030fb54ca73"
+        "revision" : "25713f8f45b71634d742099743ac349907782a1c"
       }
     },
     {
@@ -1051,7 +1051,7 @@
       "location" : "https://github.com/rule-codes/iso-9899",
       "state" : {
         "branch" : "main",
-        "revision" : "7a2b64e0e2403cfe4ca8baf93aa067f592345726"
+        "revision" : "92d403b94d277c52e671da0b3ae11fa5d0ae8181"
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "e0d02addcdf61de9daf19ddcf8768dbca59baf55"
+        "revision" : "33dfa6cd8ce91ed69b1f1e35921c61084a634b1e"
       }
     },
     {
@@ -1240,7 +1240,7 @@
       "location" : "https://github.com/rule-codes/manifest-resolver",
       "state" : {
         "branch" : "main",
-        "revision" : "9830f82a302365856a8e6c768ecdb714417513f5"
+        "revision" : "06160e554de394b4ce267db9a6121a5248e37e40"
       }
     },
     {
@@ -1393,7 +1393,7 @@
       "location" : "https://github.com/rule-codes/ordinal",
       "state" : {
         "branch" : "main",
-        "revision" : "e08e65741654fbd25ef74a4c95683c14563a1e09"
+        "revision" : "d8bb2b6a9d84828cfe4afc226b96cee9299bb675"
       }
     },
     {
@@ -2005,7 +2005,7 @@
       "location" : "https://github.com/rule-codes/vector",
       "state" : {
         "branch" : "main",
-        "revision" : "f0c74dbde1777d4ec49f745da9441ca5b060a9e2"
+        "revision" : "f3f500704543add92db7a48c3bbe55ca99aa4c8d"
       }
     },
     {
