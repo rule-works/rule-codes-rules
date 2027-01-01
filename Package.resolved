@@ -1,5 +1,5 @@
 {
-  "originHash" : "f34229f557e40fccfe16f802f5d1bedb0630b91254d6ac83d5ef0e74d85adba4",
+  "originHash" : "436d2671ab151ac2a4865034ac1aa5c0ca227258c31f303ae8b1514f30fe7bac",
   "pins" : [
     {
       "identity" : "addition",
@@ -304,7 +304,7 @@
       "location" : "https://github.com/rule-codes/compiler",
       "state" : {
         "branch" : "main",
-        "revision" : "02252fdf1378fc0c32e9e42102c3275103fa3d16"
+        "revision" : "1d66879a3cb314808b4f319c85088a5cf0aa1532"
       }
     },
     {
