@@ -261,6 +261,15 @@
             #expect(findings(".timeLimit(.minutes(1))").map { $0.message.contains("`.hang`") } == [true])
         }
 
+        @Test func `optimized is the place of a test that an optimized build alone holds`() {
+            func findings(_ source: Swift::String) -> [Diagnostic.Record] {
+                let parsed = Lint.Source.parsed(from: source, file: "Tests/Fixture Tests/A Tests.swift")
+                return Lint.Rule.`test run trait`.observe(parsed, .note).findings
+            }
+            #expect(findings("@Suite(.optimized) struct A {}").isEmpty)
+            #expect(findings("#if !DEBUG\n@Test func a() {}\n#endif").map { $0.message.contains("`.optimized`") } == [true])
+        }
+
         @Test func `serialized is for a person to take out`() {
             let parsed = Lint.Source.parsed(
                 from: "@Suite(.serialized) struct A {}",

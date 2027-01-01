@@ -7,15 +7,18 @@
             Self(
                 Rule(
                     "test run trait",
-                    statement: "a test runs in every build and environment, with `.hang` as its only time limit and without `.serialized`.",
+                    statement: "a test runs in every build and environment, with `.optimized` for one that holds only in an optimized build, "
+                        + "`.hang` as its only time limit and without `.serialized`.",
                     reason: nil,
                     basis: .judgement(nil),
                     fix: nil,
                     cases: [
                         .init(
                             "build mode",
-                            "the build mode decides whether these tests run, so one of the two builds never sees them. A test runs in "
-                                + "every build; an allocation count belongs in `Tests/Allocations`."
+                            "the build mode decides whether these tests are compiled, so one of the two builds never sees them. A test "
+                                + "that holds only in an optimized build takes `.optimized` in place of the condition, which compiles it in "
+                                + "every build and names it where it is skipped. It is in the product `Standard Library Extensions Test "
+                                + "Support` of rule-codes/standard-library-extensions. An allocation count belongs in `Tests/Allocations`."
                         ),
                         .init(
                             "time limit",
@@ -38,8 +41,8 @@
                     ],
                     check: .detector(
                         sees: "`.timeLimit`, `.serialized` and environment-read `.enabled` or `.disabled` on a `@Test` or `@Suite`, and a `DEBUG` "
-                            + "condition around tests; under `Tests/Allocations`, whose generated suite watches each test, only `.timeLimit`; `.hang` and "
-                            + "live test targets are passed over",
+                            + "condition around tests; under `Tests/Allocations`, whose generated suite watches each test, only `.timeLimit`; `.hang`, "
+                            + "`.optimized` and live test targets are passed over",
                         repair: .cheap
                     )
                 ),
@@ -60,6 +63,11 @@
                         "the limit against a hang",
                         at: "Tests/Fixture Tests/Stack Tests.swift",
                         "import Standard_Library_Extensions_Test_Support\n@Suite(.hang) struct `Stack Tests` { @Test(.hang) func `a`() {} }"
+                    ),
+                    .passes(
+                        "only in an optimized build",
+                        at: "Tests/Fixture Tests/Stack Tests.swift",
+                        "import Standard_Library_Extensions_Test_Support\n@Test(.optimized) func `a`() {}"
                     ),
                     .breach(
                         "switched by the environment",
