@@ -128,7 +128,6 @@
         "optionset shell pattern",
         "parameter position",
         "package policy revision 1",
-        "performance suite serialized",
         "phantom generic error in typed throws",
         "phantom suppression",
         "platform layer import",

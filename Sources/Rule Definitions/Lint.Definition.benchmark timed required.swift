@@ -25,12 +25,12 @@
                     .breach(
                         "without timed",
                         at: "Sources/X/Test.swift",
-                        "@Suite(.serialized) struct Performance {\n    @Test\n    func `runs fast`() {}\n}"
+                        "@Suite struct Performance {\n    @Test\n    func `runs fast`() {}\n}"
                     ),
                     .passes(
                         "with timed",
                         at: "Sources/X/Test.swift",
-                        "@Suite(.serialized) struct Performance {\n    @Test(.timed())\n    func `runs fast`() {}\n}"
+                        "@Suite struct Performance {\n    @Test(.timed())\n    func `runs fast`() {}\n}"
                     ),
                 ]
             )

@@ -8,7 +8,6 @@
                 .`untimed test`,
                 .`test file suffix`,
                 .`test function naming`,
-                .`performance suite serialized`,
                 .`test display name string`,
                 .`suite per file`,
                 .`test file source`,

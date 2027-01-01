@@ -39,7 +39,7 @@
                         "canonical categories in domain test",
                         at: "Tests/Naming Tests/Foo Tests.swift",
                         "extension Foo { @Suite struct Test { @Suite struct Unit {}; @Suite struct `Edge Case` {}; @Suite "
-                            + "struct Integration {}; @Suite(.serialized) struct Performance {} } }"
+                            + "struct Integration {}; @Suite struct Performance {} } }"
                     ),
                     .passes(
                         "category in test extension",

@@ -164,7 +164,6 @@
                 .enable(.`protocol sentinel under generic front door`, severity: .error),
                 .enable(.`test file suffix`, severity: .error),
                 .enable(.`test function naming`),
-                .enable(.`performance suite serialized`, severity: .error),
                 .enable(.`test display name string`),
                 .enable(.`unchecked test`),
                 .enable(.`untimed test`),

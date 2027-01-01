@@ -156,17 +156,6 @@
         }
 
         @Test(arguments: [
-            ("struct Performance { @Test func a() {} }", 1), ("struct Performance { func a() {}; let b = 1 }", 0),
-            ("struct Performance {\n#if A\n@Test\n#endif\n@available(*, deprecated) func a() {} }", 0),
-            ("@Suite struct Performance {}", 1), ("@Suite(.serialized) struct Performance {}", 0), ("@Suite(.tags(.a)) struct Performance {}", 1),
-            ("@available(*, deprecated) @Suite(.serialized) struct Performance {}", 0),
-            ("@Suite struct Other {}", 0),
-        ])
-        func `a suite of measurements runs one after another`(source: Swift::String, count: Swift::Int) {
-            #expect(Lint.Rule.`performance suite serialized`.observe(Lint.Source.parsed(from: source, file: "Tests/Kit Tests/A.swift"), .warning).findings.count == count, "\(source)")
-        }
-
-        @Test(arguments: [
             ("struct Performance { @Test func a() {} }", 1), ("struct Performance { @Test(.timed()) func a() {} }", 0), ("struct Performance { @Test(.serialized) func a() {} }", 1),
             ("struct Performance { @Test(timed()) func a() {} }", 1), ("struct Performance { @available(*, deprecated) func a() {} }", 0),
             ("struct Performance { @available(*, deprecated) @Test func a() {} }", 1),
