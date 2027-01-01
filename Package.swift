@@ -59,7 +59,7 @@ let package = Package(
             plugins: [.plugin(name: "Fleet Commit", package: "fleet")]
         ),
         .testTarget(
-            name: "Rule Canon Tests",
+            name: "Integration Tests",
             dependencies: [
                 .product(name: "Fleet", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Fleet Command", package: "fleet", condition: .when(traits: ["Command"])),
