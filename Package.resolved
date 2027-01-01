@@ -1,5 +1,5 @@
 {
-  "originHash" : "200e67bc05c4a8826a5b9be85455e821027e0bcedcc470e2fefb3cddbb9c1b36",
+  "originHash" : "27468876495b21d118d82a5f2e2757353fb9a7d8f2261b4afd257f548373d1b8",
   "pins" : [
     {
       "identity" : "addition",
@@ -2032,7 +2032,7 @@
       "location" : "https://github.com/rule-codes/sweep",
       "state" : {
         "branch" : "main",
-        "revision" : "a0fade4c1cef78a0040ab17cd03b2d4069b56e81"
+        "revision" : "1723b6102ef7ef66d4e3da4103de8de1fa050494"
       }
     },
     {
