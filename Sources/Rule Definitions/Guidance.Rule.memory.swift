@@ -12,6 +12,7 @@
                 .`pointer advanced by`,
                 .`unsafe storage visibility`,
                 .`unsafe pointer in public signature`,
+                .`unmarked secret`,
             ]
         }
     }

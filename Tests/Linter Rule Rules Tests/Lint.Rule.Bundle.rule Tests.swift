@@ -167,6 +167,7 @@
         "unknown default",
         "unlabeled lifecycle closure",
         "unsafe assignment granularity",
+        "unmarked secret",
         "untimed test",
         "suite per file",
         "test file source",

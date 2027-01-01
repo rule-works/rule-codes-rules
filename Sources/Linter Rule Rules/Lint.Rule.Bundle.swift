@@ -136,6 +136,7 @@
                 .enable(.`pointer advanced by`),
                 .enable(.`unchecked sendable revalidation anchor`, severity: .error),
                 .enable(.`unsafe assignment granularity`, severity: .error),
+                .enable(.`unmarked secret`),
                 .enable(.`c type in public api`),
                 .enable(.`dead case per platform`, severity: .error),
                 .enable(.`compound platform namespace root`, severity: .error),
