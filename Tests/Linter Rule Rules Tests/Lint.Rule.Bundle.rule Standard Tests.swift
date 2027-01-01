@@ -9,6 +9,7 @@
     import Rule_Linter_Rule_Raw_Value
     import Rule_Linter_Rule_Structure
     import Rule_Linter_Rule_Testing
+    import SwiftParser
     import Testing
 
     extension Lint.Rule.Bundle.Test {
@@ -221,6 +222,21 @@
             #expect(findings("google-promises", of: google, license: .text(bsd)) == 1)
             #expect(findings("promises", of: google, license: .text(bsd)) == 0)
             #expect(findings("google-promises", of: google, license: .text("Apache License")) == 0)
+        }
+
+        @Test func `the controls of a fork's repository name hold in a fork of another upstream`() {
+            let rule = Lint.Rule.`repository name of a fork`(original: .init(owner: "swhitty", name: "FlyingFox"))
+                .located(in: .init("swhitty-FlyingFox", kind: "fork"))
+            #expect(!rule.controls.isEmpty)
+            for control in rule.controls {
+                let index = control.index(tree: Parser.parse(source: control.source)) { Parser.parse(source: $0) }
+                let file = Lint.Source.parsed(from: control.source, file: "Package.swift", index: index)
+                let observation = rule.observe(file, .warning)
+                let expected: Swift::Int =
+                    if case .findings(let count) = control.expectation { Swift::Int(clamping: count.underlying) } else { 0 }
+                #expect(observation.applicability == control.applicability, "\(control.id.underlying)")
+                #expect(observation.findings.count == expected, "\(control.id.underlying)")
+            }
         }
 
         @Test func `a namespace is named for its body, with or without publications, and its target for the body alone`() {

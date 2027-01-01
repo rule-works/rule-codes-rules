@@ -1086,9 +1086,12 @@
                     let held = source.place.repository?.name
                     let license: Swift::String? = if case .text(let text) = source.index.license { text } else { nil }
                     return Lint.Rule.observation(manifest: source, severity: severity, definition: definition) { graph in
-                        guard Manifest.isRoot(path: source.path), let position = graph.position, let name = held,
-                            let owner = carriedOwner(of: name, original: original, license: license)
-                        else { return nil }
+                        guard Manifest.isRoot(path: source.path), let position = graph.position, let name = held else { return nil }
+                        let stated = original.flatMap { original in
+                            [original.name, "\(original.owner)-\(original.name)"].contains { $0.lowercased() == name.lowercased() }
+                                ? original : nil
+                        }
+                        guard let owner = carriedOwner(of: name, original: stated, license: license) else { return [] }
                         let plain = Swift::String(name.dropFirst(owner.count + 1))
                         return [Lint.Rule.Site(at: position, case: "owner", ["name": name, "owner": owner, "plain": plain])]
                     }
