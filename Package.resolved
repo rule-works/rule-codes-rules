@@ -178,7 +178,7 @@
       "location" : "https://github.com/rule-codes/binary",
       "state" : {
         "branch" : "main",
-        "revision" : "0ce0e64be47ee0cc31be9adddef4f0fac34d7ac9"
+        "revision" : "ecdda1ac9bcf90b25454a4392f315263536e6595"
       }
     },
     {
@@ -187,7 +187,7 @@
       "location" : "https://github.com/rule-codes/bit",
       "state" : {
         "branch" : "main",
-        "revision" : "4777738eecb5dfa3bc5acb3280bf7d655f45807c"
+        "revision" : "9fdc2419be10f0a6c5fbbf6e277eded08de1ec87"
       }
     },
     {
@@ -205,7 +205,7 @@
       "location" : "https://github.com/rule-codes/buffer",
       "state" : {
         "branch" : "main",
-        "revision" : "d9e4183715f5fdb86b9a8751ffcc2ddd4ee7c3c3"
+        "revision" : "6b8e565b4488832d4ff858e7bf671f6253087e2a"
       }
     },
     {
@@ -232,7 +232,7 @@
       "location" : "https://github.com/rule-codes/cardinal",
       "state" : {
         "branch" : "main",
-        "revision" : "424d9f4fd2f567de61ae5d15fd46b1cdea8dd01e"
+        "revision" : "dd33ae556e373180bd7912d317500dbb91f7285e"
       }
     },
     {
@@ -241,7 +241,7 @@
       "location" : "https://github.com/rule-codes/carrier",
       "state" : {
         "branch" : "main",
-        "revision" : "5004ad1f1dd8a3c5f7ef4843c44696b9785bfe5b"
+        "revision" : "15d845332954c66c0f44ca141a8d9c2bc7c6cbce"
       }
     },
     {
@@ -268,7 +268,7 @@
       "location" : "https://github.com/rule-codes/coder",
       "state" : {
         "branch" : "main",
-        "revision" : "9eea2be41dcdba6e02012bcbd1343abb38c34886"
+        "revision" : "ce6feecb55f8d7860af2e0ea0f5318462c59f283"
       }
     },
     {
@@ -340,7 +340,7 @@
       "location" : "https://github.com/rule-codes/coproduct",
       "state" : {
         "branch" : "main",
-        "revision" : "19e85199dafada1e1f278e515e196f30c0e75b74"
+        "revision" : "c2223153e9b8fabac812fc0f872817e8fcd5d97f"
       }
     },
     {
@@ -358,7 +358,7 @@
       "location" : "https://github.com/rule-codes/cursor",
       "state" : {
         "branch" : "main",
-        "revision" : "9999833e19984dc0ce7dfbcdd9c1432275955080"
+        "revision" : "03040720db69e2162319f73f58fc7d0e67462887"
       }
     },
     {
@@ -385,7 +385,7 @@
       "location" : "https://github.com/rule-codes/deque",
       "state" : {
         "branch" : "main",
-        "revision" : "fac622f45b289240367d11dfcf4cfaaf49c634ac"
+        "revision" : "9dded3abf3d9a3bec29d13962a939acce069b8b6"
       }
     },
     {
@@ -439,7 +439,7 @@
       "location" : "https://github.com/rule-codes/division",
       "state" : {
         "branch" : "main",
-        "revision" : "dcec87d40bc8457bf485ada7a5a7eda0cdcda7fe"
+        "revision" : "d194124d19e449209e51c9f455613ee574518487"
       }
     },
     {
@@ -943,7 +943,7 @@
       "location" : "https://github.com/rule-codes/integer",
       "state" : {
         "branch" : "main",
-        "revision" : "b5e188aaa15faa73c6862ca5255f64e5c8f66fd3"
+        "revision" : "18e94e09692735bda7ce99dd20755fb589e98b6f"
       }
     },
     {
@@ -1087,7 +1087,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "c68c684e358b20e068ffd2f2d2e53326e8f7c9b7"
+        "revision" : "ceff3b423deb9a28f9eb5c81a3f8ebd0cf0981f1"
       }
     },
     {
@@ -1096,7 +1096,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "5d92282620a57da5932228430b77ed272d9ea84e"
+        "revision" : "23169565261d0cbd59f23d807b7e0d0a8c9e4bd2"
       }
     },
     {
@@ -1150,7 +1150,7 @@
       "location" : "https://github.com/rule-codes/linux-kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "179bdde0e0f72f363b2f3ea65763e87179d658fe"
+        "revision" : "ae613932e358a006abfeeb6a1c87c35d6fb4eb9d"
       }
     },
     {
@@ -1303,7 +1303,7 @@
       "location" : "https://github.com/rule-codes/microsoft-windows-32",
       "state" : {
         "branch" : "main",
-        "revision" : "0145484887d3377be349124d2d53d3a097866241"
+        "revision" : "f3caec6978520c4e99a687bc30a2b012fec056d7"
       }
     },
     {
@@ -1879,7 +1879,7 @@
       "location" : "https://github.com/rule-codes/sweep",
       "state" : {
         "branch" : "main",
-        "revision" : "f1bfd1e4b8a97f2805ccd9c0847511ab0a13d80e"
+        "revision" : "f77eb56cb91329ce4e3c286936c2e99e845fced0"
       }
     },
     {
@@ -2086,7 +2086,7 @@
       "location" : "https://github.com/rule-codes/windows",
       "state" : {
         "branch" : "main",
-        "revision" : "4e931fd5355d8f82c50e975e51f8ee11d29fd963"
+        "revision" : "7075aea49e07f8655bfc37e0528a0ec74b90bfe2"
       }
     },
     {
