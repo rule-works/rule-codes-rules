@@ -64,6 +64,35 @@
             #expect(Lint.Rule.`test run trait`.observe(parsed, .note).findings.map { $0.message.contains(reason) } == [true])
         }
 
+        private static let issue = #".bug("https://github.com/owner/name/issues/1")"#
+
+        @Test(arguments: [
+            "@Test(.timeLimit(.minutes(30)), \(Self.issue)) func a() {}",
+            "@Suite(.serialized, \(Self.issue)) struct A {}",
+            "@Suite(.hang) struct A { @Test(.timeLimit(.minutes(30)), \(Self.issue)) func a() {} }",
+        ])
+        func `a trait that cannot go and names its issue is no finding and stays`(source: Swift::String) {
+            let path: Path::Path = "Tests/Fixture Tests/Stack Tests.swift"
+            let imports = "import Standard_Library_Extensions_Test_Support\nimport Testing\n"
+            let parsed = Lint.Source.parsed(from: imports + source, file: "Tests/Fixture Tests/Stack Tests.swift", path: path)
+            #expect(Lint.Rule.`test run trait`.observe(parsed, .note).findings.isEmpty)
+            #expect(Lint.Rule.`test run trait`.repair(parsed) == .unchanged)
+        }
+
+        @Test(arguments: [
+            "@Test(.timeLimit(.minutes(30))) func a() {}",
+            "@Suite(.serialized) struct A {}",
+            "@Test(.timeLimit(.minutes(30)), .bug(id: 1)) func a() {}",
+            "@Suite(.serialized, .bug(\"https://github.com/owner/name\")) struct A {}",
+            "@Suite(\(Self.issue)) struct A { @Test(.timeLimit(.minutes(30))) func a() {} }",
+            "@Test(.timeLimit(.minutes(limit)), \(Self.issue)) func a() {}",
+            "@Test(.timeLimit(.minutes(1)), \(Self.issue)) func a() {}",
+        ])
+        func `a trait without an issue of its own, or one that can go, is found`(source: Swift::String) {
+            let parsed = Lint.Source.parsed(from: source, file: "Tests/Fixture Tests/A Tests.swift")
+            #expect(Lint.Rule.`test run trait`.observe(parsed, .note).findings.count == 1)
+        }
+
         @Test func `the repair adds the product of hang to the test target that lacks it`() throws {
             let folder = try Lint.Source.Fixture.temporary(prefix: "test-run-trait-")
             defer { Lint.Source.Fixture.remove(folder) }

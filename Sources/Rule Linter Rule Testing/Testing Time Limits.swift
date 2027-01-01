@@ -40,7 +40,7 @@
             var left: [LabeledExprSyntax] = []
             var changed = false
             for argument in arguments {
-                guard Self.names(argument, "timeLimit") else {
+                guard Self.names(argument, "timeLimit"), !Self.cannotGo(argument, of: node) else {
                     left.append(argument)
                     continue
                 }
@@ -99,14 +99,26 @@
             }
         }
 
-        private static func reason(toKeep expression: ExprSyntax) -> Swift::String? {
+        static func cannotGo(_ argument: LabeledExprSyntax, of attribute: AttributeSyntax) -> Swift::Bool {
+            let stays = names(argument, "serialized") || (names(argument, "timeLimit") && (length(argument.expression) ?? 0) > minutes)
+            return stays
+                && `Testing Unchecked Test Visitor`.traits(of: attribute).contains { name, arguments in
+                    name == "bug" && arguments.map { `Testing Unchecked Test Visitor`.linksIssue($0.trimmedDescription) } == true
+                }
+        }
+
+        private static func length(_ expression: ExprSyntax) -> Swift::Int? {
             guard let limit = `Testing Run Trait`.trait(expression)?.call?.arguments.first?.expression,
                 let duration = limit.as(FunctionCallExprSyntax.self),
                 duration.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName.text == "minutes",
-                let written = duration.arguments.first?.expression.as(IntegerLiteralExprSyntax.self),
-                let value = Swift::Int(written.literal.text.filter { $0 != "_" })
-            else { return "its length is not written there as a number of minutes" }
-            return value > minutes ? "it is longer than the \(minutes) minutes of `.hang`" : nil
+                let written = duration.arguments.first?.expression.as(IntegerLiteralExprSyntax.self)
+            else { return nil }
+            return Swift::Int(written.literal.text.filter { $0 != "_" })
+        }
+
+        private static func reason(toKeep expression: ExprSyntax) -> Swift::String? {
+            guard let length = length(expression) else { return "its length is not written there as a number of minutes" }
+            return length > minutes ? "it is longer than the \(minutes) minutes of `.hang`" : nil
         }
 
         private static func names(_ argument: LabeledExprSyntax, _ trait: Swift::String) -> Swift::Bool {

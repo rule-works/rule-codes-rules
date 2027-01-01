@@ -8,7 +8,8 @@
                 Rule(
                     "test run trait",
                     statement: "a test runs in every build and environment, with `.optimized` for one that holds only in an optimized build, "
-                        + "`.hang` as its only time limit and without `.serialized`.",
+                        + "`.hang` as its only time limit and without `.serialized`; a longer limit or `.serialized` that cannot go stands beside "
+                        + "a `.bug` that links its issue.",
                     reason: nil,
                     basis: .judgement(nil),
                     fix: nil,
@@ -30,9 +31,16 @@
                             "time limit kept",
                             "`.timeLimit` gives this test a limit of its own, which `rule codes lint --fix` leaves: ‹reason›. Write "
                                 + "`.hang` in its place, from the product `Standard Library Extensions Test Support` of "
-                                + "rule-codes/standard-library-extensions, or make the test short enough for it."
+                                + "rule-codes/standard-library-extensions, or make the test short enough for it. A test that "
+                                + "takes longer than `.hang` allows keeps its limit with "
+                                + "`.bug(\"https://github.com/owner/name/issues/1\")` on the same `@Test` or `@Suite`."
                         ),
-                        .init("serialized", "`.serialized` hides state that tests share. Give each test its own value, and remove it."),
+                        .init(
+                            "serialized",
+                            "`.serialized` hides state that tests share. Give each test its own value, and remove it. Where it cannot "
+                                + "go, say why in an issue and link it with `.bug(\"https://github.com/owner/name/issues/1\")` on the "
+                                + "same `@Test` or `@Suite`."
+                        ),
                         .init(
                             "environment",
                             "the environment decides whether this test runs, so a run that skips it still passes. A test on a real system "
@@ -42,7 +50,8 @@
                     check: .detector(
                         sees: "`.timeLimit`, `.serialized` and environment-read `.enabled` or `.disabled` on a `@Test` or `@Suite`, and a `DEBUG` "
                             + "condition around tests; under `Tests/Allocations`, whose generated suite watches each test, only `.timeLimit`; `.hang`, "
-                            + "`.optimized` and live test targets are passed over",
+                            + "`.optimized` and live test targets are passed over, as are `.serialized` and a limit longer than `.hang` beside a "
+                            + "`.bug` that links an issue",
                         repair: .cheap
                     )
                 ),
@@ -58,6 +67,12 @@
                         "a limit longer than the one against a hang",
                         at: "Tests/Fixture Tests/Stack Tests.swift",
                         "@Test(.timeLimit(.minutes(30))) func `a`() {}"
+                    ),
+                    .passes(
+                        "a longer limit and serialized that cannot go",
+                        at: "Tests/Fixture Tests/Stack Tests.swift",
+                        "@Suite(.serialized, .bug(\"https://github.com/owner/name/issues/1\")) struct `Stack Tests` {\n"
+                            + "    @Test(.timeLimit(.minutes(30)), .bug(\"https://github.com/owner/name/issues/1\")) func `a`() {}\n}"
                     ),
                     .passes(
                         "the limit against a hang",

@@ -37,7 +37,9 @@
         ) -> [Lint.Rule.Site] {
             guard case .argumentList(let arguments) = attribute.arguments else { return [] }
             return arguments.compactMap { argument in
-                guard argument.label == nil, let trait = trait(argument.expression) else { return nil }
+                guard argument.label == nil, let trait = trait(argument.expression),
+                    !`Testing Time Limits`.cannotGo(argument, of: attribute)
+                else { return nil }
                 switch trait.name {
                 case "timeLimit":
                     return Lint.Rule.Site(argument, case: "time limit")
