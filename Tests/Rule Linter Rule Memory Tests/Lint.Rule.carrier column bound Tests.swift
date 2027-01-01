@@ -8,6 +8,8 @@
 
     @testable import Rule_Linter_Rule_Memory
 
+    enum `Lint.Rule Tests` {}
+
     extension `Lint.Rule Tests` {
         @Suite
         struct `carrier column bound Tests` {

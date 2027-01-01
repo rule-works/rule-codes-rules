@@ -98,6 +98,7 @@ let package = Package(
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Tagged", package: "tagged", condition: .when(traits: ["Command"])),
+                .product(name: "Lint Rule Definitions", package: "lint", condition: .when(traits: ["Command"])),
             ]
         ),
         .target(
@@ -167,16 +168,6 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Rule Linter Rule Closure",
-            dependencies: [
-                .target(name: "Rule Definitions"),
-                .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Rule Scope", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
-            ]
-        ),
-        .target(
             name: "Rule Linter Rule Idiom",
             dependencies: [
                 .target(name: "Rule Definitions"),
@@ -218,17 +209,6 @@ let package = Package(
         .target(
             name: "Rule Linter Rule Memory",
             dependencies: [
-                .target(name: "Rule Definitions"),
-                .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Rule Scope", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
-            ]
-        ),
-        .target(
-            name: "Rule Linter Rule Concurrency",
-            dependencies: [
-                .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Definitions"),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
@@ -308,16 +288,6 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Rule Linter Rule Try",
-            dependencies: [
-                .target(name: "Rule Definitions"),
-                .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Rule Scope", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
-            ]
-        ),
-        .target(
             name: "Rule Linter Rule Unchecked",
             dependencies: [
                 .target(name: "Rule Definitions"),
@@ -360,11 +330,13 @@ let package = Package(
                 .target(name: "Rule Linter Rule Foundation"),
                 .target(name: "Rule Linter Rule Framework"),
                 .target(name: "Rule Linter Rule Byte"),
-                .target(name: "Rule Linter Rule Closure"),
+                .product(name: "Lint Rule Closure", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Linter Rule Idiom"),
+                .product(name: "Lint Rule Idiom", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Linter Rule Manifest"),
                 .target(name: "Rule Linter Rule Memory"),
-                .target(name: "Rule Linter Rule Concurrency"),
+                .product(name: "Lint Rule Memory", package: "lint", condition: .when(traits: ["Command"])),
+                .product(name: "Lint Rule Concurrency", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Linter Rule Allocation"),
                 .target(name: "Rule Linter Rule Platform"),
                 .target(name: "Rule Linter Rule Product"),
@@ -372,7 +344,8 @@ let package = Package(
                 .target(name: "Rule Linter Rule Structure"),
                 .target(name: "Rule Linter Rule Testing"),
                 .target(name: "Rule Linter Rule Throws"),
-                .target(name: "Rule Linter Rule Try"),
+                .product(name: "Lint Rule Throws", package: "lint", condition: .when(traits: ["Command"])),
+                .product(name: "Lint Rule Try", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Linter Rule Unchecked"),
                 .target(name: "Rule Linter Rule Raw Value"),
                 .target(name: "Rule Linter Rule Cardinal"),
@@ -443,17 +416,6 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "Rule Linter Rule Closure Tests",
-            dependencies: [
-                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
-                .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
-                .target(name: "Rule Linter Rule Closure"),
-                .product(name: "Lint Rule Test Support", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
-            ]
-        ),
-        .testTarget(
             name: "Rule Linter Rule Idiom Tests",
             dependencies: [
                 .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
@@ -495,19 +457,6 @@ let package = Package(
                 .target(name: "Rule Linter Rule Memory"),
                 .product(name: "Lint Rule Test Support", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
-            ]
-        ),
-        .testTarget(
-            name: "Rule Linter Rule Concurrency Tests",
-            dependencies: [
-                .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
-                .target(name: "Rule Linter Rule Concurrency"),
-                .product(name: "Lint Engine", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Rule Test Support", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
-                .product(name: "Text", package: "text", condition: .when(traits: ["Command"])),
             ]
         ),
         .testTarget(
@@ -572,20 +521,6 @@ let package = Package(
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Engine", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Linter Rule Throws"),
-                .product(name: "Lint Rule Test Support", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
-            ]
-        ),
-        .testTarget(
-            name: "Rule Linter Rule Try Tests",
-            dependencies: [
-                .product(name: "Text", package: "text", condition: .when(traits: ["Command"])),
-                .product(name: "SwiftSyntax", package: "swift-syntax", condition: .when(traits: ["Command"])),
-                .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
-                .target(name: "Rule Linter Rule Try"),
-                .product(name: "Lint Engine", package: "lint", condition: .when(traits: ["Command"])),
-                .product(name: "Byte", package: "byte", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Rule Test Support", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
             ]
@@ -831,11 +766,12 @@ let package = Package(
             dependencies: [
                 .product(name: "Lint Rule Structure", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Definitions"),
-                .target(name: "Rule Linter Rule Closure"),
+                .product(name: "Lint Rule Closure", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Linter Rule Framework"),
                 .target(name: "Rule Linter Rule Structure"),
                 .target(name: "Rule Linter Rule Testing"),
                 .target(name: "Rule Linter Rule Throws"),
+                .product(name: "Lint Rule Throws", package: "lint", condition: .when(traits: ["Command"])),
                 .target(name: "Linter Product Rules"),
                 .target(name: "Linter Rule Rules"),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),

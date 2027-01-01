@@ -8,6 +8,8 @@
 
     @testable import Rule_Linter_Rule_Throws
 
+    enum `Lint.Rule Tests` {}
+
     extension `Lint.Rule Tests` {
         @Suite
         struct `lifecycle typealias review Tests` {

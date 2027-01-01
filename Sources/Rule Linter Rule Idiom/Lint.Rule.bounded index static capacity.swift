@@ -34,7 +34,7 @@
             return idiomHasValueGenericParameter(Lint.Scope.Declaration.nominal(node)?.genericParameterClause)
         }
         return Lint.Syntax.collect(SubscriptDeclSyntax.self, in: tree)
-            .filter { Idiom.ancestors(of: $0).contains(where: valueGeneric) }
+            .filter { Lint.Syntax.ancestors(of: $0).contains(where: valueGeneric) }
             .flatMap(\.parameterClause.parameters)
             .filter { idiomIsRawIntType($0.type) }
             .map { Lint.Rule.Site($0.firstName) }

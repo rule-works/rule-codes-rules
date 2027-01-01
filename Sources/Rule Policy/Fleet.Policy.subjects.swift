@@ -4,6 +4,7 @@
     internal import Guidance
     internal import Lint
     internal import Lint_Place
+    internal import Lint_Rule_Definitions
     internal import Rule_Definitions
     internal import Tagged
 

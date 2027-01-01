@@ -14,7 +14,7 @@
             Lint.Syntax.walk(in: root) { node in
                 if found { return .skipChildren }
                 if let sequence = node.as(SequenceExprSyntax.self),
-                    memoryAssignments(in: sequence).contains(where: { isSelfMember($0.target) && isSharedCall($0.value) })
+                    Lint.Syntax.assignments(in: sequence).contains(where: { isSelfMember($0.target) && isSharedCall($0.value) })
                 {
                     found = true
                     return .skipChildren

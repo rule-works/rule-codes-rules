@@ -2,12 +2,13 @@
     import Lint
     import Lint_Place
     import Lint_Rule
+    import Lint_Rule_Closure
     import Lint_Rule_Structure
     import Lint_Rule_Test_Support
+    import Lint_Rule_Throws
     import Linter_Product_Rules
     import Linter_Rule_Rules
     import Rule_Definitions
-    import Rule_Linter_Rule_Closure
     import Rule_Linter_Rule_Framework
     import Rule_Linter_Rule_Structure
     import Rule_Linter_Rule_Testing

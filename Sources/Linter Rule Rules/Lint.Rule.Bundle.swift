@@ -2,12 +2,16 @@
     public import Lint
     public import Lint_Place
     internal import Lint_Rule
+    internal import Lint_Rule_Closure
+    internal import Lint_Rule_Concurrency
+    internal import Lint_Rule_Idiom
+    internal import Lint_Rule_Memory
+    internal import Lint_Rule_Throws
+    internal import Lint_Rule_Try
     internal import Rule_Linter_Rule_Allocation
     internal import Rule_Linter_Rule_Architecture
     internal import Rule_Linter_Rule_Byte
     internal import Rule_Linter_Rule_Cardinal
-    internal import Rule_Linter_Rule_Closure
-    internal import Rule_Linter_Rule_Concurrency
     internal import Rule_Linter_Rule_Foundation
     internal import Rule_Linter_Rule_Framework
     internal import Rule_Linter_Rule_Idiom
@@ -21,7 +25,6 @@
     internal import Rule_Linter_Rule_Structure
     internal import Rule_Linter_Rule_Testing
     internal import Rule_Linter_Rule_Throws
-    internal import Rule_Linter_Rule_Try
     internal import Rule_Linter_Rule_Unchecked
 
     extension Lint.Rule.Bundle {
