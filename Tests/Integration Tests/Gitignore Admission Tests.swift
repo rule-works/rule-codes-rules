@@ -3,6 +3,7 @@
     import Git
     import Fleet
     import Fleet_Repository_Policy
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite
@@ -21,7 +22,7 @@
             ".github/workflows/ci.yml", ".github/dependabot.yml",
         ]
 
-        @Test(.timeLimit(.minutes(1)), arguments: ["package", "generator", "interface"])
+        @Test(.hang, arguments: ["package", "generator", "interface"])
         func `a canon tracks what FILE-KIND-001 admits and no other kind`(_ kind: String) throws {
             let rendered = try Gitignore.text(kind)
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -42,7 +43,7 @@
             "Tests/A Tests/__Fixtures__/a.png", "utils/gyb.py", ".editorconfig",
         ]
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the fork canon tracks what a fork holds and no build output`() throws {
             let rendered = try Gitignore.text("fork")
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -58,7 +59,7 @@
             }
         }
 
-        @Test(.timeLimit(.minutes(1)), arguments: ["fork", "interface", "package", "generator"])
+        @Test(.hang, arguments: ["fork", "interface", "package", "generator"])
         func `the canon of a fork, an interface and a package tracks a root NOTICE_md`(_ kind: String) throws {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -68,7 +69,7 @@
             #expect(try Self.git(["check-ignore", "-q", "--no-index", "NOTICE.md"], in: directory) == 1)
         }
 
-        @Test(.timeLimit(.minutes(1)), arguments: ["interface", "package", "generator"])
+        @Test(.hang, arguments: ["interface", "package", "generator"])
         func `a canon tracks a vendor's NOTICE_md beside its generated files and no other one below the root`(_ kind: String) throws {
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
             try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
@@ -90,7 +91,7 @@
             "Fonts/A/A-Regular.ttf", "Fonts/A/LICENSE.txt",
         ]
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `the product canon tracks the data its Swift reads and no other file`() throws {
             let rendered = try Gitignore.text("product")
             let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
@@ -164,7 +165,7 @@
             ),
         ]
 
-        @Test(.timeLimit(.minutes(1)), arguments: account)
+        @Test(.hang, arguments: account)
         func `a canon for a repository that is no package tracks its files and no other`(
             _ kind: String,
             tracked: [Swift.String],

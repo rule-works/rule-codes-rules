@@ -46,6 +46,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/algebra", branch: "main", traits: [.defaults, "Syntax"]),
         .package(url: "https://github.com/rule-codes/guidance", branch: "main"),
         .package(url: "https://github.com/rule-codes/rule", branch: "main"),
+        .package(url: "https://github.com/rule-codes/standard-library-extensions", branch: "main"),
     ],
     targets: [
         .executableTarget(
@@ -66,6 +67,7 @@ let package = Package(
                 .product(name: "Fleet Policy", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Fleet Repository Policy", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Git", package: "git", condition: .when(traits: ["Command"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Command"])),
             ]
         ),
         .testTarget(
@@ -83,6 +85,7 @@ let package = Package(
                 .target(name: "Rule Policy"),
                 .product(name: "Guidance", package: "guidance", condition: .when(traits: ["Command"])),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Command"])),
             ]
         ),
         .target(
@@ -497,6 +500,7 @@ let package = Package(
                 .product(name: "Lint Rule Testing", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Rule Test Support", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
+                .product(name: "Standard Library Extensions Test Support", package: "standard-library-extensions", condition: .when(traits: ["Command"])),
             ]
         ),
         .testTarget(

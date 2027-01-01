@@ -365,7 +365,7 @@
             #expect(Lint.Rule.Bundle.Test.effectiveSeverity(of: id) == .error)
         }
 
-        @Test(arguments: ["raw value access", "string utf8 scanning", "unchecked call site"])
+        @Test(arguments: ["raw value access", "real clock", "string utf8 scanning", "test run trait", "unchecked call site"])
         func `rules whose findings the code meets are errors`(id: Swift::String) {
             #expect(Lint.Rule.Bundle.Test.effectiveSeverity(of: id) == .error)
         }

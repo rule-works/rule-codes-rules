@@ -3,6 +3,7 @@
     import Fleet_Command
     import Fleet_Policy
     import Foundation
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @Suite
@@ -22,7 +23,7 @@
         }
 
         #if !os(Windows)
-            @Test(.timeLimit(.minutes(1)), arguments: Gitignore.kinds)
+            @Test(.hang, arguments: Gitignore.kinds)
             func `the command renders each canon text whole`(_ kind: String) async throws {
                 let ended = await #expect(processExitsWith: .success, observing: [\.standardOutputContent]) { [file = Gitignore.file(kind) as String] in
                     await Fleet.Application.run(under: .empty, arguments: ["rule", "codes", "ci", "--", "render-gitignore", "--canon", file])

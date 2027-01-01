@@ -5,6 +5,7 @@
     import Lint_Rule_Test_Support
     import SwiftParser
     import SwiftSyntax
+    import Standard_Library_Extensions_Test_Support
     import Testing
 
     @testable import Rule_Linter_Rule_Structure
@@ -225,7 +226,7 @@
             #expect(proposal == .edits([.move(from: "Sources/X/FooHelpers.swift", to: "Sources/X/Foo.swift")]))
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a file of member extensions goes into the file of its base, with the imports that file lacks`() throws {
             let home = "import A\n\npublic struct Foo {}\n"
             let source = "import A\nimport B\n\nextension Foo {\n    func helper() {}\n}\n"
@@ -254,7 +255,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `extensions under a compiler condition go into the file of the base with their condition`() throws {
             let home = "public struct Foo {}\n"
             let source = "#if !hasFeature(Embedded)\n    extension Foo {\n        func helper() {}\n    }\n#endif\n"
@@ -279,7 +280,7 @@
             )
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a merge is not proposed when both files declare one private name`() throws {
             let home = "public struct Foo {}\n\nprivate func helper() {}\n"
             let source = "extension Foo {\n    fileprivate func helper() {}\n}\n"
@@ -298,7 +299,7 @@
             #expect(proposal == .unchanged)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a merge is not proposed when a condition holds anything but extensions`() throws {
             let home = "public struct Foo {}\n"
             let source = "#if os(Linux)\n    extension Foo {}\n    func free() {}\n#endif\n\nextension Foo {\n    func helper() {}\n}\n"
@@ -329,7 +330,7 @@
             #expect(proposal == .unchanged)
         }
 
-        @Test(.timeLimit(.minutes(1)))
+        @Test(.hang)
         func `a merge is not proposed when the two files import one module in two ways`() throws {
             let home = "public import A\n\npublic struct Foo {}\n"
             let source = "internal import A\n\nextension Foo {\n    func helper() {}\n}\n"
