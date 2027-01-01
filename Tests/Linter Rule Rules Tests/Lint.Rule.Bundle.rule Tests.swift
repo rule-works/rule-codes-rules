@@ -104,6 +104,7 @@
         "scan in loop",
         "standard sequence forEach",
         "dead case per platform",
+        "key path as function",
         "diagnostic message format",
         "do throws for typed catch",
         "do throws for typed catch with throw",

@@ -142,6 +142,7 @@
                 .enable(.`unmarked secret`),
                 .enable(.`c type in public api`),
                 .enable(.`dead case per platform`, severity: .error),
+                .enable(.`key path as function`),
                 .enable(.`compound platform namespace root`, severity: .error),
                 .enable(.`optimize suppression attribute`),
                 .enable(.`optionset shell pattern`),

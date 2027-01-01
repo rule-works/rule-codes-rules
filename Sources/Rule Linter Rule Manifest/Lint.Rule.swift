@@ -672,7 +672,7 @@
         name == "Test Support" || name.hasSuffix(" Test Support")
     }
 
-    internal func manifestIsEmbeddedTests(_ target: Package.Manifest.Declaration.Target) -> Swift::Bool {
+    package func manifestIsEmbeddedTests(_ target: Package.Manifest.Declaration.Target) -> Swift::Bool {
         target.kind == .executable && (target.name == "Embedded Tests" || target.name.hasSuffix(" Embedded Tests"))
     }
 
@@ -814,7 +814,7 @@
         }
     }
 
-    internal func manifestPackageRoot(_ source: borrowing Lint.Source.Parsed) -> Swift::String? {
+    package func manifestPackageRoot(_ source: borrowing Lint.Source.Parsed) -> Swift::String? {
         if let root = Lint.Rule.Scope.File.root(of: source) { return root }
         let file = manifestPortable(source.file)
         let relative = ManifestPackageSources.relative(source)

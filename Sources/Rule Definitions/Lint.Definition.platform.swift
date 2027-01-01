@@ -18,6 +18,7 @@
                 .`platform one system`,
                 .`platform standard name`,
                 .`libc import in composition`,
+                .`key path as function`,
             ]
         }
     }
