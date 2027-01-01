@@ -7,12 +7,10 @@
             Self(
                 Rule(
                     "byte conforms to arithmetic protocol",
-                    statement: "`Byte` MUST NOT conform to a stdlib arithmetic protocol.",
-                    reason: "Per the byte-arithmetic conformance note v1.0.0, `Byte` carries byte-domain identity, NOT "
-                        + "arithmetic. Migration paths: (a) if the rawValue participates in arithmetic (`- 1`, `* 4`, modular "
-                        + "roll-over), keep `rawValue: UInt8` and bridge via `.underlying`; (b) if the rawValue is a bit-field "
-                        + "/ kind-tag / opaque byte, retype storage to `Byte` and remove the arithmetic conformance.",
-                    basis: .judgement("API-BYTE-002"),
+                    statement: "`Byte` conforms to no arithmetic protocol of the standard library.",
+                    reason: "A `Byte` is an octet, not a number that is calculated with. Calculate with `.underlying`, or keep a `UInt8` "
+                        + "where the value is a number.",
+                    basis: .judgement("K4"),
                     fix: nil,
                     check: .detector(
                         sees: "the inheritance clause of an extension of `Byte` or of a struct named `Byte`, for the names of the "

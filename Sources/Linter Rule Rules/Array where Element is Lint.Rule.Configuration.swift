@@ -4,6 +4,7 @@
     internal import Package
     public import Fleet
     internal import Rule_Linter_Rule_Architecture
+    internal import Rule_Linter_Rule_Byte
     internal import Rule_Linter_Rule_Framework
     internal import Rule_Linter_Rule_Manifest
     internal import Rule_Linter_Rule_Naming
@@ -46,6 +47,9 @@
                 located[Lint.Rule.`xctest case`.id] = .`xctest case in fork`
                 located[Lint.Rule.`default trait`.id] = .`default trait`(upstream: standing.defaults)
                 located[Lint.Rule.`canonical settings tail`.id] = .`canonical settings tail in fork`
+            }
+            if standing.beneath.contains("byte") {
+                located[Lint.Rule.`raw octet`.id] = Lint.Rule.`raw octet`.inapplicable(where: "in a package that byte depends on")
             }
             if standing.product {
                 located[Lint.Rule.`repository name`.id] = .`repository name of a product`

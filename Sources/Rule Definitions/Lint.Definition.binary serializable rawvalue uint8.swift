@@ -8,10 +8,9 @@
                 Rule(
                     "binary serializable rawvalue uint8",
                     statement: "type conforms to `Binary.Serializable` / `Binary.Parseable` and stores `rawValue: UInt8`.",
-                    reason: "Per the W2 discrimination rubric (broader-l2-l3-byte-typing-gap-plan.md § Wave 2): if rawValue "
-                        + "participates in arithmetic, KEEP `UInt8` and bridge via `.underlying`; if it's a bit-field / "
-                        + "kind-tag / opaque byte, RETYPE storage to `Byte`.",
-                    basis: .judgement("API-BYTE-004"),
+                    reason: "What is written as an octet is a `Byte`. Store a `Byte`; where the value is a number that is calculated with, give "
+                        + "the property that number's own name and type.",
+                    basis: .judgement("K4"),
                     fix: nil,
                     check: .detector(
                         sees: "a `rawValue` annotated `UInt8` in a type that the same file declares or extends as "

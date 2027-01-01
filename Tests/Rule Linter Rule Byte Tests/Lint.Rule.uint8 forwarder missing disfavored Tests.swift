@@ -42,14 +42,14 @@
         }
 
         @Test
-        func `function on bracket-Byte returning UInt8 array is flagged`() {
+        func `a UInt8 array is left to the rule on raw octets`() {
             let source = """
                 extension [Byte] {
                     public func raw() -> [UInt8] { [] }
                 }
                 """
             let result = `Lint.Rule Tests`.`uint8 forwarder missing disfavored Tests`.findings(in: source)
-            #expect(result.count == 1)
+            #expect(result.isEmpty)
         }
 
         @Test
@@ -86,14 +86,14 @@
         }
 
         @Test
-        func `function returning a some Collection of UInt8 is flagged`() {
+        func `a some Collection of UInt8 is left to the rule on raw octets`() {
             let source = """
                 extension Array where Element == Byte {
                     public func raw() -> some Collection<UInt8> { [] }
                 }
                 """
             let result = `Lint.Rule Tests`.`uint8 forwarder missing disfavored Tests`.findings(in: source)
-            #expect(result.count == 1)
+            #expect(result.isEmpty)
         }
 
         @Test
@@ -220,7 +220,7 @@
                 }
                 """
             let observation = Lint.Rule.`uint8 forwarder missing disfavored`.observe(Lint.Source.parsed(from: source, file: "test.swift"), .warning)
-            #expect(observation.findings.map(\.location.line) == [2, 3, 5, 6, 7, 8, 9, 10, 11, 13, 14, 16, 20])
+            #expect(observation.findings.map(\.location.line) == [2, 3, 5, 6, 7, 8, 9, 11, 13, 14, 16, 20])
         }
 
         @Test

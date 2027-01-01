@@ -162,7 +162,6 @@ let package = Package(
         .target(
             name: "Rule Linter Rule Byte",
             dependencies: [
-                .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Definitions"),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),

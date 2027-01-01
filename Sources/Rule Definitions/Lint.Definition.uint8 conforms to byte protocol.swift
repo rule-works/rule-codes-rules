@@ -7,11 +7,10 @@
             Self(
                 Rule(
                     "uint8 conforms to byte protocol",
-                    statement: "`UInt8` MUST NOT conform to `Byte.\\`Protocol\\``.",
-                    reason: "The stdlib raw arithmetic carrier (`UInt8`) and the rule.codes byte-domain twin (`Byte`) are "
-                        + "sibling-form per the byte-protocol capability-marker note v1.1.0; adding the conformance dissolves "
-                        + "the separation. Either remove the conformance or migrate consumers to `Byte` substrate.",
-                    basis: .judgement("API-BYTE-001"),
+                    statement: "`UInt8` does not conform to `Byte.\\`Protocol\\``.",
+                    reason: "`UInt8` is a number and `Byte` is an octet; the conformance makes them one. Remove it, and take a `Byte` where an "
+                        + "octet is meant.",
+                    basis: .judgement("K4"),
                     fix: nil,
                     check: .detector(
                         sees: "an extension of `UInt8` whose inheritance clause names `Byte.Protocol`",

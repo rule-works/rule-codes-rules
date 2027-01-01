@@ -5,9 +5,8 @@
         public static var byte: [Self] {
             [
                 .`binary serializable rawvalue uint8`,
-                .`binary serializable uint8 witness`,
                 .`byte conforms to arithmetic protocol`,
-                .`stdlib forwarder outside sli`,
+                .`raw octet`,
                 .`uint8 ascii extension`,
                 .`uint8 conforms to byte protocol`,
                 .`uint8 forwarder missing disfavored`,

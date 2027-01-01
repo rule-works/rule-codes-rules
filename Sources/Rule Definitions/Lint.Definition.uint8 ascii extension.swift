@@ -8,9 +8,8 @@
                 Rule(
                     "uint8 ascii extension",
                     statement: "`extension UInt8` declares members under the `.ascii` namespace (or extends `UInt8.ASCII` directly).",
-                    reason: "The `UInt8+ASCII.swift` wrapper is phased out in Wave 4 of the broader L2/L3 byte-typing arc. "
-                        + "Migrate consumers to `ASCII.Code` substrate (e.g., `ASCII.Code.lf` instead of `UInt8.ascii.lf`).",
-                    basis: .judgement("API-BYTE-005"),
+                    reason: "An ASCII character is an `ASCII.Code`, never a `UInt8`: write `ASCII.Code.lf`, not `UInt8.ascii.lf`.",
+                    basis: .judgement("K4"),
                     fix: nil,
                     check: .detector(
                         sees: "an extension of `UInt8.ASCII`, or an extension of `UInt8` that declares a value or function named "

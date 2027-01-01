@@ -25,7 +25,7 @@
             #expect(!Self.controls(visibility: nil).contains("agpl license private repository"))
         }
 
-        @Test(arguments: [("rule", 204), ("product", 287)] as [(Lint.Rule.Bundle.Baked, Swift.Int)])
+        @Test(arguments: [("rule", 203), ("product", 286)] as [(Lint.Rule.Bundle.Baked, Swift.Int)])
         func `each bundle keeps its published count of rules, each once`(bundle: Lint.Rule.Bundle.Baked, count: Swift.Int) {
             let ids = Self.ids(of: bundle)
             #expect(ids.count == count, "\(ids.count)")

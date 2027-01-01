@@ -30,7 +30,6 @@
         "bare string dependency",
         "benchmark timed required",
         "binary serializable rawvalue uint8",
-        "binary serializable uint8 witness",
         "bitpattern rawvalue chain",
         "bool public parameter",
         "bounded index static capacity",
@@ -144,7 +143,7 @@
         "single type namespace",
         "single type per file",
         "sli literal",
-        "stdlib forwarder outside sli",
+        "raw octet",
         "string utf8 scanning",
         "suite categories",
         "swift protocol qualification",
@@ -339,7 +338,6 @@
     extension Lint.Rule.Bundle.Test.Unit {
         @Test(arguments: [
             "architecture namespace shape",
-            "binary serializable uint8 witness",
             "borrowing self short circuit",
             "default trait",
             "hoisted protocol alias",
@@ -476,6 +474,20 @@
             #expect(other?.observe(parsed, .error).findings.count == 1)
             #expect(unknown?.observe(parsed, .error).findings.count == 1)
             #expect(product?.observe(parsed, .error).findings.count == 1)
+        }
+    }
+
+    extension Lint.Rule.Bundle.Test.Unit {
+        @Test
+        func `raw octet applies in no package that byte depends on, and its controls hold there`() throws {
+            let parsed = Lint.Source.parsed(from: "struct A { let a: [UInt8] }", file: "Sources/Bit/Bit.swift")
+            let beneath = try #require(Lint.Rule.Bundle.Test.located("raw octet", standing: .init(kind: "atom", beneath: ["byte"])))
+            #expect(beneath.observe(parsed, .warning).findings.isEmpty)
+            let holds = beneath.outcomes().map(\.holds)
+            #expect(holds == [true])
+            let above = try #require(Lint.Rule.Bundle.Test.located("raw octet", standing: .init(kind: "atom")))
+            #expect(above.observe(parsed, .warning).findings.count == 1)
+            #expect(Lint.Rule.Bundle.signature.contains(above.id))
         }
     }
 

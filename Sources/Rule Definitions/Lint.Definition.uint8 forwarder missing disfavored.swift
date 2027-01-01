@@ -7,16 +7,15 @@
             Self(
                 Rule(
                     "uint8 forwarder missing disfavored",
-                    statement: "function in a byte-domain extension takes a `UInt8` parameter or returns `[UInt8]` without "
+                    statement: "function in an extension of a collection of `Byte` takes or gives a `UInt8` without "
                         + "`@_disfavoredOverload`.",
-                    reason: "The primary path is `Byte`-typed; the `UInt8` forwarder MUST carry `@_disfavoredOverload` so the "
-                        + "stdlib-interop bridge does not compete with the Byte primary at overload resolution. Either add "
-                        + "`@_disfavoredOverload` or remove the UInt8-typed companion.",
-                    basis: .judgement("API-BYTE-006"),
+                    reason: "An octet is a `Byte`: an operation on a collection of `Byte` takes and gives `Byte`. Take a `Byte`; a companion for a "
+                        + "`UInt8` that the standard library gives carries `@_disfavoredOverload`, so that it never competes with the one on `Byte`.",
+                    basis: .judgement("K4"),
                     fix: nil,
                     check: .detector(
-                        sees: "a function or initializer in an extension of a collection of `Byte` that takes or returns `UInt8`; "
-                            + "one with `@_disfavoredOverload` is passed over",
+                        sees: "a function or initializer in an extension of a collection of `Byte` that takes or gives a single `UInt8`; "
+                            + "a collection of `UInt8` is the rule `raw octet`'s, and one with `@_disfavoredOverload` is passed over",
                         repair: .cheap
                     )
                 ),

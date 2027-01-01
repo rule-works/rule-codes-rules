@@ -145,12 +145,12 @@
         return false
     }
 
-    internal func byteTypeMentionsUInt8(_ type: TypeSyntax) -> Swift::Bool {
+    private func byteTypeMentionsUInt8(_ type: TypeSyntax) -> Swift::Bool {
         if let identifier = type.as(IdentifierTypeSyntax.self) {
             if Lint.Syntax.Identifier.unescaped(identifier.name.text) == "UInt8" {
                 return true
             }
-            if let genericArgs = identifier.genericArgumentClause {
+            if let genericArgs = identifier.genericArgumentClause, !`Raw Octet`.isCollection(identifier.name) {
                 for arg in genericArgs.arguments {
                     if let inner = arg.argument.as(TypeSyntax.self), byteTypeMentionsUInt8(inner) {
                         return true
@@ -163,7 +163,7 @@
             if Lint.Syntax.Identifier.unescaped(memberType.name.text) == "UInt8" {
                 return true
             }
-            if let genericArgs = memberType.genericArgumentClause {
+            if let genericArgs = memberType.genericArgumentClause, !`Raw Octet`.isCollection(memberType.name) {
                 for arg in genericArgs.arguments {
                     if let inner = arg.argument.as(TypeSyntax.self), byteTypeMentionsUInt8(inner) {
                         return true
@@ -171,9 +171,6 @@
                 }
             }
             return false
-        }
-        if let arrayType = type.as(ArrayTypeSyntax.self) {
-            return byteTypeMentionsUInt8(arrayType.element)
         }
         if let dictionaryType = type.as(DictionaryTypeSyntax.self) {
             return byteTypeMentionsUInt8(dictionaryType.key)
@@ -202,6 +199,30 @@
                 return true
             }
             return byteTypeMentionsUInt8(functionType.returnClause.type)
+        }
+        return false
+    }
+
+    private func byteEnclosingExtension(_ node: Syntax) -> ExtensionDeclSyntax? {
+        var current: Syntax? = node.parent
+        while let parent = current {
+            if let extensionDecl = parent.as(ExtensionDeclSyntax.self) {
+                return extensionDecl
+            }
+            current = parent.parent
+        }
+        return nil
+    }
+
+    private func byteFunctionHasDisfavoredOverload(_ attributes: AttributeListSyntax) -> Swift::Bool {
+        for element in attributes {
+            guard let attribute = element.as(AttributeSyntax.self) else { continue }
+            guard let identifier = attribute.attributeName.as(IdentifierTypeSyntax.self) else {
+                continue
+            }
+            if Lint.Syntax.Identifier.unescaped(identifier.name.text) == "_disfavoredOverload" {
+                return true
+            }
         }
         return false
     }
