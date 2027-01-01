@@ -134,7 +134,8 @@
 
         private static func inserting(into node: FunctionCallExprSyntax) -> FunctionCallExprSyntax? {
             let labels = ["defaultLocalization", "name"]
-            guard let label = labels.first(where: { label in node.arguments.contains { $0.label?.text == label } }) else { return nil }
+            let written = Swift::Set(node.arguments.compactMap { $0.label?.text })
+            guard let label = labels.first(where: { written.contains($0) }) else { return nil }
             let arguments = node.arguments.flatMap { argument in
                 guard argument.label?.text == label else { return [argument] }
                 let platforms = LabeledExprSyntax(

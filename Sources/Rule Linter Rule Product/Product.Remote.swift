@@ -13,10 +13,10 @@
                 guard place.primary, place.shippedRoot, let root = Lint.Rule.Scope.File.root(of: source),
                     let product = Product.Remote(root: root, primary: place.target)
                 else { return nil }
-                let derived = ContractByHandVisitor.derived(root: root)
+                let derived = Swift::Set(ContractByHandVisitor.derived(root: root).flatMap(ContractByHandVisitor.suffixes))
                 return ProductContractVisitor.contracts(in: source.tree).filter { product.answers($0.name) }.flatMap {
                     contract -> [Lint.Rule.Site] in
-                    guard !derived.contains(where: { $0 == contract.name || $0.hasSuffix("." + contract.name) }) else {
+                    guard !derived.contains(contract.name) else {
                         return []
                     }
                     let routed = product.routes(of: contract.name)
