@@ -123,6 +123,24 @@
             #expect(rule.observe(parsed, .warning).findings.count == findings)
         }
 
+        @Test(arguments: [
+            ("Amazon Login Selling Partner Failure", 0),
+            ("Amazon Login Selling Failure", 1),
+            ("Amazon Login Partner Selling Failure", 1),
+        ])
+        func `a title that consecutive words of a target's name spell is one word where its namespace is extended`(
+            target: Swift::String,
+            findings: Swift::Int
+        ) {
+            let file = "Sources/\(target)/Amazon.SellingPartner.Failure.swift"
+            var index = Lint.Source.Index()
+            index.imports[Path::Path(stringLiteral: file)] = []
+            let source = "extension Amazon.SellingPartner { public enum Failure {} }"
+            let parsed = Lint.Source.parsed(from: source, file: Lint.Source.Name(file), path: Path::Path(stringLiteral: file), index: index)
+            let rule = Lint.Rule.`path name grammar`(words: [], title: "login", publication: ["amazon"])
+            #expect(rule.observe(parsed, .warning).findings.count == findings)
+        }
+
         @Test
         func `concatenated directory under Sources is flagged`() {
             let findings = `Lint.Rule Tests`.`path name grammar Tests`.findings(

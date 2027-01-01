@@ -56,7 +56,7 @@
         }
         let extended = Swift::Set(paths.flatMap { $0.split(separator: ".").dropLast().map(Swift::String.init) })
         guard compounds.contains(where: extended.contains) else { return compounds }
-        let titles = Swift::Set(files.compactMap { words.title(ofTargetAt: $0) })
+        let titles = Swift::Set(files.flatMap { words.titles(spelledByTargetAt: $0) })
         return compounds.filter { !extended.contains($0) || !titles.contains($0.lowercased()) }
     }
 

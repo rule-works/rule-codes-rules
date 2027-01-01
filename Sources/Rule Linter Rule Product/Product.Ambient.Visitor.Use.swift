@@ -4,12 +4,12 @@
     internal import Lint_Rule_Scope
     internal import SwiftSyntax
 
-    extension ProductAmbientInputVisitor {
+    extension Product.Ambient.Visitor {
         enum Use {
         }
     }
 
-    extension ProductAmbientInputVisitor.Use {
+    extension Product.Ambient.Visitor.Use {
         static func isStandardDraw(_ call: FunctionCallExprSyntax) -> Swift::Bool {
             guard let base = call.calledExpression.as(MemberAccessExprSyntax.self)?.base else { return true }
             let name = base.trimmedDescription.split(separator: ".").suffix(1).joined()

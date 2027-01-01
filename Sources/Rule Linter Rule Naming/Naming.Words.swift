@@ -24,15 +24,24 @@
         }
 
         internal func title(ofTargetAt path: Path::Path) -> Swift::String? {
+            let own = words(ofTargetAt: path)
+            let title = (own.last == "types" ? own.dropLast() : own[...]).joined()
+            return title.isEmpty ? nil : title
+        }
+
+        internal func titles(spelledByTargetAt path: Path::Path) -> [Swift::String] {
+            let own = words(ofTargetAt: path)
+            return own.indices.flatMap { first in (first..<own.count).map { own[first...$0].joined() } }
+        }
+
+        private func words(ofTargetAt path: Path::Path) -> [Swift::String] {
             let folders = path.portable.split(separator: "/")
             guard !publication.isEmpty, let sources = folders.lastIndex(of: "Sources"),
                 let target = folders.dropFirst(sources + 1).dropLast().first
-            else { return nil }
+            else { return [] }
             let words = target.split(separator: " ").map { $0.lowercased() }
-            guard words.starts(with: publication) else { return nil }
-            let own = words.dropFirst(publication.count)
-            let title = (own.last == "types" ? own.dropLast() : own).joined()
-            return title.isEmpty ? nil : title
+            guard words.starts(with: publication) else { return [] }
+            return Swift::Array(words.dropFirst(publication.count))
         }
     }
 

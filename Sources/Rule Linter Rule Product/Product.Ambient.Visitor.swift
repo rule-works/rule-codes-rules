@@ -4,10 +4,11 @@
     internal import Lint_Rule_Scope
     internal import SwiftSyntax
 
-    internal enum ProductAmbientInputVisitor {
+    extension Product.Ambient {
+        internal enum Visitor {}
     }
 
-    extension ProductAmbientInputVisitor {
+    extension Product.Ambient.Visitor {
         static func found(in tree: some SyntaxProtocol) -> [(position: AbsolutePosition, text: Swift::String)] {
             var found: [(position: AbsolutePosition, text: Swift::String)] = []
             Lint.Syntax.walk(in: tree) { node in

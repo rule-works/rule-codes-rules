@@ -21,7 +21,7 @@
         ) -> Lint.Rule.Observation? {
             guard let test = Manifest.Test(source) else { return nil }
             guard !test.live else { return Lint.Rule.Observation(findings: [], coverage: .measured) }
-            let found = ProductAmbientInputVisitor.judged(in: source.tree) + ProductAmbientInputVisitor.read(in: source.tree)
+            let found = Product.Ambient.Visitor.judged(in: source.tree) + Product.Ambient.Visitor.read(in: source.tree)
             var records: [Diagnostic.Record] = []
             for input in found {
                 records.append(
