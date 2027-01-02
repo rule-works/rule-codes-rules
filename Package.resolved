@@ -124,7 +124,7 @@
       "location" : "https://github.com/rule-codes/ascii",
       "state" : {
         "branch" : "main",
-        "revision" : "d69ec49e7d7616448f49294c24b8285f4ce396cd"
+        "revision" : "5c45412c638371d0fb0496513665a6f853b77542"
       }
     },
     {
@@ -232,7 +232,7 @@
       "location" : "https://github.com/rule-codes/cardinal",
       "state" : {
         "branch" : "main",
-        "revision" : "4afc1507c967f13c49ce5ea1828228bd48aa12af"
+        "revision" : "28a23831bd621b0d1eb6484c17d1a952a7a9015b"
       }
     },
     {
@@ -1537,7 +1537,7 @@
       "location" : "https://github.com/rule-codes/ordinal",
       "state" : {
         "branch" : "main",
-        "revision" : "dbf35a93f64d085693b484b75ca8427d6174d3bb"
+        "revision" : "ae993202acb159e81b7cd7a2be42db373f2e8cbd"
       }
     },
     {
