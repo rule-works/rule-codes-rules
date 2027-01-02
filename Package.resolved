@@ -313,7 +313,16 @@
       "location" : "https://github.com/rule-codes/compiler-symbol",
       "state" : {
         "branch" : "main",
-        "revision" : "8ec0b30a42b57a5d18624b9d68a64ee5183c0c96"
+        "revision" : "bddf1e208268a5145481971454d21c27247df7d8"
+      }
+    },
+    {
+      "identity" : "compiler-syntax",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/compiler-syntax",
+      "state" : {
+        "branch" : "main",
+        "revision" : "f1477b18e29dbd28129774267b810617ee375f02"
       }
     },
     {
@@ -592,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "dd4518050c814faf44b328bec09689c6a8e92457"
+        "revision" : "88e296a6939691224209496a6c53a6d0f111c558"
       }
     },
     {
@@ -1348,7 +1357,7 @@
       "location" : "https://github.com/rule-codes/magnitude",
       "state" : {
         "branch" : "main",
-        "revision" : "165f66a2cf2c5db9333b500a9f54fbdb5f5d967e"
+        "revision" : "ccef9f7c18addf49cd5546d5f16e3a7df95ebb94"
       }
     },
     {
@@ -1952,6 +1961,15 @@
       "state" : {
         "branch" : "main",
         "revision" : "0b069dbadbab41c190e381393a39ddb69621f394"
+      }
+    },
+    {
+      "identity" : "source-trap",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/rule-codes/source-trap",
+      "state" : {
+        "branch" : "main",
+        "revision" : "0194747a890901c414df804b5e92b8a94dd19ed6"
       }
     },
     {
