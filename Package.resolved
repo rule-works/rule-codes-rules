@@ -160,7 +160,7 @@
       "location" : "https://github.com/rule-codes/benchmark",
       "state" : {
         "branch" : "main",
-        "revision" : "f00108acdb1e7bbcafdb531fc8ec3be921e8b9a8"
+        "revision" : "5e7b8786d9b566ded465efe74c88fc70df39bab9"
       }
     },
     {
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "adf33d10b4b9c920d1ce14f83165d83d7b65f77c"
+        "revision" : "dd4518050c814faf44b328bec09689c6a8e92457"
       }
     },
     {
@@ -1240,7 +1240,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "8989bc3cb39c08e51c860aa621f57bc92651e25e"
+        "revision" : "ddd3065d8534ae707bddd0f15d85d049ee1e66e1"
       }
     },
     {
@@ -1285,7 +1285,7 @@
       "location" : "https://github.com/rule-codes/lint",
       "state" : {
         "branch" : "main",
-        "revision" : "159fe07312a30e3e50b2d460b69393ba78e529fe"
+        "revision" : "7047b0b3aa1141589b267f18aa205b088b023e3b"
       }
     },
     {
@@ -1294,7 +1294,7 @@
       "location" : "https://github.com/rule-codes/linux-kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "18f2017a0ac0c31404a38c1569a4e93e9bebbf10"
+        "revision" : "61e1fd43afcf33fa7677dd81f1f960bfcf423a18"
       }
     },
     {
@@ -1582,7 +1582,7 @@
       "location" : "https://github.com/rule-codes/package-manager",
       "state" : {
         "branch" : "main",
-        "revision" : "852938cf44c765b98612aa24f7323146000cfafd"
+        "revision" : "bd77fa73838c269fbf66789ef2049d4003a40d95"
       }
     },
     {
@@ -1636,7 +1636,7 @@
       "location" : "https://github.com/rule-codes/plist",
       "state" : {
         "branch" : "main",
-        "revision" : "3f0548a2cae9b7064a0fe59f00639bd3a242a256"
+        "revision" : "41c134395217def7c50013235f6ce30fb4a6c6c4"
       }
     },
     {
@@ -2086,7 +2086,7 @@
       "location" : "https://github.com/rule-codes/test",
       "state" : {
         "branch" : "main",
-        "revision" : "8ae9f0461fb7a6224c4ae04a16cae0f7712508d4"
+        "revision" : "622ee1cdd2c7070fc292cbf8d2c6b1ebb20243b4"
       }
     },
     {
@@ -2104,7 +2104,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "0df95ee1425b4b1bf6529a0e8bd82f34c56e87d9"
+        "revision" : "e1562b867db70b530c2ff113dec6a18767b27835"
       }
     },
     {
