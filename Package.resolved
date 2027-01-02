@@ -1240,7 +1240,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "7178dbdedd05aa89f5eef4429a6775cd64358c70"
+        "revision" : "8989bc3cb39c08e51c860aa621f57bc92651e25e"
       }
     },
     {
@@ -1285,7 +1285,7 @@
       "location" : "https://github.com/rule-codes/lint",
       "state" : {
         "branch" : "main",
-        "revision" : "b0b84aa7afd91dbb812bcf7ae8f276e1d0f9d910"
+        "revision" : "159fe07312a30e3e50b2d460b69393ba78e529fe"
       }
     },
     {
@@ -1474,7 +1474,7 @@
       "location" : "https://github.com/rule-codes/nist-fips-180",
       "state" : {
         "branch" : "main",
-        "revision" : "97406f64b5dfaab9cdae3ee43bdd2e8fca3df68a"
+        "revision" : "b73f3090dd65b9f882f6d2a885553750e83057bf"
       }
     },
     {
@@ -1519,7 +1519,7 @@
       "location" : "https://github.com/rule-codes/optic",
       "state" : {
         "branch" : "main",
-        "revision" : "22ff2c4838005c590613016ba456f12351d1368f"
+        "revision" : "56b090ae3f75c6204bdebd96a9eb198a03f09f86"
       }
     },
     {
