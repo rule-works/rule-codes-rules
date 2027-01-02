@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "7958883e0f447b590424edf094b7d923a9126ee8"
+        "revision" : "0f38eb76d862fd233ba609b82137e2820533893d"
       }
     },
     {
@@ -1582,7 +1582,7 @@
       "location" : "https://github.com/rule-codes/package-manager",
       "state" : {
         "branch" : "main",
-        "revision" : "852938cf44c765b98612aa24f7323146000cfafd"
+        "revision" : "bd77fa73838c269fbf66789ef2049d4003a40d95"
       }
     },
     {
