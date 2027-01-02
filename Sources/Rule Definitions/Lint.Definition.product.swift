@@ -15,7 +15,6 @@
                 .`contract shadow`,
                 .`core import`,
                 .`executable declaration`,
-                .`general body`,
                 .`heavy dependency`,
                 .`layer import`,
                 .`live adapter in tests`,

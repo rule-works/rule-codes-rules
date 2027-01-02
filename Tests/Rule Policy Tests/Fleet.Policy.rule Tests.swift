@@ -76,9 +76,6 @@
                 let group = try #require(lines.firstIndex(of: "# Rules no tool checks: hold them in mind"))
                 let first = lines[group...]
                 #expect(first.contains("## Rules whose check is wanted"))
-                #expect(first.contains("- general body: A body in a product, an instance or a host names a type its own repository declares."))
-                #expect(first.contains("  Fix: Move the code to the lowest package that owns the concept."))
-                #expect(first.contains("  Check wanted: rule-codes/Issues#243"))
                 #expect(
                     first.contains(
                         "- fork standard library member: No module reached from a fork's imports declares a public member on a standard "
