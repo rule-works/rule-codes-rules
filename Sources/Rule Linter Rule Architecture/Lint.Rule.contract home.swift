@@ -25,7 +25,7 @@
                             "type": answer.type,
                             "contract": answer.contract,
                             "vendor": answer.vendor,
-                            "home": "\(Fleet.interfaces)/\(answer.vendor)",
+                            "home": "\(Fleet.Instance.rule.interfaces)/\(answer.vendor)",
                             "owner": owner.name,
                         ]
                     )

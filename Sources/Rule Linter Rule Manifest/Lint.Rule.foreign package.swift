@@ -38,7 +38,7 @@
 
     internal func manifestForeignPackageAdmits(_ url: Git.Remote.Location, excepted: Swift::Set<Swift::String>) -> Swift::Bool {
         guard let coordinate = Manifest.Foreign.coordinate(url) else { return false }
-        return manifestForeignPackageOwner(url) == Fleet.organization
+        return manifestForeignPackageOwner(url) == Fleet.Instance.rule.organization
             || Manifest.Foreign.admitted.contains(coordinate)
             || excepted.contains(coordinate)
     }

@@ -24,7 +24,7 @@
         static let policy = Fleet.Policy.rule(identity: .init())
 
         @Test func `the policy has a bundle for the fleet and one for its products, wherever it runs`() {
-            for repository in [nil, "none", "\(Fleet.organization)/json"] {
+            for repository in [nil, "none", "\(Self.policy.instance.organization)/json"] {
                 let bundles = Self.policy.bundles { $0 == Fleet.Repository.Coordinate.variable ? repository : nil }
                 #expect(Swift.Set(bundles.keys) == ["rule", "product"])
                 #expect(bundles.values.allSatisfy { !$0.isEmpty })

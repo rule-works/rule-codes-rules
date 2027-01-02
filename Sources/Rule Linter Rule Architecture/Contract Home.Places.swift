@@ -1,5 +1,6 @@
 #if Command
     internal import Fleet
+    internal import Rule_Definitions
     internal import Rule_Linter_Rule_Manifest
     internal import SwiftSyntax
 
@@ -23,8 +24,8 @@
                 let identity = package.lowercased()
                 let names = Self.names(module: module, package: identity)
                 switch owners[identity] {
-                case Fleet.organization?: for name in names { contracts[name] = identity }
-                case Fleet.interfaces?: for name in names { vendors[name] = identity }
+                case Fleet.Instance.rule.organization?: for name in names { contracts[name] = identity }
+                case Fleet.Instance.rule.interfaces?: for name in names { vendors[name] = identity }
                 default: break
                 }
             }

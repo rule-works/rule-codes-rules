@@ -636,6 +636,7 @@ let package = Package(
         .target(
             name: "Rule Definitions",
             dependencies: [
+                .product(name: "Git", package: "git", condition: .when(traits: ["Command"])),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Fleet Policy", package: "fleet", condition: .when(traits: ["Command"])),
                 .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),

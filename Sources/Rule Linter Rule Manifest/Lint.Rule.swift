@@ -1114,7 +1114,7 @@
         let owner: Swift::String
         if let original {
             let spdx = license.map(Fleet.Repository.Slug.isBSD3) == true ? "BSD-3-Clause" : nil
-            guard original.fork(licensed: spdx).name == original.name else { return nil }
+            guard original.fork(licensed: spdx, in: Fleet.Instance.rule.forks).name == original.name else { return nil }
             owner = original.owner
         } else {
             owner = "apple"
