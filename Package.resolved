@@ -565,7 +565,7 @@
       "location" : "https://github.com/rule-codes/file-system",
       "state" : {
         "branch" : "main",
-        "revision" : "fe43913a661f01c0b94c62e4d0aba116cf102757"
+        "revision" : "36362446935aefc476fa4c9d76ebc8ebf8784773"
       }
     },
     {
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "6f5cfc63c7d3fb40b46e5c4a4256bb01def1bb23"
+        "revision" : "9edf44ed511105fd6963c6d8cb46628650440d66"
       }
     },
     {
@@ -628,7 +628,7 @@
       "location" : "https://github.com/rule-codes/git",
       "state" : {
         "branch" : "main",
-        "revision" : "7fd10f1477b4a0b81433b1068758961a76209919"
+        "revision" : "d8feac94068ed62701bd332ba127c9f09240201f"
       }
     },
     {
@@ -1501,7 +1501,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "8da2bfa3f8f2185c0a41426a46a87fb884266042"
+        "revision" : "7684ff3956c920d732f320730f11c334903c0dee"
       }
     },
     {
