@@ -223,7 +223,7 @@
       "location" : "https://github.com/rule-codes/calendar",
       "state" : {
         "branch" : "main",
-        "revision" : "f5b2541556cd6f7ee8cdc5f4ff145fbad59b9e10"
+        "revision" : "5f425d48cd7ab45c5acf396d7ac4807e19f16136"
       }
     },
     {
@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "2ced9fe6b076d552ce99f54efaef24cb859eb6bc"
+        "revision" : "2a07611498f7bfc080a67abe355b9f30785c3f8a"
       }
     },
     {
@@ -1780,7 +1780,7 @@
       "location" : "https://github.com/rule-codes/ratio",
       "state" : {
         "branch" : "main",
-        "revision" : "a28a1673e796f190dec825ade167dc0fdea4903e"
+        "revision" : "8635ac1c0dca397d86ea67fec64092d559cde7f7"
       }
     },
     {
@@ -2032,7 +2032,7 @@
       "location" : "https://github.com/rule-codes/stream",
       "state" : {
         "branch" : "main",
-        "revision" : "2d38643ef444d127f88f18c414f07c53f4af94f9"
+        "revision" : "3652e9e0ae9b74266a73fedb9a4f8801263779c0"
       }
     },
     {
@@ -2257,7 +2257,7 @@
       "location" : "https://github.com/rule-codes/whatwg-encoding",
       "state" : {
         "branch" : "main",
-        "revision" : "de9c5fd66a5c8574775eb26d823a7f97cf5ea562"
+        "revision" : "f542a569d0238586acbb1279fd9d61407cc68fbd"
       }
     },
     {
