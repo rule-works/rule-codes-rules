@@ -286,7 +286,7 @@
       "location" : "https://github.com/rule-codes/command",
       "state" : {
         "branch" : "main",
-        "revision" : "2838c7cbc1461576a0433754c92204f227beeefe"
+        "revision" : "4ca0778930700f607b1fbb0a189248750f36cd65"
       }
     },
     {
@@ -295,7 +295,7 @@
       "location" : "https://github.com/rule-codes/commonmark",
       "state" : {
         "branch" : "main",
-        "revision" : "f5a2fa003c6435f1e107391bbb684d6ee1005ee8"
+        "revision" : "ff05bc15df8c66035f8dd59d917415b5e61f04ba"
       }
     },
     {
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "4c4c734b96b10a0adc4823347cd2dd14670f7680"
+        "revision" : "03df1b378823c6905e40527703917ff22fddbffa"
       }
     },
     {
@@ -1231,7 +1231,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "48b1164e816f91d9e2a57db22be88150386b73d5"
+        "revision" : "2e9721d7c88cd5013698f37675e35be6b8e94f18"
       }
     },
     {
@@ -2248,7 +2248,7 @@
       "location" : "https://github.com/rule-codes/whatwg-html",
       "state" : {
         "branch" : "main",
-        "revision" : "b09adcc159d37f5a979da66598e314625722293f"
+        "revision" : "be35a0a933c43588c54e2d55348702ea9366391a"
       }
     },
     {
