@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "2a07611498f7bfc080a67abe355b9f30785c3f8a"
+        "revision" : "1f8e19014ed856c9ed8057341b75eb9ccb2fe9b4"
       }
     },
     {
@@ -2113,7 +2113,7 @@
       "location" : "https://github.com/rule-codes/text",
       "state" : {
         "branch" : "main",
-        "revision" : "484685742052785f21608de73a3fb3b3785ba4a7"
+        "revision" : "22835dbbf34696722fdf8657fd48d5a424ac1849"
       }
     },
     {
