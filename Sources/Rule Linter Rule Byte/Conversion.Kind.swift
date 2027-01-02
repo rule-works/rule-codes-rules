@@ -10,6 +10,8 @@
             case integer
             case integers
             case unsigned
+            case collection
+            case parseable
             case literal(Swift::String)
         }
     }

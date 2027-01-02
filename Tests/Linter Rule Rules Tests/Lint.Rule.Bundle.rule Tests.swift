@@ -494,6 +494,14 @@
 
     extension Lint.Rule.Bundle.Test.Unit {
         @Test
+        func `the controls of conversion by hand hold in a package that byte depends on`() throws {
+            let beneath = try #require(Lint.Rule.Bundle.Test.located("conversion by hand", standing: .init(kind: "atom", beneath: ["byte"])))
+            for outcome in beneath.outcomes() { #expect(outcome.holds, "\(outcome)") }
+        }
+    }
+
+    extension Lint.Rule.Bundle.Test.Unit {
+        @Test
         func `comment in source in a fork yields the finding count of each control`() {
             let fork = Lint.Rule.Bundle.Test.located("comment in source", standing: .init(kind: "fork"))
             #expect(fork?.controls.contains { $0.id.underlying == "comment in source in fork upstream licence header" } == true)

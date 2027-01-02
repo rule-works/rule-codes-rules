@@ -60,11 +60,17 @@
                 ("[1, b].map(Byte.init(bitPattern:))", "[Byte](bitPatterns: [1, b])"),
                 ("[UInt8](b).map { Byte($0) }", "[Byte](bitPatterns: [UInt8](b))"),
                 ("Cardinal(UInt(0))", "Cardinal.zero"), ("Cardinal(UInt(1))", "Cardinal.one"), ("Cardinal(UInt(0x10))", "Cardinal(0x10)"),
-                ("Cardinal::Cardinal(7 as UInt)", "Cardinal::Cardinal(7)"), ("Cardinal(UInt.max)", "Cardinal.max"), ("Ordinal(UInt(1))", "Ordinal(1)"),
+                ("Cardinal::Cardinal(7 as UInt)", "Cardinal::Cardinal(7)"), ("Cardinal(UInt.max)", "Cardinal.max"), ("Ordinal(UInt(1))", "Ordinal(1)"), ("Ordinal(UInt.max)", "Ordinal.max"),
                 ("Text.Line.Column(_unchecked: Cardinal(UInt(3)))", "Text.Line.Column(3)"),
                 ("Index<B>.Count(Cardinal(1 as UInt))", "Index<B>.Count(1)"),
                 ("Tagged<B, Cardinal>(Cardinal(UInt(b)))", "Tagged<B, Cardinal>(UInt(b))"),
                 ("Index<[B]>.Count(_unchecked: Cardinal(UInt(b)))", "Index<[B]>.Count(UInt(b))"),
+                ("Text.Position(_unchecked: Ordinal(UInt(bitPattern: b)))", "Text.Position(UInt(bitPattern: b))"),
+                ("Index<B>(_unchecked: Ordinal(3))", "Index<B>(3)"), ("Index::Index<B::B>(Ordinal(UInt(3)))", "Index::Index<B::B>(3)"),
+                ("Index<B>(Ordinal(UInt(b)))", "Index<B>(UInt(b))"), ("Tagged<B, Ordinal>(Ordinal(3 as UInt))", "Tagged<B, Ordinal>(3)"),
+                ("Memory.Address(Ordinal(UInt.max))", "Memory.Address(Ordinal.max)"),
+                ("Magnitude<Cardinal>(Cardinal(UInt(b)))", "Magnitude<Cardinal>(UInt(b))"), ("Difference.Magnitude(Cardinal(3))", "Difference.Magnitude(3)"),
+                ("Cardinal(UInt([1, b].count))", "Cardinal(counting: [1, b])"), ("Cardinal(UInt(\"a\".count))", "Cardinal(counting: \"a\")"),
             ])
             func `a handwritten form becomes the call`(form: Swift::String, call: Swift::String) {
                 #expect(Self.repaired("let a = \(form)") == "let a = \(call)")
@@ -76,7 +82,8 @@
                 "\"a\".utf8.map { Byte(bitPattern: $0 ^ 1) }", "\"a\".utf8.map(Kit.Byte.init(bitPattern:))", "\"a\".utf16.map(Byte.init(bitPattern:))",
                 "b.map(Byte.init(bitPattern:))", "[1, b].map { Byte($0) }", "[1].map { Byte(bitPattern: UInt8($0)) }", "([1] as [Int8]).map { Byte($0) }",
                 "b.map(\\.bitPattern)", "String(decoding: b.map(\\.underlying), as: UTF8.self)", "String(decoding: b.map(\\.bitPattern), as: UTF16.self)",
-                "JSON.String(decoding: b.map(\\.bitPattern), as: UTF8.self)", "Cardinal(UInt(b))", "Cardinal(b as UInt)", "Compass.Cardinal(UInt(1))", "Ordinal(UInt.max)",
+                "JSON.String(decoding: b.map(\\.bitPattern), as: UTF8.self)", "Cardinal(UInt(b))", "Cardinal(b as UInt)", "Compass.Cardinal(UInt(1))", "Difference.Magnitude(Cardinal(b))",
+                "Index<B>.Count(Ordinal(b))",
                 "Text.Line.Column(_unchecked: Cardinal(b))", "Text.Position(_unchecked: Ordinal(b))", "B(_unchecked: Cardinal(b))",
             ])
             func `what the call does not cover is passed over`(form: Swift::String) {
@@ -145,6 +152,65 @@
             @Test func `a conversion inside another is rewritten too`() {
                 let source = "let a = String(decoding: (\"a\".utf8.map(Byte.init(bitPattern:))).map(\\.bitPattern), as: UTF8.self)"
                 #expect(Self.repaired(source) == "let a = String(decoding: [Byte](utf8: \"a\"), as: UTF8.self)")
+            }
+
+            @Test(arguments: [
+                ("[Int]", "", true), ("[Swift.String: Int]", "", true), ("Set<Int>", "", true), ("Swift.ArraySlice<Int>", "", true), ("Substring", "", true),
+                ("inout [Int]", "", true), ("UnsafeRawBufferPointer", "", true), ("some Collection<Int>", "", true), ("C", "<C: RandomAccessCollection>", true),
+                ("Span<Int>", "", false), ("RawSpan", "", false), ("Row", "", false), ("some Sequence<Int>", "", false), ("borrowing [Int]", "", false),
+                ("Set<Int>.Shares", "", false),
+            ])
+            func `only what is known to be a collection is counted`(type: Swift::String, generic: Swift::String, known: Swift::Bool) {
+                for form in ["UInt(a.count)", "UInt(bitPattern: a.count)", "UInt(clamping: a.count)", "UInt(truncatingIfNeeded: a.count)"] {
+                    func source(_ call: Swift::String) -> Swift::String { "func f\(generic)(_ a: \(type)) { g(\(call)) }" }
+                    #expect(Self.repaired(source("Cardinal(\(form))")) == (known ? source("Cardinal(counting: a)") : nil))
+                }
+            }
+
+            @Test func `a count that is calculated with is passed over`() {
+                #expect(Self.repaired("func f(_ a: [Int]) { g(Cardinal(UInt(a.count - 1)), Cardinal(UInt(a.index)), try Cardinal(a.count)) }") == nil)
+            }
+
+            static let mark = "import ASCII_Grammar\nextension Ledger.Mark: ASCII.Parseable {}\n"
+
+            @Test(arguments: [
+                ("Ledger.Mark(ascii: [Byte](utf8: a.name))", "Ledger.Mark(ascii: a.name)"),
+                ("Ledger.Mark(ascii: \"a\".utf8.map { Byte($0) })", "Ledger.Mark(ascii: \"a\")"),
+                ("Ledger.Mark(ascii: \"a\".utf8.lazy.map(Byte.init(bitPattern:)))", "Ledger.Mark(ascii: \"a\")"),
+                ("Ledger.Mark.init(ascii: [Byte](utf8: \"a\"))", "Ledger.Mark(ascii: \"a\")"),
+                ("UInt16(ascii: [Byte](utf8: \"80\"))", "UInt16(ascii: \"80\")"),
+            ])
+            func `text is given to a type that parses ASCII`(form: Swift::String, call: Swift::String) {
+                let source = Self.mark + "let b = try \(form)"
+                #expect(Self.repaired(source) == Self.mark + "let b = try \(call)")
+                #expect(Self.repaired(source.replacing("import ASCII_Grammar\n", with: "import Ledger\n"))?.contains(call) != true)
+            }
+
+            @Test(arguments: [
+                "UInt8(ascii: [Byte](utf8: \"5\"))", "Other.Mark(ascii: [Byte](utf8: \"a\"))", "String(ascii: [Byte](utf8: \"a\"))",
+                "Ledger.Mark(ascii: [Byte](utf8: \"a\"), strictly: true)", "Ledger.Mark(ascii: a.utf8.lazy.map(Byte.init(bitPattern:)))",
+            ])
+            func `a type that is not known to parse text, and UInt8, keep their bytes`(form: Swift::String) {
+                #expect(Self.repaired(Self.mark + "let b = try \(form)") == nil)
+            }
+
+            @Test(arguments: [("Parser", true), ("Serializer", false), (nil, false)])
+            func `an import behind a condition counts only under that condition`(condition: Swift::String?, known: Swift::Bool) {
+                let call = "let b = try Ledger.Mark(ascii: [Byte](utf8: \"a\"))"
+                let around = condition.map { "#if \($0)\n\(call)\n#endif" } ?? call
+                let source = "#if Parser\nimport ASCII_Grammar\n#endif\nextension Ledger.Mark: ASCII.Parseable {}\n" + around
+                #expect(Self.repaired(source) == (known ? source.replacing("[Byte](utf8: \"a\")", with: "\"a\"") : nil))
+            }
+
+            @Test func `a type's own initializer calls the shared one, unless it is that one`() {
+                let call = "try self.init(ascii: a.utf8.lazy.map(Byte.init(bitPattern:)))"
+                func source(_ label: Swift::String, _ call: Swift::String) -> Swift::String {
+                    Self.mark + "extension Ledger.Mark { init(\(label) a: some StringProtocol) throws(Error) { \(call) } }"
+                }
+                #expect(Self.repaired(source("_", call)) == source("_", "try self.init(ascii: a)"))
+                #expect(Self.repaired(source("ascii", call)) == nil)
+                let nested = Self.mark + "extension Ledger { func f() { g(try Mark(ascii: [Byte](utf8: \"a\"))) } }"
+                #expect(Self.repaired(nested) == nested.replacing("[Byte](utf8: \"a\")", with: "\"a\""))
             }
 
             @Test func `a comment that the call would lose is found and left`() {

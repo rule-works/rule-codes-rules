@@ -17,12 +17,10 @@
             tree: SourceFileSyntax? = nil,
             beneath: Swift::Set<Swift::String> = []
         ) -> [Found] {
-            let open = Swift::Set(entries.indices.filter { !beneath.contains(entries[$0].package) })
-            guard !open.isEmpty else { return [] }
             var found: [Found] = []
             var pending = [Syntax(tree ?? source.tree)]
             while let node = pending.popLast() {
-                if let call = node.as(FunctionCallExprSyntax.self), let match = match(ExprSyntax(call), among: open, in: source.index) {
+                if let call = node.as(FunctionCallExprSyntax.self), let match = match(ExprSyntax(call), in: source.index) {
                     found.append(match)
                     pending.append(contentsOf: match.operands.values.sorted { $1.position < $0.position })
                 } else {
@@ -31,14 +29,14 @@
             }
             guard !found.isEmpty else { return [] }
             guard let taken = Manifest.packages(takenBy: source) else {
-                return found.filter { !Lint.Brand.owned([$0.conversion.type], in: source) }
+                return found.filter { !beneath.contains($0.conversion.package) && !Lint.Brand.owned([$0.conversion.type], in: source) }
             }
             return found.filter { taken.contains($0.conversion.package) }
         }
 
-        private static func match(_ node: ExprSyntax, among open: Swift::Set<Swift::Int>, in index: Lint.Source.Index) -> Found? {
+        private static func match(_ node: ExprSyntax, in index: Lint.Source.Index) -> Found? {
             guard let name = node.as(FunctionCallExprSyntax.self).flatMap(name(of:)) else { return nil }
-            for (number, form) in named[name] ?? [] where open.contains(number) {
+            for (number, form) in (named[name] ?? []) + (named[Form.any] ?? []) {
                 let entry = entries[number]
                 var operands: [Swift::String: Syntax] = [:]
                 guard Form.matches(form.pattern, node, entry.operands, &operands), !Scope.shadows(entry.type, at: node, in: index),

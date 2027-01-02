@@ -3,7 +3,9 @@
     internal import Lint_Place
 
     extension Conversion {
-        internal static let entries: [Self] = [appended, encoded, decoded, listed, tagged, cardinal, ordinal]
+        internal static let entries: [Self] = [
+            parsed, appended, encoded, decoded, listed, tagged, positioned, measured, counted, cardinal, ordinal,
+        ]
 
         private static let byte: Operand = .function([.initializer("Byte", label: "bitPattern"), .initializer("Byte", label: nil)])
 
@@ -118,7 +120,69 @@
                     Call("$number", where: ["$number": .integer], stated: "Ordinal"),
                     Call("$type($number)", where: ["$number": .integer]),
                 ]
+            ) + forms(["$type(UInt.max)"], [Call("$type.max")])
+        )
+
+        private static let counted = Self(
+            function: "Cardinal(counting:)",
+            package: "cardinal",
+            type: "Cardinal",
+            operands: ["$type": .spelled(["Cardinal"]), "$elements": .value],
+            forms: forms(
+                [
+                    "$type(UInt($elements.count))", "$type(UInt(bitPattern: $elements.count))", "$type(UInt(clamping: $elements.count))",
+                    "$type(UInt(truncatingIfNeeded: $elements.count))",
+                ],
+                [Call("$type(counting: $elements)", where: ["$elements": .collection])]
             )
+        )
+
+        private static let measured = Self(
+            function: "Magnitude<Cardinal>(_: UInt)",
+            package: "cardinal",
+            type: "Cardinal",
+            operands: [
+                "$type": .spelled(["Magnitude<Cardinal>", "Difference.Magnitude"]), "$cardinal": .spelled(["Cardinal"]), "$number": .value,
+            ],
+            forms: numbered(["$type($cardinal(UInt($number)))", "$type($cardinal($number as UInt))"], ["$type($cardinal($number))"])
+        )
+
+        private static let positioned = Self(
+            function: "Tagged<Tag, Ordinal>(_:)",
+            package: "ordinal",
+            type: "Ordinal",
+            operands: [
+                "$type": .spelled(["Text.Position", "Memory.Address", "Index<*>", "Tagged<*,Ordinal>"]),
+                "$ordinal": .spelled(["Ordinal"]), "$number": .value,
+            ],
+            forms: numbered(
+                [
+                    "$type(_unchecked: $ordinal(UInt($number)))", "$type($ordinal(UInt($number)))",
+                    "$type(_unchecked: $ordinal($number as UInt))", "$type($ordinal($number as UInt))",
+                ],
+                ["$type(_unchecked: $ordinal($number))", "$type($ordinal($number))"]
+            )
+        )
+
+        private static func numbered(_ wrapped: [Swift::String], _ plain: [Swift::String]) -> [Form] {
+            forms(wrapped, [Call("$type($number)", where: ["$number": .integer])])
+                + forms(
+                    plain,
+                    [Call("$type($number)", where: ["$number": .integer]), Call("$type($number)", where: ["$number": .unsigned])]
+                )
+        }
+
+        private static let parsed = Self(
+            function: "ASCII.Parseable(ascii:)",
+            package: "ascii",
+            type: "ASCII",
+            operands: ["$type": .value, "$self": .spelled(["self"]), "$text": .value, "$byte": byte],
+            forms: [("$type", "$type"), ("$self.init", "$self")].flatMap { callee, type in
+                forms(
+                    (encodings + ["$text.utf8.lazy.map($byte)"]).map { "\(callee)(ascii: \($0))" },
+                    [Call("\(callee)(ascii: $text)", where: [type: .parseable, "$text": .characters])]
+                ) + forms(["\(callee)(ascii: [Byte](utf8: $text))"], [Call("\(callee)(ascii: $text)", where: [type: .parseable])])
+            }
         )
 
         private static let tagged = Self(

@@ -24,7 +24,8 @@
                     check: .detector(
                         sees: "the handwritten forms that the rule's table lists beside the function that replaces them: text to `Byte`, "
                             + "`Byte` to text, a list of raw values to `Byte`, an integer literal wrapped in `UInt` for a `Cardinal` or an "
-                            + "`Ordinal`, and a tagged `Cardinal` from a `UInt`; a form that depends on a type is found where the file "
+                            + "`Ordinal`, a tagged `Cardinal` or `Ordinal` and a magnitude from a `UInt`, the count of a collection as a `Cardinal`, and "
+                            + "text given as bytes to a type of the package that parses ASCII; a form that depends on a type is found where the file "
                             + "states that type; a lazy view that no array is made of, the package that declares the function, a package "
                             + "it depends on, and a package whose manifest does not take it are passed over",
                         repair: .cheap
@@ -71,6 +72,24 @@
                         "a tagged count",
                         at: Lint.Place("Sources/Ledger/Place.swift", beside: manifest("cardinal", "text")),
                         "func column(_ number: UInt) -> Text.Line.Column { Text.Line.Column(_unchecked: Cardinal(number)) }"
+                    ),
+                    .breach(
+                        "a position, a magnitude and a count",
+                        at: Lint.Place("Sources/Ledger/Place.swift", beside: manifest("cardinal", "ordinal")),
+                        count: 3,
+                        "func place(_ rows: [Row], _ number: UInt) {\n    take(Index<Row>(_unchecked: Ordinal(number)))\n"
+                            + "    take(Magnitude<Cardinal>(Cardinal(number)))\n    take(Cardinal(UInt(rows.count)))\n}"
+                    ),
+                    .breach(
+                        "text to a type that parses ASCII",
+                        at: Lint.Place("Sources/Ledger/Mark.swift", beside: manifest("ascii")),
+                        "import ASCII_Grammar\n\nextension Mark: ASCII.Parseable {\n    init(_ text: some StringProtocol) throws(Error) {\n"
+                            + "        try self.init(ascii: text.utf8.lazy.map(Byte.init(bitPattern:)))\n    }\n}"
+                    ),
+                    .passes(
+                        "the count of a span",
+                        at: Lint.Place("Sources/Ledger/Count.swift", beside: manifest("cardinal")),
+                        "func count(_ rows: Span<Row>) -> Cardinal { Cardinal(UInt(rows.count)) }"
                     ),
                     .passes(
                         "the shared functions",

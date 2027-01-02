@@ -22,9 +22,12 @@
     }
 
     extension Conversion.Form {
+        internal static let any = "*"
+
         internal static func names(of form: Self, among operands: [Swift::String: Conversion.Operand]) -> [Swift::String] {
             guard let call = form.pattern.as(FunctionCallExprSyntax.self), let name = Conversion.name(of: call) else { return [] }
             if name == "[]" { return [name, "Array"] }
+            if case .value? = operands[name] { return [any] }
             guard case .spelled(let types)? = operands[name] else { return [name] }
             return types.map { type in
                 let parts = type.split(separator: ".").map { Swift::String($0.prefix { $0 != "<" }) }

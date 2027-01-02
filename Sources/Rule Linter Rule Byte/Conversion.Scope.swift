@@ -84,6 +84,14 @@
             case .unsigned:
                 return type(of: node) == "UInt"
 
+            case .collection:
+                if node.is(ArrayExprSyntax.self) { return true }
+                guard let type = type(of: node) else { return false }
+                return Conversion.Collected.isCollection(type) || !bounds(of: type, at: node).isDisjoint(with: Conversion.Collected.protocols)
+
+            case .parseable:
+                return Conversion.Parsed.isParseable(node, in: index)
+
             case .literal(let text):
                 return node.as(IntegerLiteralExprSyntax.self)?.literal.text == text
             }
