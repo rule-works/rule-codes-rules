@@ -1,5 +1,5 @@
 {
-  "originHash" : "57b5bcf2f8728e713046e877e75744f1525dd3910487e8b87ca486c5c0ce99cf",
+  "originHash" : "d1539c2eca402c4ae660b0554a2aeb74e1b07ff11d6b216c43a763a45aa661ab",
   "pins" : [
     {
       "identity" : "addition",
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "4ef558bb8de706612185493d33c6abcc2029e409"
+        "revision" : "8a556b174868d2ce84d568e30773c7ff16aa6681"
       }
     },
     {
