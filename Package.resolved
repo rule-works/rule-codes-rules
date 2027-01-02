@@ -313,7 +313,7 @@
       "location" : "https://github.com/rule-codes/compiler-symbol",
       "state" : {
         "branch" : "main",
-        "revision" : "8ec0b30a42b57a5d18624b9d68a64ee5183c0c96"
+        "revision" : "bddf1e208268a5145481971454d21c27247df7d8"
       }
     },
     {
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "dd4518050c814faf44b328bec09689c6a8e92457"
+        "revision" : "b0b6038ed5e86a4f469a4fbf364ec7661968fbd4"
       }
     },
     {
