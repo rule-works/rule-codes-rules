@@ -412,7 +412,7 @@
       "location" : "https://github.com/rule-codes/dictionary",
       "state" : {
         "branch" : "main",
-        "revision" : "f9f208351611267b98294ca16187e4c4c63f4d3b"
+        "revision" : "e956a3d0967695f36da5e281ec7561f83f081309"
       }
     },
     {
@@ -547,7 +547,7 @@
       "location" : "https://github.com/rule-codes/executor",
       "state" : {
         "branch" : "main",
-        "revision" : "b87d70147de756a880b41514336c56da8023d77e"
+        "revision" : "9d93bceb5d39c9ed85e4f05a2240f1077f79facc"
       }
     },
     {
@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "53e7e44bef61d6eeb49cfc02b11567d8ed512e07"
+        "revision" : "67e236de2fe747fa08c836294cda54f06c3f4c91"
       }
     },
     {
@@ -1294,7 +1294,7 @@
       "location" : "https://github.com/rule-codes/lint",
       "state" : {
         "branch" : "main",
-        "revision" : "be112d98dcb9ed4c7b4de6f4210dc525b571aac0"
+        "revision" : "ae79fdc02dd4836c4436dd38d1a09ca0a978466f"
       }
     },
     {
@@ -1843,7 +1843,7 @@
       "location" : "https://github.com/rule-codes/sample",
       "state" : {
         "branch" : "main",
-        "revision" : "c9f360a2bb46169d5378c34ee7bafcedca231152"
+        "revision" : "87b595906f2b130f16a9b14168002c2855c38852"
       }
     },
     {
