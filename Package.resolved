@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "8a556b174868d2ce84d568e30773c7ff16aa6681"
+        "revision" : "9b3d43cd1a78d1110f69ba648b8b49220eac7e27"
       }
     },
     {
@@ -1240,7 +1240,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "de6fb70e089181242350c782dcfe9c80abd5920b"
+        "revision" : "7178dbdedd05aa89f5eef4429a6775cd64358c70"
       }
     },
     {
@@ -1501,7 +1501,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "c1eec7348351ce88204b2979af4f94476d7cd9a9"
+        "revision" : "8da2bfa3f8f2185c0a41426a46a87fb884266042"
       }
     },
     {
@@ -1582,7 +1582,7 @@
       "location" : "https://github.com/rule-codes/package-manager",
       "state" : {
         "branch" : "main",
-        "revision" : "a691a95f9ef753acec53929702bbf3775b3bd1c7"
+        "revision" : "852938cf44c765b98612aa24f7323146000cfafd"
       }
     },
     {
@@ -2239,7 +2239,7 @@
       "location" : "https://github.com/rule-codes/whatwg-html",
       "state" : {
         "branch" : "main",
-        "revision" : "fe28a9ff971096d77bc1a970d72a7f7b8d33ee48"
+        "revision" : "3c686b8763b9428a8a99026ced9d60b63b635451"
       }
     },
     {
