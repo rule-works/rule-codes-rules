@@ -286,7 +286,7 @@
       "location" : "https://github.com/rule-codes/command",
       "state" : {
         "branch" : "main",
-        "revision" : "b4c458380f399db256eb01d2a4a81c0f92582a8c"
+        "revision" : "2838c7cbc1461576a0433754c92204f227beeefe"
       }
     },
     {
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "9b3d43cd1a78d1110f69ba648b8b49220eac7e27"
+        "revision" : "6b7045fcab22527f0e6d583c90637b2ac4aaedfe"
       }
     },
     {
@@ -2239,7 +2239,7 @@
       "location" : "https://github.com/rule-codes/whatwg-html",
       "state" : {
         "branch" : "main",
-        "revision" : "3c686b8763b9428a8a99026ced9d60b63b635451"
+        "revision" : "b09adcc159d37f5a979da66598e314625722293f"
       }
     },
     {
