@@ -250,7 +250,7 @@
       "location" : "https://github.com/rule-codes/checkpoint",
       "state" : {
         "branch" : "main",
-        "revision" : "95c40b399adbd130f75a5bba15ba07ef227a5c2c"
+        "revision" : "11fda3edd5b151d7b9878d31b8743f39655d5135"
       }
     },
     {
@@ -322,7 +322,7 @@
       "location" : "https://github.com/rule-codes/compiler-syntax",
       "state" : {
         "branch" : "main",
-        "revision" : "f1477b18e29dbd28129774267b810617ee375f02"
+        "revision" : "e669c729ee64edc17ef3c8564167b384c2c4f610"
       }
     },
     {
@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "4391c2794b31ca8d4bb88a3d0842baff6cb4540d"
+        "revision" : "8a1d785f4687c8222f754159d8a72e5771a18ab2"
       }
     },
     {
@@ -1240,7 +1240,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "52cc270081e72cc7bd9fd1d4dddc8f5f907b51d9"
+        "revision" : "3aa959962c82d3757556cdd8b253d2c7e197b15c"
       }
     },
     {
@@ -1249,7 +1249,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "ddd3065d8534ae707bddd0f15d85d049ee1e66e1"
+        "revision" : "80c0c1838c856dfa6966efea5abf04d5ea52f0b3"
       }
     },
     {
@@ -1510,7 +1510,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "e6f9daec858b0baf54352beadf2b8c9aa666efb0"
+        "revision" : "96dd4637a81f300011222a3a919f43824dbb5afb"
       }
     },
     {
@@ -1861,7 +1861,7 @@
       "location" : "https://github.com/rule-codes/script",
       "state" : {
         "branch" : "main",
-        "revision" : "296e1efe84405c42a4411fe50e4f80d8062f7847"
+        "revision" : "d754159976679f4e034b11117f30d82765e9cf40"
       }
     },
     {
@@ -2104,7 +2104,7 @@
       "location" : "https://github.com/rule-codes/test",
       "state" : {
         "branch" : "main",
-        "revision" : "622ee1cdd2c7070fc292cbf8d2c6b1ebb20243b4"
+        "revision" : "be1dfbc384b4aecab725a5988272f21426d3086c"
       }
     },
     {
@@ -2266,7 +2266,7 @@
       "location" : "https://github.com/rule-codes/whatwg-html",
       "state" : {
         "branch" : "main",
-        "revision" : "be35a0a933c43588c54e2d55348702ea9366391a"
+        "revision" : "e2608be29ae432d706773fb47fe97ebc83c8b282"
       }
     },
     {
