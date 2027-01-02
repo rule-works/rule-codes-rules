@@ -56,7 +56,7 @@
             Source.Location(
                 fileID: file.name.id,
                 line: Text.Line.Number(UInt(clamping: place.line)),
-                column: Text.Line.Column(_unchecked: Cardinal(UInt(clamping: place.column)))
+                column: Text.Line.Column(UInt(clamping: place.column))
             )
         }
     }

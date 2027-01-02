@@ -24,6 +24,7 @@
                 Lint.Rule.`top level type owner`.id: .`top level type owner`(in: repository),
                 Lint.Rule.`claimed path owner`.id: .`claimed path owner`(in: repository),
                 Lint.Rule.`capability before noun`.id: .`capability before noun`(in: repository),
+                Lint.Rule.`conversion by hand`.id: .`conversion by hand`(beneath: standing.beneath),
                 Lint.Rule.`key path as function`.id: .`key path as function`(in: standing),
                 Lint.Rule.`platform namespace`.id: .`platform namespace`(in: standing),
                 Lint.Rule.`c library selection`.id: .`c library selection`(in: standing),

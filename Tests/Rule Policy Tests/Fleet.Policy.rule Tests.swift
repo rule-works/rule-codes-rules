@@ -60,7 +60,7 @@
                 try git.remote("origin", url: "https://github.com/rule-codes/kit.git", at: root.path)
                 let manifest = "let package = Package(name: \"kit\", targets: [.target(name: \"Kit\")])\n"
                 try File(File.Path("\(root.path)/Package.swift")).write.atomic(
-                    contentsOf: Swift.Array(manifest.utf8).map(Byte.init(bitPattern:))
+                    contentsOf: [Byte](utf8: manifest)
                 )
                 let ended = await #expect(processExitsWith: .exitCode(1), observing: [\.standardOutputContent]) {
                     [checkout = "\(root.path)" as Swift.String] in

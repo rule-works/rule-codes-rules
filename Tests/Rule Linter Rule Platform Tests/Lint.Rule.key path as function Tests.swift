@@ -36,6 +36,14 @@
             "Sources/Owner Macros/Macros.swift": source,
         ]
 
+        @Test func `a key path in a conversion by hand is left to that rule`() throws {
+            let taken = Self.manifest.replacing("name: \"owner\",", with: "name: \"owner\", dependencies: [.package(url: \"https://github.com/rule-codes/byte\", branch: \"main\")],")
+            let text = "func text(_ bytes: [Byte]) -> String { String(decoding: bytes.map(\\.bitPattern), as: UTF8.self) }"
+            let file = "Sources/Owner/Owner.swift"
+            #expect(try Self.count(file, among: ["Package.swift": taken, file: text], embedded: .every) == 0)
+            #expect(try Self.count(file, among: ["Package.swift": Self.manifest, file: text], embedded: .every) == 1)
+        }
+
         @Test(arguments: [
             ("Sources/Owner/Owner.swift", 1), ("Sources/Owner Core/Core.swift", 1), ("Sources/Owner Server/Server.swift", 1),
             ("Sources/Owner Macros/Macros.swift", 0),

@@ -41,6 +41,7 @@
         "chained rawvalue access",
         "closure typed throws annotation",
         "compound identifier",
+        "conversion by hand",
         "concept parallel",
         "raw concept",
         "manifest naming grammar",

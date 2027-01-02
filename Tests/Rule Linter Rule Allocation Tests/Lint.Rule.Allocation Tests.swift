@@ -55,6 +55,16 @@
 
     extension `Lint.Rule Tests`.`allocation Tests`.Unit {
         @Test
+        func `an array of text that a conversion by hand maps is left to that rule`() {
+            let rule = Lint.Rule.`array of utf8 view`.located(in: `Lint.Rule Tests`.`allocation Tests`.standard)
+            let path = "/workspace/fips-180-4/Sources/FIPS 180-4/Copy.swift"
+            let counts = [
+                "func f(_ text: String) { g(Array(text.utf8).map(Byte.init(bitPattern:))) }", "func f(_ text: String) { g(Array(text.utf8).map { $0 + 1 }) }",
+            ].map { `Lint.Rule Tests`.`allocation Tests`.observe(rule, $0, path: path).findings.count }
+            #expect(counts == [0, 1])
+        }
+
+        @Test
         func `every control holds`() {
             for rule in `Lint.Rule Tests`.`allocation Tests`.all {
                 for control in rule.controls {

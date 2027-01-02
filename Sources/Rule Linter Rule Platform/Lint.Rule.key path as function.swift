@@ -3,6 +3,7 @@
     public import Lint_Place
     public import Fleet
     internal import Rule_Definitions
+    internal import Rule_Linter_Rule_Byte
     internal import SwiftSyntax
 
     extension Lint.Rule {
@@ -29,7 +30,9 @@
                 sites: { source in
                     let embedded = standing.embedded ?? `Platform Embedded Build`.inferred(source.place)
                     guard `Platform Embedded Build`.compiles(source, embedded: embedded) else { return nil }
-                    return `Platform Key Path Function`.found(in: source.tree).map { found in
+                    let found = `Platform Key Path Function`.found(in: source.tree)
+                    let converted = found.isEmpty ? [] : Lint.Rule.converted(in: source)
+                    return found.filter { !converted.contains($0.node.positionAfterSkippingLeadingTrivia.utf8Offset) }.map { found in
                         Lint.Rule.Site(
                             found.node,
                             case: "key path as function",

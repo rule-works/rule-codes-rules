@@ -3,11 +3,13 @@
     public import Lint_Place
     internal import Lint_Rule_Scope
     internal import Rule_Definitions
+    internal import Rule_Linter_Rule_Byte
     internal import SwiftSyntax
 
     extension Lint.Rule {
         public static let `array of utf8 view` = Lint.Rule(.`array of utf8 view`, default: .warning) { source in
-            allocationSites(in: source, at: allocationUTF8Copies)
+            let converted = Lint.Rule.converted(in: source)
+            return allocationSites(in: source) { tree in allocationUTF8Copies(tree).filter { !converted.contains($0.utf8Offset) } }
         }
     }
 

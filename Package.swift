@@ -162,6 +162,7 @@ let package = Package(
         .target(
             name: "Rule Linter Rule Byte",
             dependencies: [
+                .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Definitions"),
                 .product(name: "Lint", package: "lint", condition: .when(traits: ["Command"])),
                 .product(name: "Lint Place", package: "lint", condition: .when(traits: ["Command"])),
@@ -221,6 +222,7 @@ let package = Package(
         .target(
             name: "Rule Linter Rule Allocation",
             dependencies: [
+                .target(name: "Rule Linter Rule Byte"),
                 .product(name: "Path", package: "path", condition: .when(traits: ["Command"])),
                 .target(name: "Rule Definitions"),
                 .product(name: "Fleet", package: "fleet", condition: .when(traits: ["Command"])),
@@ -234,6 +236,7 @@ let package = Package(
         .target(
             name: "Rule Linter Rule Platform",
             dependencies: [
+                .target(name: "Rule Linter Rule Byte"),
                 .product(name: "File System", package: "file-system", condition: .when(traits: ["Command"])),
                 .product(name: "Package Manager Syntax", package: "package-manager", condition: .when(traits: ["Command"])),
                 .product(name: "SwiftParser", package: "swift-syntax", condition: .when(traits: ["Command"])),

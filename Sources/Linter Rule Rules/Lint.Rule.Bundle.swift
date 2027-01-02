@@ -64,6 +64,7 @@
                 .enable(.`uint8 ascii extension`, severity: .error),
                 .enable(.`uint8 forwarder missing disfavored`, severity: .error),
                 .enable(.`raw octet`),
+                .enable(.`conversion by hand`),
                 .enable(.`configuration before content`),
                 .enable(.`lifecycle order`, severity: .error),
                 .enable(.`unlabeled lifecycle closure`),
