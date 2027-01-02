@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "b2d000036228c70778685474b83c10ad613e76e9"
+        "revision" : "5959c9dccd1274177ae6288c1e2812f4dce0042e"
       }
     },
     {
@@ -2059,7 +2059,7 @@
       "location" : "https://github.com/rule-codes/sweep",
       "state" : {
         "branch" : "main",
-        "revision" : "2478c5eb802d71085f4148a2febb8268dd293549"
+        "revision" : "7041083021181ae7a130cdefbf30e86149b94f5f"
       }
     },
     {
