@@ -20,6 +20,7 @@
             var located: [Lint.Rule.ID: Lint.Rule] = [
                 Lint.Rule.`agpl license`.id: standing.published ? .`agpl license` : .`agpl license in private repository`,
                 Lint.Rule.`commercial license`.id: standing.published ? .`commercial license` : .`commercial license in private repository`,
+                Lint.Rule.`package readme`.id: standing.swept ? .`package readme beside the sweep` : .`package readme`,
                 Lint.Rule.`libc import in composition`.id: .`libc import in composition`(in: repository),
                 Lint.Rule.`top level type owner`.id: .`top level type owner`(in: repository),
                 Lint.Rule.`claimed path owner`.id: .`claimed path owner`(in: repository),

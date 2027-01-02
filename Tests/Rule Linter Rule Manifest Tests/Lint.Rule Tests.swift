@@ -26,7 +26,9 @@
             .`trait consistency`, .`ui test target`, .`unnamed product trait`, .`unused package dependency`,
         ]
 
-        static let folders: [Lint.Rule] = [.`file kind`, .`markdown file`, .`nested library package`, .`package readme`]
+        static let folders: [Lint.Rule] = [
+            .`file kind`, .`markdown file`, .`nested library package`, .`package readme`, .`package readme beside the sweep`,
+        ]
 
         static func messages(_ rule: Lint.Rule, _ source: Swift::String, index: Lint.Source.Index = .init()) -> [Swift::String] {
             rule.observe(Lint.Source.parsed(from: source, file: "Package.swift", index: index), .warning).findings.map(\.message)
@@ -60,6 +62,17 @@
             #expect(messages.count == 2)
             #expect(messages.first?.contains("The repository's root has none; add one.") == true)
             #expect(messages.last?.contains("The leaf `census-server` has none; add one.") == true)
+        }
+
+        @Test
+        func `where the sweep writes the readme only a leaf needs one`() {
+            let messages = `Lint.Rule Tests`.`manifest rule Tests`.messages(
+                .`package readme beside the sweep`,
+                "let package = Package(name: \"census\")",
+                index: .init(documents: [], packages: ["census-server"])
+            )
+            #expect(messages.count == 1)
+            #expect(messages.first?.contains("The leaf `census-server` has none; add one.") == true)
         }
 
         @Test

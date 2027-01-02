@@ -835,14 +835,24 @@
 
     extension Lint.Rule {
         public static let `package readme` = Lint.Rule(.`package readme`) { source in
-            let folders = [""] + source.index.packages.filter { !$0.split(separator: "/").contains("Tests") }.sorted()
-            let missing = folders.filter { !source.index.documents.contains($0.isEmpty ? "README.md" : $0 + "/README.md") }
-            return missing.map { folder in
-                Lint.Rule.Site(
-                    at: AbsolutePosition(utf8Offset: 0),
-                    here: (folder.isEmpty ? "The repository's root" : "The leaf `\(folder)`") + " has none; add one."
-                )
-            }
+            packageReadmeSites(source, folders: [""] + packageReadmeLeaves(source))
+        }
+
+        public static let `package readme beside the sweep` = Lint.Rule(.`package readme beside the sweep`) { source in
+            packageReadmeSites(source, folders: packageReadmeLeaves(source))
+        }
+    }
+
+    private func packageReadmeLeaves(_ source: borrowing Lint.Source.Parsed) -> [Swift::String] {
+        source.index.packages.filter { !$0.split(separator: "/").contains("Tests") }.sorted()
+    }
+
+    private func packageReadmeSites(_ source: borrowing Lint.Source.Parsed, folders: [Swift::String]) -> [Lint.Rule.Site] {
+        folders.filter { !source.index.documents.contains($0.isEmpty ? "README.md" : $0 + "/README.md") }.map { folder in
+            Lint.Rule.Site(
+                at: AbsolutePosition(utf8Offset: 0),
+                here: (folder.isEmpty ? "The repository's root" : "The leaf `\(folder)`") + " has none; add one."
+            )
         }
     }
 

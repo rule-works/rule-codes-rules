@@ -25,6 +25,15 @@
             #expect(!Self.controls(visibility: nil).contains("agpl license private repository"))
         }
 
+        @Test func `the root readme is asked for unless the sweep writes it`() {
+            func controls(swept: Swift.String?) -> [Swift.String] {
+                let rules = Self.policy.bundles { $0 == "RULE_README_SWEPT" ? swept : nil }["product"] ?? []
+                return rules.first { $0.rule.id == Lint.Rule.ID("package readme") }?.rule.controls.map(\.id.underlying) ?? []
+            }
+            #expect(controls(swept: nil).contains { $0.contains("missing in the root and a leaf") })
+            #expect(controls(swept: "true").contains { $0.contains("none in the root") })
+        }
+
         @Test(arguments: [("rule", 204), ("product", 287)] as [(Lint.Rule.Bundle.Baked, Swift.Int)])
         func `each bundle keeps its published count of rules, each once`(bundle: Lint.Rule.Bundle.Baked, count: Swift.Int) {
             let ids = Self.ids(of: bundle)

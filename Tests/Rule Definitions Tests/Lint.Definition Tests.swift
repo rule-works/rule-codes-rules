@@ -19,6 +19,15 @@
             #expect(published.examples.contains { $0.outcome == .breach(1) })
         }
 
+        @Test func `beside the sweep only a leaf needs a readme`() {
+            let (own, swept) = (Definition.`package readme`, Definition.`package readme beside the sweep`)
+            #expect(own.rule.id == swept.rule.id)
+            #expect(own.rule.statement == swept.rule.statement)
+            #expect(Self.shown(own, "missing in the root and a leaf") == .breach(2))
+            #expect(Self.shown(swept, "none in the root, which the sweep writes") == .passes)
+            #expect(Self.shown(swept, "missing in a leaf") == .breach(1))
+        }
+
         @Test func `the settings of a fork stand apart from those of its original, and those of any other package are the last`() {
             let (own, fork) = (Definition.`canonical settings tail`, Definition.`canonical settings tail in fork`)
             #expect(own.rule.id == fork.rule.id)
