@@ -43,7 +43,7 @@
         static let iterating: Swift::Set<Swift::String> = ["map", "compactMap", "flatMap", "forEach"]
 
         private mutating func visit(_ node: ForStmtSyntax) {
-            guard !Self.batched(node.sequence), !Self.fixed(node.sequence) else { return }
+            guard !Self.batched(node.sequence), !Lint.Syntax.isFixed(node.sequence) else { return }
             find(in: Syntax(node.body), listed: Self.names(in: Syntax(node.pattern)))
         }
 
@@ -60,8 +60,8 @@
             guard let member = node.calledExpression.as(MemberAccessExprSyntax.self),
                 Self.iterating.contains(member.declName.baseName.text),
                 node.arguments.first?.label?.text != "maximum",
-                !Self.defaulted(node),
-                !(member.base.map(Self.fixed) ?? false)
+                !Lint.Syntax.isDefaulted(node),
+                !(member.base.map(Lint.Syntax.isFixed) ?? false)
             else { return }
             for argument in node.arguments {
                 if let closure = argument.expression.as(ClosureExprSyntax.self) { find(in: Syntax(closure)) }
@@ -75,22 +75,6 @@
                 call.calledExpression.as(MemberAccessExprSyntax.self)?.declName.baseName.text
                 ?? call.calledExpression.as(DeclReferenceExprSyntax.self)?.baseName.text ?? ""
             return name.lowercased().contains("batch")
-        }
-
-        static func fixed(_ sequence: ExprSyntax) -> Bool {
-            if sequence.is(ArrayExprSyntax.self) { return true }
-            guard let member = sequence.as(MemberAccessExprSyntax.self) else { return false }
-            if member.declName.baseName.text == "lazy", let base = member.base { return fixed(base) }
-            return member.declName.baseName.text == "allCases"
-        }
-
-        static func defaulted(_ call: FunctionCallExprSyntax) -> Bool {
-            var current = Syntax(call)
-            while let parent = current.parent, parent.is(TryExprSyntax.self) || parent.is(AwaitExprSyntax.self) {
-                current = parent
-            }
-            let after = current.parent?.as(ExprListSyntax.self)?.drop { Syntax($0) != current }.dropFirst().first
-            return after?.as(BinaryOperatorExprSyntax.self)?.operator.text == "??"
         }
 
         private mutating func find(in body: Syntax, listed: Swift::Set<Swift::String> = []) {
