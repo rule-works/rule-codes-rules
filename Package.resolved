@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "8e097c88ef0dc26ee9a026a887f8eb3062a2a12f"
+        "revision" : "53e7e44bef61d6eeb49cfc02b11567d8ed512e07"
       }
     },
     {
@@ -691,7 +691,7 @@
       "location" : "https://github.com/rule-codes/heap",
       "state" : {
         "branch" : "main",
-        "revision" : "a856b10879d31a032373bfc6ed622e28043df034"
+        "revision" : "202006452aabbc3c32abbb6fa227fc4049ac76e9"
       }
     },
     {
