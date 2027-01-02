@@ -37,6 +37,7 @@
                     path: source.address,
                     tree: source.tree,
                     files: Swift::Array(source.index.imports.keys),
+                    types: source.index.kinds,
                     words: words.located(at: source.address),
                     scope: scope
                 )
@@ -48,14 +49,15 @@
         basename: Swift::String,
         paths: Swift::Set<Swift::String>,
         words: Naming.Words,
-        files: [Path::Path]
+        files: [Path::Path],
+        types: [Swift::String: Swift::Set<Lint.Source.Index.Kind>]
     ) -> [Swift::String] {
         let all = basename.split(separator: ".").map(Swift::String.init)
         let segments = paths.contains(basename) ? all.dropLast() : all[...]
+        let extended = Swift::Set(paths.flatMap { $0.split(separator: ".").dropLast().map(Swift::String.init) })
         let compounds = zip([""] + segments, segments).compactMap { previous, segment in
             previous != "Swift" && namingWordIsCompound(segment, words: words) ? segment : nil
-        }
-        let extended = Swift::Set(paths.flatMap { $0.split(separator: ".").dropLast().map(Swift::String.init) })
+        }.filter { words.publication.isEmpty || !extended.contains($0) || types[$0] == nil }
         guard compounds.contains(where: extended.contains) else { return compounds }
         let titles = Swift::Set(files.flatMap { words.titles(spelledByTargetAt: $0) })
         return compounds.filter { !extended.contains($0) || !titles.contains($0.lowercased()) }
@@ -72,8 +74,20 @@
         let files = Swift::Array(source.index.imports.keys)
         guard collector.paths.count == 1, let declared = collector.paths.first,
             declared != file.stem, !declared.contains(where: { $0 == "/" || $0.isWhitespace }),
-            !namingPathGrammarCompoundSegments(basename: file.stem, paths: collector.paths, words: words, files: files).isEmpty,
-            namingPathGrammarCompoundSegments(basename: declared, paths: collector.paths, words: words, files: files).isEmpty
+            !namingPathGrammarCompoundSegments(
+                basename: file.stem,
+                paths: collector.paths,
+                words: words,
+                files: files,
+                types: source.index.kinds
+            ).isEmpty,
+            namingPathGrammarCompoundSegments(
+                basename: declared,
+                paths: collector.paths,
+                words: words,
+                files: files,
+                types: source.index.kinds
+            ).isEmpty
         else { return .unchanged }
 
         let target = path.dropLast((file.name + ".swift").count) + declared + file.suffix + ".swift"
@@ -116,13 +130,18 @@
     ) -> Swift::Bool {
         guard stem.hasSuffix(" Tests") else { return false }
         let name = "/" + stem.dropLast(" Tests".count) + ".swift"
-        return files.map(\.portable).contains { $0.hasSuffix(name) && $0.split(separator: "/").contains("Sources") }
+        return files.map(\.portable).contains { file in
+            guard file.hasSuffix(name) else { return false }
+            let folders = file.split(separator: "/")
+            return folders.contains("Sources") || zip(folders, folders.dropFirst()).contains { $0 == "Tests" && $1 == "Support" }
+        }
     }
 
     private func namingPathGrammarSites(
         path: Path::Path,
         tree: SourceFileSyntax,
         files: [Path::Path],
+        types: [Swift::String: Swift::Set<Lint.Source.Index.Kind>],
         words: Naming.Words,
         scope: NamingPathGrammarScope
     ) -> [Lint.Rule.Site] {
@@ -158,7 +177,7 @@
         }
         let paths = `Naming Path Grammar Primary Type Collector`(in: tree).paths
         guard !paths.isEmpty else { return sites }
-        for segment in namingPathGrammarCompoundSegments(basename: file.stem, paths: paths, words: words, files: files) {
+        for segment in namingPathGrammarCompoundSegments(basename: file.stem, paths: paths, words: words, files: files, types: types) {
             emit("file name", ["segment": segment, "basename": file.name])
         }
         return sites

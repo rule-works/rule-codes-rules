@@ -124,6 +124,26 @@
         }
 
         @Test(arguments: [
+            ("extension Google.Drive.API.Files.GenerateIds { public enum Laws {} }", ["google"], 0),
+            ("extension Google.Drive.API.Files.ListLabels { public enum Laws {} }", ["google"], 1),
+            ("extension Google.Drive.API.Files { public enum GenerateIds {} }", ["google"], 1),
+            ("extension Google.Drive.API.Files.GenerateIds { public enum Laws {} }", [], 1),
+        ])
+        func `an interface's declared type is not judged again by the name of a file that only extends it`(
+            source: Swift::String,
+            publication: [Swift::String],
+            findings: Swift::Int
+        ) {
+            let name = source.contains("ListLabels") ? "ListLabels.Laws" : source.contains("{ public enum GenerateIds") ? "GenerateIds.Reader" : "GenerateIds.Laws"
+            let file = "Sources/Google Drive Test Support/Google.Drive.API.Files.\(name).swift"
+            var index = Lint.Source.Index()
+            index.kinds["GenerateIds"] = [.`struct`]
+            let parsed = Lint.Source.parsed(from: source, file: Lint.Source.Name(file), path: Path::Path(stringLiteral: file), index: index)
+            let rule = Lint.Rule.`path name grammar`(words: [], title: "drive", publication: publication)
+            #expect(rule.observe(parsed, .warning).findings.count == findings)
+        }
+
+        @Test(arguments: [
             ("Amazon Login Selling Partner Failure", 0),
             ("Amazon Login Selling Failure", 1),
             ("Amazon Login Partner Selling Failure", 1),
@@ -498,6 +518,7 @@
             ("Tests/A Tests/FooBar Tests.swift", "Sources/A/FooBar.swift", 0), ("Tests/A Tests/FooBar Tests.swift", "Tests/A/FooBar.swift", 1),
             ("Tests/A Tests/FooBar Tests.swift", "Sources/A/XFooBar.swift", 1), ("Tests/A Tests/FooBarTested.swift", "Sources/A/FooBar.swift", 1),
             ("Sources/A/FooBar Tests.swift", "Sources/B/FooBar.swift", 1),
+            ("Tests/A Tests/FooBar Tests.swift", "Tests/Support/FooBar.swift", 0),
         ])
         func `only a test file takes the name of a source file`(file: Swift::String, other: Swift::String, count: Swift::Int) {
             let source = "struct Probe {}"

@@ -45,9 +45,11 @@
                     ],
                     check: .detector(
                         sees: "the directories below Sources/ and Tests/ and the name of each file that declares a type; documentation "
-                            + "catalogues, standard library names, a test file named for its source file and the title of the publication an "
-                            + "interface package is for (`Amazon.SecretsManager`, or the publisher's name alone) are passed over, as is "
-                            + "a title that consecutive words of one of its target names spell, in a file that extends that namespace",
+                            + "catalogues, standard library names, a test file named for its source file under `Sources/` or `Tests/Support/` and "
+                            + "the title of the publication an interface package is for (`Amazon.SecretsManager`, or the publisher's name "
+                            + "alone) are passed over, as is a title that consecutive words of one of its target names spell, in a file "
+                            + "that extends that namespace; in an interface package so is the name of a type that the package declares and "
+                            + "the file only extends",
                         repair: .cheap
                     )
                 ),
@@ -86,6 +88,16 @@
                             test,
                             beside: Lint.Place.Surroundings(
                                 files: ["Sources/Fixture/Clip.BlockQuote.Element.swift": "extension Clip.BlockQuote {}"]
+                            )
+                        ),
+                        element
+                    ),
+                    .passes(
+                        "test file named for its source file in the test support",
+                        at: Lint.Place(
+                            test,
+                            beside: Lint.Place.Surroundings(
+                                files: ["Tests/Support/Clip.BlockQuote.Element.swift": "extension Clip.BlockQuote {}"]
                             )
                         ),
                         element
