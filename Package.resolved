@@ -574,7 +574,7 @@
       "location" : "https://github.com/rule-codes/file-system",
       "state" : {
         "branch" : "main",
-        "revision" : "36362446935aefc476fa4c9d76ebc8ebf8784773"
+        "revision" : "80e63fac697b635cda0016f8176d8967cdaf0667"
       }
     },
     {
@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "c2581f8aee6f0c2135d1089e740619d40d8b2277"
+        "revision" : "2b3bd48d0f40db7dfb4af22df3b12766f925cd2e"
       }
     },
     {
@@ -655,7 +655,7 @@
       "location" : "https://github.com/rule-codes/graph",
       "state" : {
         "branch" : "main",
-        "revision" : "9c9e7988cdb68ebb23e0bed4f5441c86433f2543"
+        "revision" : "e066f69aa235de660434683d0f8fe80ca09db6b3"
       }
     },
     {
@@ -664,7 +664,7 @@
       "location" : "https://github.com/rule-codes/guidance",
       "state" : {
         "branch" : "main",
-        "revision" : "f697b4f6417eb323640bd5a3281c8058b4ab8292"
+        "revision" : "9024c84982a305a2b43bd2b0b7f4a055d4a80aeb"
       }
     },
     {
@@ -682,7 +682,7 @@
       "location" : "https://github.com/rule-codes/hash-table",
       "state" : {
         "branch" : "main",
-        "revision" : "7a69768db6976cfc789c21fcbb44e3d384272d68"
+        "revision" : "35d6695b84fa5d1d9dbd7c9af8f2ccda43678e58"
       }
     },
     {
@@ -880,7 +880,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5321",
       "state" : {
         "branch" : "main",
-        "revision" : "4fc3959940e6c07ce33103a9a231799440ebb279"
+        "revision" : "8ecf63b4aab0f04c82d94733826467506647d6b9"
       }
     },
     {
@@ -889,7 +889,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5322",
       "state" : {
         "branch" : "main",
-        "revision" : "e82dc030a020dc3c2241ee473e88fc3f0dbd421e"
+        "revision" : "c0053bd8cf2e4c5703de1c16f0810825962f667b"
       }
     },
     {
@@ -934,7 +934,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5952",
       "state" : {
         "branch" : "main",
-        "revision" : "ad7734be22819fbe71bb553e845bf3a7e79d8b05"
+        "revision" : "8450ec2811f339bec32ba4dbbae701e497240224"
       }
     },
     {
@@ -988,7 +988,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-791",
       "state" : {
         "branch" : "main",
-        "revision" : "2353529b50497f536f104d73d2259199332c12b9"
+        "revision" : "613efdd32863c209e54e0b6b997dcd2001ade753"
       }
     },
     {
@@ -997,7 +997,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8187",
       "state" : {
         "branch" : "main",
-        "revision" : "74ccb62390ad73923bb38bb241d221561e145003"
+        "revision" : "39d0db3bfa0c8c6b08748bd4a40101ad4b1fbcea"
       }
     },
     {
@@ -1006,7 +1006,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-8259",
       "state" : {
         "branch" : "main",
-        "revision" : "ea2bdba1f1939198bf99d05c4c18cd096fe6e2db"
+        "revision" : "524842901a8073294389c98402da43100a8b27a1"
       }
     },
     {
@@ -1501,7 +1501,7 @@
       "location" : "https://github.com/rule-codes/numeric",
       "state" : {
         "branch" : "main",
-        "revision" : "4f99b2545f876d73186420202e0f5e34519830a9"
+        "revision" : "6bb0dac19bd513c7606cbcbf5d23b9976c80e2a1"
       }
     },
     {
@@ -1672,7 +1672,7 @@
       "location" : "https://github.com/rule-codes/polygon",
       "state" : {
         "branch" : "main",
-        "revision" : "fb7d162365bef6b5cf905854236067463bce8e36"
+        "revision" : "76730ba2a0a3e5ddfaa5e855253d35b915b4f5fa"
       }
     },
     {
@@ -1708,7 +1708,7 @@
       "location" : "https://github.com/rule-codes/process",
       "state" : {
         "branch" : "main",
-        "revision" : "368c6af35dc921405872ab0eefb76d7131e1fe2f"
+        "revision" : "09db2660296908146d086d5fb4aea179c15b407d"
       }
     },
     {
@@ -2104,7 +2104,7 @@
       "location" : "https://github.com/rule-codes/test",
       "state" : {
         "branch" : "main",
-        "revision" : "be1dfbc384b4aecab725a5988272f21426d3086c"
+        "revision" : "8e297077de2c6c8340dbdf5ddda9e36961b2fcb3"
       }
     },
     {
