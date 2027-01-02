@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "b0b6038ed5e86a4f469a4fbf364ec7661968fbd4"
+        "revision" : "3891f22f4828d8118b955918ba0cc26ad1e09a67"
       }
     },
     {
@@ -1348,7 +1348,7 @@
       "location" : "https://github.com/rule-codes/magnitude",
       "state" : {
         "branch" : "main",
-        "revision" : "165f66a2cf2c5db9333b500a9f54fbdb5f5d967e"
+        "revision" : "ccef9f7c18addf49cd5546d5f16e3a7df95ebb94"
       }
     },
     {
