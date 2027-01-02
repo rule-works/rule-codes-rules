@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "7d5aeffb9c89e2993291cd296ac1fb758f1aa417"
+        "revision" : "07186567afaa89855efcf5de31e89172e6a0ce4d"
       }
     },
     {
@@ -844,7 +844,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-3986",
       "state" : {
         "branch" : "main",
-        "revision" : "f0bcb618067feab64c0b25db6ee47e7cf7233c9c"
+        "revision" : "b5f6883cc576f410d1fa0e1040092c1c0903613c"
       }
     },
     {
@@ -1510,7 +1510,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "00d22f1a22ee77ad73b4d5e4c2840299173c2b89"
+        "revision" : "20a055f45ceb9b55df5a20b190b35079ed2a33d9"
       }
     },
     {
@@ -2059,7 +2059,7 @@
       "location" : "https://github.com/rule-codes/sweep",
       "state" : {
         "branch" : "main",
-        "revision" : "92d9de393dfab98b3773bf7a5ebc4603b676940d"
+        "revision" : "2478c5eb802d71085f4148a2febb8268dd293549"
       }
     },
     {
