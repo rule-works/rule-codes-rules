@@ -160,7 +160,7 @@
       "location" : "https://github.com/rule-codes/benchmark",
       "state" : {
         "branch" : "main",
-        "revision" : "a1a46526694e9003bbccd598a9687aac853f888f"
+        "revision" : "f00108acdb1e7bbcafdb531fc8ec3be921e8b9a8"
       }
     },
     {
@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "458140211bae2f8094b26ac16e869fdbf90f527a"
+        "revision" : "4c4c734b96b10a0adc4823347cd2dd14670f7680"
       }
     },
     {
