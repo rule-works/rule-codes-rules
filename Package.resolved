@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "0f38eb76d862fd233ba609b82137e2820533893d"
+        "revision" : "dd4518050c814faf44b328bec09689c6a8e92457"
       }
     },
     {
@@ -1240,7 +1240,7 @@
       "location" : "https://github.com/rule-codes/kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "8989bc3cb39c08e51c860aa621f57bc92651e25e"
+        "revision" : "ddd3065d8534ae707bddd0f15d85d049ee1e66e1"
       }
     },
     {
@@ -1294,7 +1294,7 @@
       "location" : "https://github.com/rule-codes/linux-kernel",
       "state" : {
         "branch" : "main",
-        "revision" : "18f2017a0ac0c31404a38c1569a4e93e9bebbf10"
+        "revision" : "61e1fd43afcf33fa7677dd81f1f960bfcf423a18"
       }
     },
     {
@@ -2104,7 +2104,7 @@
       "location" : "https://github.com/rule-codes/thread",
       "state" : {
         "branch" : "main",
-        "revision" : "0df95ee1425b4b1bf6529a0e8bd82f34c56e87d9"
+        "revision" : "e1562b867db70b530c2ff113dec6a18767b27835"
       }
     },
     {
