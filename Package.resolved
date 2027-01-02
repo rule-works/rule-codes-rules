@@ -358,7 +358,7 @@
       "location" : "https://github.com/rule-codes/cpu",
       "state" : {
         "branch" : "main",
-        "revision" : "703489b65a06324de5a6b8688fd321869cf0a9ca"
+        "revision" : "9199d87d8539e384bf1f08bd5fb8417dc5205a50"
       }
     },
     {
@@ -421,7 +421,7 @@
       "location" : "https://github.com/rule-codes/difference",
       "state" : {
         "branch" : "main",
-        "revision" : "476880b358681cde64f60e0a93dcdf02c7d4f52b"
+        "revision" : "b45c46cbfa6071c4bddf0203da33f9fc9f88ab69"
       }
     },
     {
@@ -601,7 +601,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "88e296a6939691224209496a6c53a6d0f111c558"
+        "revision" : "fb3baf3391df8b29e47359afa772cb29539c2276"
       }
     },
     {
@@ -880,7 +880,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-5321",
       "state" : {
         "branch" : "main",
-        "revision" : "c73f46d70c3fb67ac8c090a573289c3b65d0d5ef"
+        "revision" : "4fc3959940e6c07ce33103a9a231799440ebb279"
       }
     },
     {
@@ -952,7 +952,7 @@
       "location" : "https://github.com/rule-codes/ietf-rfc-6531",
       "state" : {
         "branch" : "main",
-        "revision" : "3cae9a6e2317f8216ebe7268412576a5f1d0357a"
+        "revision" : "63825c5a259ffccc6592e8744bf917ff57eeac9d"
       }
     },
     {
@@ -1069,7 +1069,7 @@
       "location" : "https://github.com/rule-codes/index",
       "state" : {
         "branch" : "main",
-        "revision" : "d459e4dfffa5b3f5dbc007f7636bf76414a5efde"
+        "revision" : "8e837ec9000dfda38d1500a697f550c04f26bb0a"
       }
     },
     {
@@ -1285,7 +1285,7 @@
       "location" : "https://github.com/rule-codes/link",
       "state" : {
         "branch" : "main",
-        "revision" : "2110df2a8b62b62ee393da31dee1545c8d4fa25b"
+        "revision" : "94577347eeb223e8928ab216823ce1c1c2756c6e"
       }
     },
     {
@@ -1510,7 +1510,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "7684ff3956c920d732f320730f11c334903c0dee"
+        "revision" : "00d22f1a22ee77ad73b4d5e4c2840299173c2b89"
       }
     },
     {
@@ -1600,7 +1600,7 @@
       "location" : "https://github.com/rule-codes/package-registry",
       "state" : {
         "branch" : "main",
-        "revision" : "faefa8d477bf77935d78a19d7f9bb6d049c99de5"
+        "revision" : "245d39eacb1b3a496d7a18e889e276961466b15a"
       }
     },
     {
@@ -1771,7 +1771,7 @@
       "location" : "https://github.com/rule-codes/random",
       "state" : {
         "branch" : "main",
-        "revision" : "af16a4ebceff5721b27a8097d0302becfce3ebd0"
+        "revision" : "9ee9aad053226cb89ab8293ccafbf862073dbe89"
       }
     },
     {
@@ -1834,7 +1834,7 @@
       "location" : "https://github.com/rule-codes/rule",
       "state" : {
         "branch" : "main",
-        "revision" : "92b724d31941c6293d305d3c770fd93a3ac1759e"
+        "revision" : "e078902c646cf2f60dc9f77dfe13865cd0ce893c"
       }
     },
     {
