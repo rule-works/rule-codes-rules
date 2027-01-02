@@ -592,7 +592,7 @@
       "location" : "https://github.com/rule-codes/fleet",
       "state" : {
         "branch" : "main",
-        "revision" : "f9223fc96a04fc999b3dec654daf991b25a39d4a"
+        "revision" : "4ef558bb8de706612185493d33c6abcc2029e409"
       }
     },
     {
@@ -1186,7 +1186,7 @@
       "location" : "https://github.com/rule-codes/iso-8601-1",
       "state" : {
         "branch" : "main",
-        "revision" : "fd0f71674354dcdcb7e5855e693270a8b77db80f"
+        "revision" : "428a87a25f34a26e38346c9e4165ac3ffb959650"
       }
     },
     {
@@ -1231,7 +1231,7 @@
       "location" : "https://github.com/rule-codes/json",
       "state" : {
         "branch" : "main",
-        "revision" : "f45c50ca14a619c4dd2e8c0c03eeecf6a01c63b6"
+        "revision" : "48b1164e816f91d9e2a57db22be88150386b73d5"
       }
     },
     {
@@ -1501,7 +1501,7 @@
       "location" : "https://github.com/rule-codes/object-code",
       "state" : {
         "branch" : "main",
-        "revision" : "750396a6b2eda77b6eafb3599af5dc069fd09885"
+        "revision" : "c1eec7348351ce88204b2979af4f94476d7cd9a9"
       }
     },
     {
